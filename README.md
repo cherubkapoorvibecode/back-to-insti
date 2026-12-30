@@ -1,0 +1,47 @@
+# back to insti
+
+Take an auto down Main Gate Road, order chai and dosa at Gulmohar, or head straight to the Boat House for sunset. This unofficial browser game is a reconstruction of IIT Bombay in Powai. It combines mapped paths with modelled buildings, estimated vegetation and fictional activities. The real campus changes over time. Use the game for exploration, never for access or navigation in the real world.
+
+![A ride along the tree-lined approach to campus](public/references/walk-avenue.jpg)
+
+## Play locally
+
+Use Node.js 20 or newer and a WebGL 2 browser. The game runs from static files with the bundled Three.js modules. No package install, API key, build command, account or online map service is required.
+
+```sh
+npm start
+```
+
+Open [the Main Gate](http://127.0.0.1:4196/) or try [H2](http://127.0.0.1:4196/?place=hostel2), [Café 92](http://127.0.0.1:4196/?place=92&menu=Maggi) or [the Boat House](http://127.0.0.1:4196/?place=boat). The development server binds to loopback. Opening the HTML directly from disk prevents module and map loading. For a different port, set `PORT` when starting the server. The browser test suite uses port 4196.
+
+Choose **Show route** to follow the dots, **Jump in** to start a stop, or **Skip** to keep exploring. All eight stops are optional. In the pool, swim the whole length for credit. On touch screens use the on-screen controls and drag to look around.
+
+| Action | Keyboard or mouse |
+| --- | --- |
+| Move and steer | WASD or arrow keys, Shift for speed |
+| Look, zoom, change camera | Drag, scroll, V |
+| Walk, cycle, auto, Tum-Tum | 1, 2, 3, 4 |
+| Map, place details, order or sit | M, E, R |
+| Postcard, activity, leave | C, Space, Esc |
+
+## What stays on your device
+
+Progress uses local storage. Postcards use IndexedDB when available. Clearing site data erases saved progress and the album. Choose your own local music through the speaker button. The recording used on the hosted edition is excluded. The selected track lasts for the current page session.
+
+The feedback form downloads a JSON note with the selected place, optional game coordinates and an optional resized JPEG. It sends nothing to a server. Inspect exported notes and photos before sharing them. Removing photo metadata cannot remove visible faces or signs. The short menus are simulated, with no real orders, prices or payments. External references and creator links open other websites only when followed.
+
+## Make a change
+
+- `public/app.js` connects input, movement, routing and activities. `public/geo.js` loads the campus and exposes terrain and route helpers.
+- `public/places.js` assembles the places. `public/directory.js` and `public/landmark-pins.js` handle map pins and safe approaches. `public/day.js` defines the suggested journey.
+- `public/scene.js`, `public/campus-frontages.js`, `public/woodland.js` and `public/road-crowns.js` draw the world. `public/people.js` and `public/rider.js` animate it.
+- `public/visit.js` handles food and seating. `public/activities.js`, `public/outings.js` and `public/postcards.js` connect the other experiences.
+- `public/sources.html`, `public/walk.html` and `public/directory.html` document visual references, estimates and places. [Data and tooling notes](docs/DATA.md) explain how to inspect the packaged layers.
+
+Run `npm test` for offline checks. With the server running and Playwright plus Chrome already available, run `npm run test:browser` for the full interactive suite. [Contribution instructions](CONTRIBUTING.md) include setup, review and mobile checks. See [security and privacy](SECURITY.md) for sensitive reports.
+
+## Credits and terms
+
+Created by [Cherub Kapoor](https://cherubkapoor.com). Independent of IIT Bombay. Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) and Overture Maps, adapted under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Additional layers via [Vineet Gala](https://github.com/vineetgala/iitbsimulator). Includes modified Copernicus Sentinel data 2026, Meta and WRI canopy estimates with source imagery © Vantor, and Google Open Buildings height estimates.
+
+Read [LICENSE](LICENSE) for original code and [THIRD_PARTY.md](THIRD_PARTY.md) for dataset, artwork, attribution and redistribution terms. Preserve the credits with any copy of the game.

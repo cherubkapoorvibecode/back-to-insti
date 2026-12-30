@@ -1,0 +1,810 @@
+[
+ {
+  "name": "Main Building",
+  "id": "main",
+  "alias": "MB Nandan Nilekani LT Lawn",
+  "sourcePin": false,
+  "note": "The screen over the entrance faces the lawns. Turn around for Infinity Corridor. Tree cover is approximate and sparse where data are missing."
+ },
+ {
+  "name": "Powai Lake",
+  "id": "lake",
+  "alias": "lakefront",
+  "sourcePin": false,
+  "note": "Follow the last bend of Boathouse Path to the water. Look southwest across the lake."
+ },
+ {
+  "name": "Infinity Corridor",
+  "id": "corridor",
+  "alias": "infinite corridor IC",
+  "sourcePin": false,
+  "note": "Look down the long covered spine. Follow it south past VMCC toward the lecture halls."
+ },
+ {
+  "name": "Main Gate",
+  "id": "gate",
+  "alias": "entrance gate 2 JVLR",
+  "sourcePin": false,
+  "note": "Enter through Gate 2, on the left of the name wall. Follow Main Gate Road toward Gulmohar. The checkpoint dimensions and trunk positions are estimates."
+ },
+ {
+  "name": "Gymkhana Grounds",
+  "id": "gymkhana",
+  "alias": "sports track cricket Gymkhana",
+  "sourcePin": true,
+  "note": "The mapped cricket oval sits between football and hockey, below the arched roof on the Hostel Road side. The track and markings are estimates."
+ },
+ {
+  "name": "Hostels 12–14",
+  "id": "western",
+  "alias": "H12 H13 H14 hostel 12 hostel 13 hostel 14",
+  "sourcePin": false,
+  "note": "The western hostels fan out above the lake. Follow the loop around the mess to see the wings."
+ },
+ {
+  "name": "Convocation Hall",
+  "id": "hall",
+  "alias": "convo convocation hill",
+  "sourcePin": false,
+  "note": "Climb the short approach from Main Gate Road. The folded porch faces northeast, with the tennis courts beyond the west side."
+ },
+ {
+  "name": "Gulmohar Garden Café",
+  "id": "gulmohar",
+  "alias": "food gulmohur gulmohar cafe masala chai tea dosa",
+  "food": true,
+  "entries": 4,
+  "sourcePin": true,
+  "note": "Walk through the break in the stone wall for the garden café. The upstairs restaurant is in the cream building on the left. Seating positions are estimated.",
+  "credit": "Sample dishes for the game. No prices or live orders."
+ },
+ {
+  "name": "Sameer Hill",
+  "id": "hill",
+  "alias": "sameer hill samir hill leopard hillside trail",
+  "sourcePin": false,
+  "note": "Follow the steep trail up to the ridge. A fictional leopard walks alongside you here. The grade is an estimate."
+ },
+ {
+  "name": "Old SAC",
+  "id": "sac",
+  "alias": "student activity centre sports sac gymnasium",
+  "sourcePin": true,
+  "note": "Old Students’ Activity Centre, by the SBI branch. The gym and internal courts are represented by their building."
+ },
+ {
+  "name": "IDC School of Design",
+  "id": "idc",
+  "alias": "industrial design IDC terrace design building rooftop",
+  "sourcePin": false,
+  "note": "At the elbow of the covered corridor, look toward the design school. Turn west for the library."
+ },
+ {
+  "name": "Jalvihar Guest House",
+  "id": "jal",
+  "alias": "guest house jalvihar jal vihar",
+  "sourcePin": true,
+  "note": "Look across the pond towards the long white frontage. The portico follows historical photos. The April 2026 refurbishment is only partly documented."
+ },
+ {
+  "name": "Hostel 1 · Queen of the Campus",
+  "id": "hostel1",
+  "alias": "H1 hostel 1 h 1 hostel 1 canteen hostel 1 mess",
+  "hostel": 1,
+  "sourcePin": true,
+  "note": "H1 Canteen is on the southeast side."
+ },
+ {
+  "name": "Hostel 2 · The Wild Ones",
+  "id": "hostel2",
+  "alias": "H2 hostel 2 h 2 hostel 2 canteen hostel 2 mess",
+  "hostel": 2,
+  "sourcePin": true,
+  "note": "The canteen building is at the south end near the hostel road."
+ },
+ {
+  "name": "Hostel 3 · Vitruvians",
+  "id": "hostel3",
+  "alias": "H3 hostel 3 h 3 hostel 3 canteen hostel 3 mess",
+  "hostel": 3,
+  "sourcePin": true,
+  "note": "The Vitruvians gate opens onto the internal drive. Follow it toward the canteen, past the green mesh and gateposts. The food stop is inside the grounds."
+ },
+ {
+  "name": "Hostel 4 · Madhouse",
+  "id": "hostel4",
+  "alias": "H4 hostel 4 h 4 hostel 4 canteen hostel 4 mess",
+  "hostel": 4,
+  "sourcePin": true,
+  "note": "The rebuilt hostel includes the Pramod Chaudhari dining hall. A separate night menu is unverified."
+ },
+ {
+  "name": "Hostel 5 · Penthouse",
+  "id": "hostel5",
+  "alias": "H5 hostel 5 h 5 hostel 5 canteen hostel 5 mess",
+  "hostel": 5,
+  "sourcePin": true,
+  "note": "The night canteen uses the mess after hours, north of the wings."
+ },
+ {
+  "name": "Hostel 6 · Vikings",
+  "id": "hostel6",
+  "alias": "H6 hostel 6 h 6 hostel 6 canteen hostel 6 mess",
+  "hostel": 6,
+  "sourcePin": true,
+  "note": "The canteen is near the entrance."
+ },
+ {
+  "name": "Hostel 7 · Lady of the Lake",
+  "id": "hostel7",
+  "alias": "H7 hostel 7 h 7 hostel 7 canteen hostel 7 mess",
+  "hostel": 7,
+  "sourcePin": true,
+  "note": "Project Evergreen, between New SAC and the lake. Height estimated from the 2024 construction photos. The hostel is mapped. A separate canteen here is unverified."
+ },
+ {
+  "name": "Hostel 8 · Woodlands",
+  "id": "hostel8",
+  "alias": "H8 hostel 8 h 8 hostel 8 canteen hostel 8 mess woodland woodlanders",
+  "hostel": 8,
+  "sourcePin": true,
+  "note": "Project Evergreen, between New SAC and the lake. Height estimated from the 2024 construction photos. The hostel is mapped. A separate canteen here is unverified."
+ },
+ {
+  "name": "Hostel 9 · Pluto",
+  "id": "hostel9",
+  "alias": "H9 hostel 9 h 9 hostel 9 canteen hostel 9 mess nawaabon ki basti nawabon ki basti",
+  "hostel": 9,
+  "sourcePin": true,
+  "note": "The canteen point is beside the mess."
+ },
+ {
+  "name": "Hostel 10 · Phoenix",
+  "id": "hostel10",
+  "alias": "H10 hostel 10 h 10 hostel 10 canteen hostel 10 mess",
+  "hostel": 10,
+  "sourcePin": true,
+  "note": "On the east side of Main Gate Road. The canteen is inside Phoenix. The game offers a few sample dishes."
+ },
+ {
+  "name": "Hostel 11 · Athena",
+  "id": "hostel11",
+  "alias": "H11 hostel 11 h 11 hostel 11 canteen hostel 11 mess",
+  "hostel": 11,
+  "sourcePin": true,
+  "note": "Near New SAC and the Evergreen complex. The hostel is mapped. A separate canteen here is unverified."
+ },
+ {
+  "name": "Hostel 12 · Crown of the Campus",
+  "id": "hostel12",
+  "alias": "H12 hostel 12 h 12 hostel 12 canteen hostel 12 mess",
+  "hostel": 12,
+  "sourcePin": true,
+  "note": "The night canteen for H12, H13 and H14 is in the shared basement mess."
+ },
+ {
+  "name": "Hostel 13 · House of Titans",
+  "id": "hostel13",
+  "alias": "H13 hostel 13 h 13 hostel 13 canteen hostel 13 mess",
+  "hostel": 13,
+  "sourcePin": true,
+  "note": "The night canteen for H12, H13 and H14 is in the shared basement mess."
+ },
+ {
+  "name": "Hostel 14 · The Silicon Ship",
+  "id": "hostel14",
+  "alias": "H14 hostel 14 h 14 hostel 14 canteen hostel 14 mess",
+  "hostel": 14,
+  "sourcePin": true,
+  "note": "Paired circular windows and stair bays follow a photo of H14. The wing and bay positions are estimates. H12–14 share a canteen."
+ },
+ {
+  "name": "Hostel 15 · Trident",
+  "id": "hostel15",
+  "alias": "H15 hostel 15 h 15 hostel 15 canteen hostel 15 mess",
+  "hostel": 15,
+  "sourcePin": false,
+  "note": "North of the older hostels, towards Pipeline Road. The night canteen is in the open space near A Wing."
+ },
+ {
+  "name": "Hostel 16 · Olympus",
+  "id": "hostel16",
+  "alias": "H16 hostel 16 h 16 hostel 16 canteen hostel 16 mess",
+  "hostel": 16,
+  "sourcePin": true,
+  "note": "North of the older hostels, towards Pipeline Road. The night canteen tender names H16. Its exact counter is unverified."
+ },
+ {
+  "name": "Hostel 17 · Cordelia",
+  "id": "hostel17",
+  "alias": "H17 hostel 17 h 17 hostel 17 canteen hostel 17 mess kings landing",
+  "hostel": 17,
+  "sourcePin": true,
+  "note": "The council now calls H17 Cordelia. An older guide lists Kings Landing. The hostel is mapped. A separate canteen here is unverified."
+ },
+ {
+  "name": "Hostel 18 · Lycans",
+  "id": "hostel18",
+  "alias": "H18 hostel 18 h 18 hostel 18 canteen hostel 18 mess",
+  "hostel": 18,
+  "sourcePin": true,
+  "note": "East of H19. A kitchen tender documents canteen facilities. The current night counter and menu are unverified."
+ },
+ {
+  "name": "Hostel 19",
+  "id": "hostel19",
+  "alias": "H19 hostel 19 h 19 hostel 19 canteen hostel 19 mess",
+  "hostel": 19,
+  "sourcePin": true,
+  "note": "West of H18, inaugurated in December 2025. The hostel is mapped. A separate canteen here is unverified."
+ },
+ {
+  "name": "Hostel 21",
+  "id": "hostel21",
+  "alias": "H21 hostel 21 h 21 hostel 21 canteen hostel 21 mess",
+  "hostel": 21,
+  "sourcePin": true,
+  "note": "Project Evergreen, between New SAC and the lake. Height estimated from the 2024 construction photos. The hostel is mapped. A separate canteen here is unverified."
+ },
+ {
+  "name": "Civil Engineering",
+  "id": "civil-eng",
+  "alias": "civil Civil terrace rooftop",
+  "sourcePin": false,
+  "note": "The department faces the southern edge of the drive to Main Building, opposite Mechanical Engineering."
+ },
+ {
+  "name": "Tansa House",
+  "id": "tansa",
+  "alias": "tansa hostel tansa",
+  "hostel": "Tansa",
+  "sourcePin": true,
+  "note": "This residence is near Hostel 4, on the northwestern side of the sports grounds."
+ },
+ {
+  "name": "Tennis Courts",
+  "id": "tennis",
+  "alias": "sports",
+  "sourcePin": false,
+  "note": "The courts sit between the grounds and the wooded Convocation Hall slope."
+ },
+ {
+  "name": "Gulmohar Restaurant",
+  "id": "restaurant",
+  "alias": "food gulmohur restaurant dining",
+  "food": true,
+  "entries": 2,
+  "sourcePin": true,
+  "note": "Above Canara Bank on the second floor. Try the sample menu at the outdoor approach.",
+  "credit": "Sample dishes for the game. No prices or live orders."
+ },
+ {
+  "name": "Café 92",
+  "id": "92",
+  "alias": "food cafe 92 café 92 cafe92 cafe 92 coffee",
+  "food": true,
+  "entries": 5,
+  "sourcePin": true,
+  "note": "By PC Saxena Auditorium, across from SOM. The rooftop seating and glazed corner come from campus references. The footprint is an estimate.",
+  "credit": "Sample dishes for the game. No prices or live orders."
+ },
+ {
+  "name": "KReSIT Canteen",
+  "id": "chai",
+  "alias": "food kresit tea chai badlu crescent coffee snacks badlu",
+  "food": true,
+  "entries": 3,
+  "sourcePin": true,
+  "note": "Badlu’s chai stop is on the ground floor by the CSE library. The order point is outside the block.",
+  "credit": "Sample dishes for the game. No prices or live orders."
+ },
+ {
+  "name": "Chaayos at Shack",
+  "id": "shack",
+  "alias": "food shack chai tea",
+  "food": true,
+  "items": [
+   "Chai"
+  ],
+  "sourcePin": true,
+  "note": "The map places this tea stop between SOM and Main Building. Only tea is confirmed for this counter.",
+  "credit": "OpenStreetMap identifies this counter as a tea café."
+ },
+ {
+  "name": "GG Canteen",
+  "id": "gg",
+  "alias": "food gg canteen girish gaitonde",
+  "food": true,
+  "entries": 2,
+  "area": "area",
+  "sourcePin": true,
+  "note": "The second-floor canteen at the Girish Gaitonde Building. This outdoor stop uses the north approach.",
+  "credit": "Sample dishes for the game. No prices or live orders."
+ },
+ {
+  "name": "LHC Food Court",
+  "id": "lhc",
+  "alias": "food lhc canteen chai tea dosa lhc canteen",
+  "food": true,
+  "entries": 2,
+  "area": "area",
+  "sourcePin": true,
+  "note": "The food court is in the lecture hall atrium. Approach it from the western footpath.",
+  "credit": "Sample dishes for the game. No prices or live orders."
+ },
+ {
+  "name": "Shiru Café",
+  "id": "shiru",
+  "alias": "food shiru cafe chai coffee",
+  "food": true,
+  "items": [
+   "Coffee",
+   "Tea",
+   "Juice"
+  ],
+  "sourcePin": true,
+  "note": "A first-floor café between lecture halls. The stop is on the covered walk.",
+  "credit": "IIT Bombay visitor and student guides. The selection is historical."
+ },
+ {
+  "name": "Café Quantum",
+  "id": "quantum",
+  "alias": "food cafe quantum coffee rbtic",
+  "food": true,
+  "items": [
+   "Coffee"
+  ],
+  "sourcePin": false,
+  "note": "The fourth-floor café at the Rahul Bajaj Technology and Innovation Centre. This stop uses the building approach.",
+  "credit": "IIT Bombay visitor and student guides. The selection is historical."
+ },
+ {
+  "name": "Café Coffee Day",
+  "id": "ccd",
+  "alias": "food cafe coffee day ccd chai ccd rahul bajaj",
+  "food": true,
+  "entries": 2,
+  "area": "area",
+  "sourcePin": false,
+  "note": "By Environmental Science and Engineering toward Market Gate. The exact door is unverified.",
+  "credit": "Sample dishes for the game. No prices or live orders."
+ },
+ {
+  "name": "DesCafé",
+  "id": "des",
+  "alias": "food descafe design chai tea coffee",
+  "food": true,
+  "items": [
+   "Tea",
+   "Coffee",
+   "Samosa",
+   "Vada pav"
+  ],
+  "sourcePin": false,
+  "note": "Near the vehicle design lab at IDC. This stop uses the IDC approach.",
+  "credit": "IIT Bombay visitor and student guides. The selection is historical."
+ },
+ {
+  "name": "IIT Co-op Milk & Snacks",
+  "id": "coop",
+  "alias": "food tea chai coffee milk",
+  "food": true,
+  "items": [
+   "Tea",
+   "Coffee"
+  ],
+  "sourcePin": true,
+  "note": "At the eastern edge of campus near Market Gate. Only the listed drinks are modelled.",
+  "credit": "Tea and coffee are marked in the local map data."
+ },
+ {
+  "name": "Aromas Delight Dhaba",
+  "id": "aroma",
+  "alias": "food aroma dhaba h1 aroma dhaba",
+  "food": true,
+  "entries": 2,
+  "sourcePin": true,
+  "note": "Near Hostel 1, on the Hostel Road approach. The precise counter location is unknown.",
+  "credit": "Sample dishes for the game. No prices or live orders."
+ },
+ {
+  "name": "Amul near H4",
+  "id": "amul4",
+  "alias": "food amul ice cream hostel 4 amul parlour near h4",
+  "food": true,
+  "entries": 2,
+  "area": "area",
+  "sourcePin": true,
+  "note": "The parlour is near Hostel 4. Look for this stop on the hostel approach.",
+  "credit": "Sample dishes for the game. No prices or live orders."
+ },
+ {
+  "name": "Amul near H12",
+  "id": "amul12",
+  "alias": "food amul ice cream hostel 12 amul parlour near h12",
+  "food": true,
+  "items": [
+   "Ice cream"
+  ],
+  "sourcePin": true,
+  "note": "This stop uses the Amul Canteen point by the western hostels. Flavours are unverified.",
+  "credit": "Sample dishes for the game. No prices or live orders."
+ },
+ {
+  "name": "H2 Canteen",
+  "id": "h2",
+  "alias": "food hostel 2 canteen",
+  "food": true,
+  "items": [
+   "Shawarma",
+   "Paneer Tagda Frankie",
+   "Sandwich",
+   "Biryani",
+   "Noodles"
+  ],
+  "sourcePin": true,
+  "note": "The small mapped canteen building is just beyond Hostel Road. This is the outdoor approach.",
+  "credit": "Paneer Tagda Frankie was suggested by a player. Other selections follow H2 Canteen’s ordering site. Orders are simulated."
+ },
+ {
+  "name": "H3 Canteen",
+  "id": "h3",
+  "alias": "food hostel 3 canteen chai",
+  "food": true,
+  "entries": 2,
+  "sourcePin": true,
+  "note": "Inside Hostel 3, past the Vitruvians gate. The canteen and the hostel mess are separate. Order here in the courtyard.",
+  "credit": "Sample dishes for the game. No prices or live orders."
+ },
+ {
+  "name": "H3 Fruit Shop",
+  "id": "fruit",
+  "alias": "food h3 juice hostel 3 shri narayan juice parlour",
+  "food": true,
+  "entries": 2,
+  "area": "area",
+  "sourcePin": true,
+  "note": "Shri Narayan Juice Parlour is listed at H3. This stop uses the hostel approach.",
+  "credit": "Sample dishes for the game. No prices or live orders."
+ },
+ {
+  "name": "H5 Canteen",
+  "id": "h5",
+  "alias": "food hostel 5 canteen chai subhash caterers",
+  "food": true,
+  "entries": 2,
+  "sourcePin": true,
+  "note": "The mess doubles as the night canteen. The dishes are examples.",
+  "credit": "Sample dishes for the game. No prices or live orders."
+ },
+ {
+  "name": "Chaayos near H5",
+  "id": "chaayos",
+  "alias": "food chaayos chai tea hostel 5",
+  "food": true,
+  "entries": 2,
+  "sourcePin": true,
+  "note": "This Chaayos is near the hostel hub. Its position on the approach is approximate.",
+  "credit": "Sample dishes for the game. No prices or live orders."
+ },
+ {
+  "name": "Shree Krishna Juice",
+  "id": "juice",
+  "alias": "food new sac soup salad juice shree krishna soup juice salad shree krishna soup, juice & salad",
+  "food": true,
+  "entries": 2,
+  "area": "area",
+  "sourcePin": true,
+  "note": "The juice and soup stall is near New SAC. The marker uses the building approach.",
+  "credit": "Sample dishes for the game. No prices or live orders."
+ },
+ {
+  "name": "H1 Canteen",
+  "id": "h1",
+  "alias": "food hostel 1 canteen",
+  "food": true,
+  "items": [
+   "Coffee",
+   "Ice cream"
+  ],
+  "sourcePin": true,
+  "note": "The canteen is marked inside Hostel 1. This stop uses the outside approach.",
+  "credit": "The local map lists coffee and ice cream categories. Specific flavours and the present menu are unknown."
+ },
+ {
+  "name": "H6 Canteen",
+  "id": "h6",
+  "alias": "food hostel 6 canteen",
+  "food": true,
+  "items": [
+   "Open shawarma",
+   "Omelette with rice"
+  ],
+  "sourcePin": false,
+  "note": "By the Hostel 6 entrance. The exact seat layout is unverified.",
+  "credit": "Student recollections of H6 dishes. No dated vendor menu was located."
+ },
+ {
+  "name": "H10 Canteen",
+  "id": "h10",
+  "alias": "food hostel 10 canteen chai",
+  "food": true,
+  "items": [
+   "Cutting chai",
+   "Tadka Maggi",
+   "Egg cheese Maggi",
+   "Paneer paratha",
+   "Aloo paratha",
+   "Coffee"
+  ],
+  "sourcePin": false,
+  "note": "Inside Hostel 10. This stop uses the Main Gate Road approach.",
+  "credit": "Selected from Hostel 10’s archived canteen menu."
+ },
+ {
+  "name": "H12–14 Canteen",
+  "id": "h12",
+  "alias": "food hostel 12 canteen hostel 13 canteen hostel 14 canteen h13 canteen h14 canteen chai",
+  "food": true,
+  "items": [
+   "Chicken biryani",
+   "Tea"
+  ],
+  "sourcePin": false,
+  "note": "The western hostels share a night canteen in their basement mess. Order outside the conical roof.",
+  "credit": "The 2024–25 Eateries Booklet identifies the shared mess. Dishes come from H12 diner reports."
+ },
+ {
+  "name": "Domino’s Pizza",
+  "id": "pizza",
+  "alias": "food pizza dominos",
+  "food": true,
+  "items": [
+   "Pizza"
+  ],
+  "sourcePin": false,
+  "note": "The student guide places this outlet near H1. The marker is on the approach and the storefront is unverified.",
+  "credit": "IIT Bombay visitor and student guides. The selection is historical."
+ },
+ {
+  "name": "H9 Canteen",
+  "id": "h9",
+  "alias": "food hostel 9 canteen",
+  "food": true,
+  "items": [
+   "Plain Maggi",
+   "Veg Maggi",
+   "Egg Maggi"
+  ],
+  "sourcePin": true,
+  "note": "The mapped counter is near the H9 mess. The current dishes are unverified.",
+  "credit": "Sample dishes in IIT Bombay’s 2024 night canteen tender. The current vendor menu is unknown."
+ },
+ {
+  "name": "H15 Canteen",
+  "id": "h15",
+  "alias": "food hostel 15 canteen",
+  "food": true,
+  "items": [
+   "Plain Maggi",
+   "Veg Maggi",
+   "Egg Maggi"
+  ],
+  "area": "area",
+  "sourcePin": false,
+  "note": "Open area near H15 A Wing. The serving point and current dishes are unverified.",
+  "credit": "Sample dishes in IIT Bombay’s 2024 night canteen tender. The current vendor menu is unknown."
+ },
+ {
+  "name": "Civil Café",
+  "id": "civil",
+  "alias": "food civil cafe",
+  "food": true,
+  "items": [],
+  "sourcePin": true,
+  "note": "This is the outdoor approach to Civil Café. The counter and its menu have not been verified.",
+  "credit": "Sample dishes for the game. No prices or live orders."
+ },
+ {
+  "name": "Dhaba",
+  "id": "dhaba",
+  "alias": "food library dhaba",
+  "food": true,
+  "items": [],
+  "sourcePin": true,
+  "note": "This is the outdoor approach to Dhaba. The counter and its menu have not been verified.",
+  "credit": "Sample dishes for the game. No prices or live orders."
+ },
+ {
+  "name": "Staff Canteen",
+  "id": "staff",
+  "alias": "food staff",
+  "food": true,
+  "items": [],
+  "sourcePin": true,
+  "note": "This is the outdoor approach to Staff Canteen. The counter and its menu have not been verified.",
+  "credit": "Sample dishes for the game. No prices or live orders."
+ },
+ {
+  "name": "IMK Bakery",
+  "id": "bakery",
+  "alias": "food bakery h11",
+  "food": true,
+  "items": [],
+  "sourcePin": true,
+  "note": "This is the outdoor approach to IMK Bakery. The counter and its menu have not been verified.",
+  "credit": "Sample dishes for the game. No prices or live orders."
+ },
+ {
+  "name": "Aahar Welfare Society",
+  "id": "aahar",
+  "alias": "food aahar",
+  "food": true,
+  "items": [],
+  "sourcePin": true,
+  "note": "This is the outdoor approach to Aahar Welfare Society. The counter and its menu have not been verified.",
+  "credit": "Sample dishes for the game. No prices or live orders."
+ },
+ {
+  "name": "Main Gate Road",
+  "id": "avenue",
+  "alias": "avenue palms",
+  "sourcePin": false,
+  "note": "Look past the split in the lanes toward the avenue of palms. Individual trunks and the short fences are estimates from the tours."
+ },
+ {
+  "name": "Himadri",
+  "id": "himadri",
+  "alias": "apartments",
+  "sourcePin": false,
+  "note": "Look for the bilingual sign above the red awning. Gate position and storey count are estimates."
+ },
+ {
+  "name": "Boat House",
+  "id": "boat",
+  "alias": "boat house boathouse sunset lake bench",
+  "sourcePin": false,
+  "note": "At the end of Boathouse Path, sit by the water and watch the light change over Powai Lake. The viewpoint is approximate."
+ },
+ {
+  "name": "Sameer Hill lookout",
+  "id": "lookout",
+  "alias": "summit ridge samir hill viewpoint",
+  "sourcePin": false,
+  "note": "Look south toward campus, with the wire boundary on your left. The exposed path and shrubs draw on July 2024 views."
+ },
+ {
+  "name": "Padmavihar Guest House",
+  "id": "padma",
+  "alias": "padma vihar guest house guests",
+  "sourcePin": true,
+  "note": "The tall block beyond the garden. The recessed window rows and blue vertical glazing follow a 2024 photograph."
+ },
+ {
+  "name": "Vanvihar Guest House",
+  "id": "van",
+  "alias": "van vihar guest house guests",
+  "sourcePin": true,
+  "note": "Next to Padmavihar. The red porch roof and pale entrance follow the alumni photo. The approach angle is estimated."
+ },
+ {
+  "name": "New SAC",
+  "id": "new-sac",
+  "alias": "sports student activity centre new sac table tennis",
+  "sourcePin": true,
+  "note": "South of Gymkhana near the Evergreen residences. The auditorium and table tennis hall are inside."
+ },
+ {
+  "name": "State Bank of India · SAC",
+  "id": "sbi",
+  "alias": "sbi bank sac",
+  "sourcePin": true,
+  "note": "The branch is at Old SAC. The bank and its ATM have separate pins. The blue signs are game markers. The frontage is unverified."
+ },
+ {
+  "name": "SBI ATM · SAC",
+  "id": "atm",
+  "alias": "sbi cash machine state bank atm",
+  "sourcePin": true,
+  "note": "Near the bank at Old SAC. The ATM pin comes from Campus Daily."
+ },
+ {
+  "name": "Volleyball Courts · Old SAC",
+  "id": "volleyball",
+  "alias": "sports ",
+  "sourcePin": false,
+  "note": "Two outdoor courts at Old SAC. The east approach and the layout inside the mapped pitches are estimates."
+ },
+ {
+  "name": "H3 Football Ground",
+  "id": "h3-field",
+  "alias": "sports  hostel 3 football ground",
+  "sourcePin": true,
+  "note": "The small football ground inside the H3 wings. Markings and goals are schematic."
+ },
+ {
+  "name": "New Swimming Pool",
+  "id": "pool",
+  "alias": "sports swim pool aquatics",
+  "sourcePin": true,
+  "note": "Look southeast at the pool pair. The map pin is near the access side. Lane positions are illustrative."
+ },
+ {
+  "name": "Indoor Sports Complex",
+  "id": "indoor",
+  "alias": "sports badminton indoor stadium",
+  "sourcePin": false,
+  "note": "Look north across the steps at the arched spans. The courts are inside."
+ },
+ {
+  "name": "Football Field",
+  "id": "football",
+  "alias": "sports ",
+  "sourcePin": true,
+  "note": "West of the cricket oval, towards Hostel 5. The goals and markings are fitted to the pitch."
+ },
+ {
+  "name": "Hockey Ground",
+  "id": "hockey",
+  "alias": "sports ",
+  "sourcePin": true,
+  "note": "The long axis follows the mapped ground east of cricket. Markings are schematic."
+ },
+ {
+  "name": "Cricket Ground",
+  "id": "cricket",
+  "alias": "sports ",
+  "sourcePin": false,
+  "note": "The central oval follows the mapped ground. The pitch position is approximate."
+ },
+ {
+  "name": "Basketball Courts",
+  "id": "courts",
+  "alias": "sports ",
+  "sourcePin": false,
+  "note": "Two mapped courts east of New SAC. The hoops and markings are schematic."
+ },
+ {
+  "name": "Squash Court",
+  "id": "squash",
+  "alias": "sports ",
+  "sourcePin": false,
+  "note": "The court is marked west of Convocation Hall. Its entrance is unverified."
+ },
+ {
+  "name": "Western Tennis Courts",
+  "id": "west-tennis",
+  "alias": "sports ",
+  "sourcePin": false,
+  "note": "The western bank of courts is next to squash. Net and line spacing are estimates."
+ },
+ {
+  "name": "H16 Canteen",
+  "id": "h16",
+  "alias": "food hostel 16 canteen",
+  "food": true,
+  "items": [
+   "Plain Maggi",
+   "Veg Maggi",
+   "Egg Maggi"
+  ],
+  "area": "area",
+  "sourcePin": true,
+  "note": "H16 has a documented night canteen. The stop uses the C Wing approach because the exact door is unknown.",
+  "credit": "Sample dishes in IIT Bombay’s 2024 night canteen tender. The current vendor menu is unknown."
+ },
+ {
+  "name": "Tansa Canteen",
+  "id": "tansa-food",
+  "alias": "food hostel tansa shree ganesh canteen",
+  "food": true,
+  "items": [
+   "Plain Maggi",
+   "Veg Maggi",
+   "Egg Maggi"
+  ],
+  "sourcePin": false,
+  "note": "The map marks Shree Ganesh Snack Center near Tansa. The night menu is a tender sample.",
+  "credit": "Sample dishes in IIT Bombay’s 2024 night canteen tender. The current vendor menu is unknown."
+ }
+]

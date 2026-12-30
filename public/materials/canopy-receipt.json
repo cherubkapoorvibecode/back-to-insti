@@ -1,0 +1,60 @@
+{
+  "purpose": "Estimated ground vegetation and crown groups, in local metres east and south from 19.132 N, 72.915 E. Original groups use bounding discs. Additional road branches use a separate strip and disc. A group can represent overlapping crowns. Understory, branches, individual trunks, species and exact heights are estimates.",
+  "coverage": "No gap interpolation. All added geometry must fit inside positive cells of cover.npy, a one-metre sample grid. For groups, each touched cell must also pass a green-colour test on Sentinel imagery. A ten-metre image pixel alone cannot establish a tree location.",
+  "references": [
+    {
+      "title": "Meta and World Resources Institute, Canopy Height Maps v2. Source imagery © Vantor. CC BY 4.0. Local grid used without spatial smoothing.",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "gridSHA256": "889ca7df0f7d6eebf1b789f85cf2025e863d7a343abeed0905fb6adff2451821"
+    },
+    {
+      "title": "33,174 mapped samples in Vineet Gala’s IITB Simulator. Derived from the same height source, so these are correlated estimates. Reprojected and filtered here.",
+      "url": "https://github.com/vineetgala/iitbsimulator/blob/7656cbdbde8d9d0675e749703781bb6c6eb97e91/data/trees.json",
+      "license": "https://github.com/vineetgala/iitbsimulator/blob/7656cbdbde8d9d0675e749703781bb6c6eb97e91/LICENSE-DATA.md",
+      "sha256": "fcc55b24321b376f3632922746d591d31f9e7e43ea1ce9e6c9d81881625691ab"
+    },
+    {
+      "title": "Contains modified Copernicus Sentinel data 2026, via Vineet Gala. Used as a colour check.",
+      "url": "https://github.com/vineetgala/iitbsimulator/blob/7656cbdbde8d9d0675e749703781bb6c6eb97e91/tex/sat.jpg",
+      "sha256": "1d668ef6aac62bc53a5de7360cc82e6607bbdd68598d67e08a2c776c683525d6"
+    },
+    {
+      "title": "Mapped paths, building and water exclusions. © OpenStreetMap contributors and Overture Maps. Adapted database available under ODbL 1.0.",
+      "url": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "groundSHA256": "84f403c73ecba07097ab9d656bbfb95e2f3ae4fe6268f7cf61a54d9e9965ae30",
+      "approachesSHA256": "7cd570a2eee930cf59597c9fa65a2dcd7023b5b84f1a5a04d009656204dbc028"
+    }
+  ],
+  "groundPhotos": {
+    "hall": "https://commons.wikimedia.org/wiki/File:IITBConvocationHall.JPG",
+    "hostel2": "https://commons.wikimedia.org/wiki/File:Hostel_2_gate_(2152743578).jpg",
+    "92": "https://commons.wikimedia.org/wiki/File:Cafe92_in_collage.jpg",
+    "main": "https://commons.wikimedia.org/wiki/File:Main_building_in_IIT_Bombay.jpg",
+    "library": "https://commons.wikimedia.org/wiki/File:IITB_Library_Building.JPG",
+    "ridge": "https://commons.wikimedia.org/wiki/File:Views_from_Sameer_Hill_in_IIT_Bombay_in_Mumbai._6.jpg",
+    "road": "https://commons.wikimedia.org/wiki/File:IITB_main_road_in_the_morning.JPG"
+  },
+  "rules": {
+    "groups": "X, Z, height, radius, colour index and zero-based source sample number. Rounded to the nearest metre after inverse registration. Only eligible on soil with at least three metres of measured cover. Reject occupied points and crowns too close to another trunk, building entrances or key sightlines. Radius ends before a zero cell or a failed colour check.",
+    "satellite": "Convert local x,z to image metres with x1=1.000274x-0.011954z+208.863 and z1=0.011961x+1.000066z+135.352. Pixel indexes are floor(400+x1/10), floor(400+z1/10). Test G >= R-1, G >= B+7 and 2G-R-B >= 14 in 8-bit sRGB.",
+    "edge": "X, Z, measured height. Low cover, one positive cell per clump, at the edges of taller green stands.",
+    "skirt": "Radius of the added branches in canopy.json order. Never larger than the original verified radius. Zero means no change.",
+    "photos": "X, Z, estimated height, radius, photograph key, measured height. One estimated group each behind the hall sign, inside the H2 gate and to the left of Café 92.",
+    "beds": "X, Z, measured height, photo key, shape and height limit. Clipped to a single positive cell.",
+    "low": "X, Z, measured height, region (0 for Sameer Hill or 1 for Main Gate Road) and height cap in centimetres. Soil, image and raw canopy support required. Exact understory is unobserved. The game excludes cells occupied by trunk collisions."
+  },
+  "model": "woodland.json",
+  "sha256": "b0f0c5f18bd06fd1e1f9fca9623590e2165b3285f42f2d7f994cff7654587755",
+  "roadBranches": {
+    "file": "road-canopy.json",
+    "sha256": "299135a5cf8e45b7804b0ddbb45b99389b5d7cbc1c95b97266f8899eb136757a",
+    "methodReference": "https://openstreet3d.org/examples/survey/",
+    "inputs": "Existing campus.json way geometry and terrain, canopy.json, woodland.json, surface.bin and the height and satellite layers above. No OpenStreet3D point cloud or US geometry.",
+    "rows": "Parent index in canopy.json followed by woodland.groups, local x and z for tip, radius in metres, lower and upper limits in absolute scene decimetres, OSM way ID.",
+    "sampling": "Take sections at 2.4 m intervals along mapped drives at least 5.5 m wide. Check centre and two lateral offsets. Require the existing hard surface and an existing broad canopy parent close enough to reach the target. No extra trunks.",
+    "support": "The strip is a capsule of radius 1.07 m. The leafy tip has its own disc. Require all touched cells to pass the colour check and have at least 8 m of raw cover. Exclude buildings, water and courts. The lower limit is 4.9 m above the highest terrain vertex in the envelope. Upper bounds use the lowest estimated canopy top and the parent height. Model clearance is a visual constraint, not a real-world measurement.",
+    "checks": "1,872 boughs on 982 existing groups, across 101 mapped ways. Independently checked against 92,024 distinct one-metre cells. Use scripts/road-canopy.py cover.npy surface.bin --check from the project root.",
+    "terms": "Derived using the credited sources above, including modified Copernicus Sentinel imagery, CC BY 4.0 canopy estimates and ODbL 1.0 street data."
+  }
+}

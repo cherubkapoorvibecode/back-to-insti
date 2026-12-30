@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="./sun.svg">
+<link rel="stylesheet" href="./guide.css?v=2">
+<title>Campus directory · IIT Bombay</title>
+<style>
+.top{display:grid;grid-template-columns:1fr 1.14fr;align-items:center;gap:3.5vw;margin:32px 0}
+.top p{max-width:48ch;margin:14px 0 21px}.top img{width:100%;display:block;aspect-ratio:1.98;border-radius:8px;object-fit:cover;object-position:center 66%}
+.top h1{font-size:clamp(37px,5vw,64px)}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+input,select{font:inherit;color:#173c31;padding:12px 15px;border-radius:7px;background:#fffef9;border:1px solid #a1ae99;min-width:0}
+input{flex:1 1 230px}select{max-width:100%;flex:0 1 auto}
+form{margin:21px 0 10px}.count{font-size:13px;margin:12px 0}
+.entries{display:grid;grid-template-columns:1fr 1fr;gap:0 40px}
+.entry{border-top:1px solid #d2d7c6;padding:13px 0;display:flex;align-items:baseline;gap:14px;justify-content:space-between}
+.entry div{min-width:0}.entry a{font-weight:640;text-decoration:none}.entry a:hover{text-decoration:underline}
+.open,.entry span,.meta{font-size:13px;color:#697363;display:block;margin-top:2px}.entry .open{color:#914618;white-space:nowrap}.entry .quiet{color:#697363;font-weight:400}
+.entry .price{color:#69512c}.row a{font-size:14px}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:27px 0}
+.plans a{display:block;text-decoration:none;padding:17px 18px;border-radius:8px;background:#e7ecdf;font-weight:620}.plans a:hover{background:#e0e5ce}.plans span{display:block;font-size:13px;color:#576454;font-weight:400;margin-top:6px}
+.grid{margin-bottom:26px}.pictures{grid-template-columns:repeat(3,minmax(0,1fr))}.pictures h3{font-size:28px}
+details{margin:17px 0 30px;font-size:14px}summary{cursor:pointer;color:#814419;font-weight:600}
+#stay,#sports,#hostels{margin-top:47px}
+@media(max-width:850px){.top{grid-template-columns:1fr;gap:20px}.top p{max-width:none}.top img{aspect-ratio:2.36}.plans,.pictures{grid-template-columns:1fr 1fr}.entries{grid-template-columns:1fr}}
+@media(max-width:590px){.plans,.pictures{grid-template-columns:1fr}.plans{gap:7px}.plans a{padding:12px}.top{margin-top:21px}.row{gap:8px}select{flex:1}#stay,#sports,#hostels{margin-top:30px}.entry{gap:6px;font-size:15px}.entry span,.entry .open{font-size:12px}}
+</style>
+</head>
+<body>
+<main>
+<header><a href="./"><img alt="" src="sun.svg">IIT Bombay</a><nav><a href="#food">Food</a><a href="#hostels">Hostels</a><a href="#stay">Guest houses</a><a href="#sports">Sports &amp; SAC</a><a href="#routes">Walks</a><a href="./sources.html">Comparisons</a></nav></header>
+<div class="top">
+<div><small>Powai, Mumbai &nbsp; / &nbsp; 111 places</small><h1>Campus directory</h1>
+<p>Find a cup of chai, visit your old hostel or head out to the courts. Choose a place to start there, or follow the gold dots on a <a href="#routes">guided walk</a>.</p>
+<a class="start" href="./?place=gate">Enter through Main Gate <b>→</b></a></div>
+<a href="./?place=gulmohar"><img alt="The garden tables at Gulmohar in the game" src="references/walk-gulmohar.jpg"></a>
+</div>
+<section id="food">
+<div class="row"><h2>What are you craving?</h2><a href="https://campusdaily.in/visit?tab=food">Check Campus Daily ↗</a></div>
+<p>Search 35 stops by dish or place. Select the name to visit, or open a menu to order in the game. At Gulmohar Garden Café you can sit down with your order. No money or messages change hands.</p>
+<form class="row" id="f"><input id="search" type="search" aria-label="Find a place or dish" placeholder="Try masala tea, dosa or H3" maxlength="90"><select id="scope" aria-label="Choose a list"><option value="all">All food stops</option><option value="menus">Searchable samples</option><option value="halls">Hostel canteens</option><option value="samples">Sample selections</option><option value="only">Location only</option></select></form>
+<div id="count" class="count" role="status"></div>
+<div id="catalog" class="entries"></div>
+<details><summary>About these samples</summary>
+<p class="source">These short menus are for play. Check with the venue for dishes, hours and prices.</p>
+<p class="source"><a href="./walk.html#menu">Food and location references</a></p></details>
+</section>
+<section id="hostels"><small>Student residences</small><h2>Find your hostel</h2>
+<p>Choose a residence or go straight to its canteen. H12, H13 and H14 share a night canteen. A mess alone does not confirm a separate snack counter. Where the counter is unclear, the walk stops at an outdoor approach.</p>
+<div class="grid pictures">
+<figure><a href="./?place=hostel3&amp;to=h3"><img src="references/walk-hostel3.jpg" alt="The Vitruvians gate"></a><figcaption><h3><a href="./?place=hostel3&amp;to=h3">Through the H3 gate</a></h3><p>Follow the hostel drive to the night canteen. The <a href="./?place=h3-field">small football pitch</a> is further inside, between the wings.</p></figcaption></figure>
+<figure><a href="./?place=western&amp;to=h12"><img src="references/walk-western.jpg" alt="The western hostel group around the shared mess"></a><figcaption><h3><a href="./?place=western&amp;to=h12">Under the cone</a></h3><p>Start between the western hostels and find the shared mess. The order point is outside, near the conical roof.</p></figcaption></figure>
+<figure><a href="./?place=hostel14"><img src="references/check-hostel14.jpg" alt="Paired circular openings in a stair bay facing the H14 courtyard"></a><figcaption><h3><a href="./?place=hostel14">The Silicon Ship</a></h3><p>Paired round openings and weathered concrete follow a <a href="https://commons.wikimedia.org/wiki/File:Hostel_14_of_IIT_Bombay.jpg">night photo of H14</a>. The photo does not identify the wing. Only one courtyard face of B Wing uses this estimated profile.</p></figcaption></figure>
+</div>
+<div class="entries" id="houses"></div>
+<details><summary>How the names and positions were checked</summary>
+<p class="source">The <a href="https://campusdaily.in/visit?tab=map">Campus Daily map</a> and <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> share some data. Comparing the two helps spot misplaced markers, but cannot establish survey precision. For the 20 numbered residences and Tansa, I compared hostel, wing and ground markers against building outlines. H5, H6, H9 and H14 use B Wing. H13 uses Technosky A instead of the playing ground. H15 uses the mapped A Wing footprint. The marker for H16 is C Wing, with A further north. A pin locates a building or area. Directions lead to an accessible position nearby.</p>
+<p class="source">Names follow <a href="https://gymkhana.iitb.ac.in/instiapp/explore">InstiApp</a>, <a href="https://www.iitb.ac.in/students/students-affair-office">Student Affairs</a>, <a href="https://gymkhana.iitb.ac.in/~hostelaffairs/hostels/">Hostel Affairs</a> and the hostel sites. H8 uses <a href="https://gymkhana.iitb.ac.in/~hostel8/">Woodlands</a> and H9 uses <a href="https://gymkhana.iitb.ac.in/~hostel9/">Pluto</a>. H17 is <a href="https://gymkhana.iitb.ac.in/~hostelaffairs/hostels/h17/">Cordelia</a>, searchable by its older name Kings Landing. <a href="https://iitb.ac.in/breaking-news/iit-bombay-inaugurates-hostel-19">H19</a> is west of H18. No current H20 site could be verified. <a href="https://acr.iitbombay.org/project-evergreen-completion-ceremony/">Evergreen</a> covers H7, H8 and H21. The estimated ten levels follow <a href="https://evergreen.iitbombay.org/wp-content/uploads/2024/12/Project-Evergreen-Monthly-Report-November-2024-compressed.pdf#page=4">construction photos</a>. Details of many hostel façades remain simplified.</p>
+<p class="source">Other height references include <a href="https://deanips.iitb.ac.in/project/255/hostel-4">the H4 project</a>, <a href="https://gymkhana.iitb.ac.in/~hostel10/">Phoenix</a> and <a href="https://www.iitb.ac.in/sites/www.iitb.ac.in/files/tenders/2022-08/Techspecofhoslnet.pdf#page=2">the older hostel floor schedule</a>. An <a href="https://www.iitb.ac.in/deanpl/tenders/kitchen%20equipment-hos18/NIT-Web%20Publication%20-Hostel18-Kitchen%20Equipment.pdf">H18 kitchen tender</a> documents facilities without identifying a current night counter. The <a href="https://www.scribd.com/document/960759756/Eateries-Booklet-Edition-1-removed-removed">student eateries guide</a> helps distinguish shared and after-hours counters.</p>
+</details>
+</section>
+<section id="stay"><small>By the pond</small><h2>Three guest houses</h2>
+<p>Their footprints come from the map. Window counts, roof details, porch orientation and levels are estimated from photos. Select any game view to walk around the exterior.</p>
+<div class="grid pictures" id="guestViews"></div>
+<p class="source">The <a href="https://iitb.ac.in/breaking-news/inauguration-new-jalvihar-guesthouse">April 2026 renovation</a> may have changed Jalvihar. The <a href="https://www.openstreetmap.org/way/568771387">mapped pond</a> uses an estimated level. At Vanvihar and Padmavihar one broad crown each is supported by a photo and the height grid. The two palms visible in an older Jalvihar photo lacked matching canopy support in that location and were omitted.</p>
+</section>
+<section id="sports"><small>Gymkhana and the activity centres</small><h2>From the pool to Old SAC</h2>
+<p><a href="./?place=courts&amp;play=1">Shoot a free throw</a> or <a href="./?place=pool&amp;play=1">swim a length</a>. Release in the green zone for a shot, or hold to swim. The <a href="https://gymkhana.iitb.ac.in/sports/aquatics">Aquatics Club photos</a> informed the pool markings, railings and flags. The <a href="https://gymkhana.iitb.ac.in/sports/basketball">Basketball Club</a> describes the facilities. Court colours, lines, equipment, entry points and surrounding structures are approximate. Indoor facilities are represented from outside.</p>
+<div class="grid pictures" id="facilityViews"></div>
+<div class="entries" id="sportList"></div>
+<p class="source">At <a href="./?place=sac">Old SAC</a>, the <a href="https://www.openstreetmap.org/node/13873158391">SBI branch</a> and <a href="./?place=atm">ATM</a> have separate Campus Daily pins. Their blue labels help you find them. The actual façade is unverified. Two mapped dirt pitches occupy part of the larger SAC outline. The outdoor courts follow the club description, with the east edge open as an estimated approach.</p>
+</section>
+<section id="routes"><small>On foot or by cycle</small><h2>Pick a walk</h2>
+<p>The <a href="./walk.html#film">eight video references</a> show individual landmarks and stretches of road. These routes connect them on the existing map. Cuts in the films leave gaps, so the gold dots give in-game directions. They do not trace the camera’s exact path. Foliage follows the <a href="./walk.html#canopy">canopy checks</a>.</p>
+<div class="plans" id="legs"></div>
+</section>
+<footer><span>Powai · Local walk · Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a></span><a href="./walk.html">Tour notes</a><a href="#top">Back to top ↑</a></footer>
+</main>
+<script type="module" src="./guide.js"></script>
+</body></html>

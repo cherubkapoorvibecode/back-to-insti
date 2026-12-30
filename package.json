@@ -1,0 +1,14 @@
+{
+  "name": "back-to-insti",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "An unofficial 3D walk through IIT Bombay, built for the browser",
+  "engines": { "node": ">=20" },
+  "license": "SEE LICENSE IN LICENSE",
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "test": "node scripts/check.mjs && node scripts/test-lake.mjs && node scripts/test-carrom.mjs",
+    "test:browser": "node scripts/browser-suite.mjs"
+  }
+}

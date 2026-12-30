@@ -1,0 +1,236 @@
+{
+  "menus": {
+    "92": [
+      [
+        "Food",
+        "",
+        "Plain Maggi",
+        ""
+      ],
+      [
+        "Food",
+        "",
+        "Masala Maggi",
+        ""
+      ],
+      [
+        "Food",
+        "",
+        "Cheese Maggi",
+        ""
+      ],
+      [
+        "Food",
+        "",
+        "Plain Fries",
+        ""
+      ],
+      [
+        "Drinks",
+        "",
+        "Cold coffee",
+        ""
+      ]
+    ],
+    "gulmohar": [
+      [
+        "Drinks",
+        "",
+        "Masala Tea",
+        ""
+      ],
+      [
+        "Food",
+        "",
+        "Mysore Sada Dosa",
+        ""
+      ],
+      [
+        "Food",
+        "",
+        "Uttapam",
+        ""
+      ],
+      [
+        "Drinks",
+        "",
+        "Watermelon juice",
+        ""
+      ]
+    ],
+    "chai": [
+      [
+        "Drinks",
+        "",
+        "Cutting chai",
+        ""
+      ],
+      [
+        "Drinks",
+        "",
+        "Tea without sugar",
+        ""
+      ],
+      [
+        "Food",
+        "",
+        "Vada pav",
+        ""
+      ]
+    ],
+    "restaurant": [
+      [
+        "Food",
+        "",
+        "Paneer kadai",
+        ""
+      ],
+      [
+        "Food",
+        "",
+        "Boondi raita",
+        ""
+      ]
+    ],
+    "amul4": [
+      [
+        "Food",
+        "",
+        "Ice cream",
+        ""
+      ],
+      [
+        "Drinks",
+        "",
+        "Milk",
+        ""
+      ]
+    ],
+    "aroma": [
+      [
+        "Food",
+        "",
+        "Dal",
+        ""
+      ],
+      [
+        "Food",
+        "",
+        "Roti",
+        ""
+      ]
+    ],
+    "ccd": [
+      [
+        "Drinks",
+        "",
+        "Cappuccino",
+        ""
+      ],
+      [
+        "Drinks",
+        "",
+        "Espresso",
+        ""
+      ]
+    ],
+    "h3": [
+      [
+        "Food",
+        "",
+        "Maggi",
+        ""
+      ],
+      [
+        "Drinks",
+        "",
+        "Chai",
+        ""
+      ]
+    ],
+    "h5": [
+      [
+        "Food",
+        "",
+        "Paratha",
+        ""
+      ],
+      [
+        "Drinks",
+        "",
+        "Tea",
+        ""
+      ]
+    ],
+    "juice": [
+      [
+        "Drinks",
+        "",
+        "Orange juice",
+        ""
+      ],
+      [
+        "Food",
+        "",
+        "Fruit salad",
+        ""
+      ]
+    ],
+    "lhc": [
+      [
+        "Food",
+        "",
+        "Sada dosa",
+        ""
+      ],
+      [
+        "Drinks",
+        "",
+        "Kulhad tea",
+        ""
+      ]
+    ],
+    "chaayos": [
+      [
+        "Drinks",
+        "",
+        "Chai",
+        ""
+      ],
+      [
+        "Food",
+        "",
+        "Toast",
+        ""
+      ]
+    ],
+    "gg": [
+      [
+        "Food",
+        "",
+        "Poha",
+        ""
+      ],
+      [
+        "Food",
+        "",
+        "Onion uttapam",
+        ""
+      ]
+    ],
+    "fruit": [
+      [
+        "Drinks",
+        "",
+        "Juice",
+        ""
+      ],
+      [
+        "Food",
+        "",
+        "Fruit chaat",
+        ""
+      ]
+    ]
+  }
+}

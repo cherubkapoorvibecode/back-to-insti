@@ -1,0 +1,88 @@
+const assert=require('node:assert/strict'),{chromium}=require('playwright')
+const base='http://127.0.0.1:4196/',shots=process.env.CAPTURE_DIR
+async function run(b,phone){
+ const name=phone?'phone':'desktop',p=await b.newPage({viewport:phone?{width:390,height:844}:{width:1300,height:814},isMobile:phone,hasTouch:phone})
+ p.setDefaultTimeout(40000)
+ const errors=[]
+ p.on('pageerror',e=>errors.push(e.message))
+ p.on('response',r=>{if(r.status()>=400)errors.push(r.url())})
+ const see=s=>p.waitForSelector(s,{state:'visible'})
+ const click=s=>phone?p.tap(s):p.click(s)
+ const state=()=>p.evaluate(()=>JSON.parse(localStorage.getItem('powai.day.2')))
+ const snap=async label=>{if(shots)await p.screenshot({path:shots+'/'+name+'-'+label+'.jpg',quality:93})}
+ const eq=(s,t)=>p.waitForFunction(([s,t])=>document.querySelector(s)?.textContent===t,[s,t])
+ const count=n=>eq('#openPlan span',n+' / 8')
+ const stop=id=>click('#dayStops [data-stop="'+id+'"]')
+ const gate=async()=>{await p.goto(base+'?place=gate');await see('#invite')}
+ await gate()
+ await click('#takeRide');await see('#cancel');await click('#skipStop')
+ await eq('#dayName','Take a seat in class');await count(0)
+ assert(!await p.isVisible('#cancel'))
+ assert.deepEqual((await state()).stops,[])
+ await gate();await eq('#dayName','Take a seat in class')
+ await click('#openPlan');await see('#dayPlan')
+ assert.equal(await p.locator('#dayStops li.visited').count(),0)
+ assert.equal(await p.locator('#dayStops li.suggested button').first().getAttribute('data-stop'),'classroom')
+ await stop('pool');await see('#sessionPlan')
+ await eq('#gameTitle','New Swimming Pool')
+ if(phone)await p.tap('#gamePlay');else {await p.keyboard.down('Space');await p.waitForFunction(()=>parseInt(document.querySelector('#gameStat').textContent)>=5);await p.keyboard.up('Space')}
+ await click('#sessionPlan');await see('#dayPlan');await count(0)
+ assert.equal(await p.locator('#dayStops li.visited').count(),0)
+ await click('#dayPlan .close');await see('#gamePlay')
+ await click('#sessionPlan');await stop('hostel2')
+ await eq('#gameTitle','H2 · The Wild Ones');await count(1)
+ assert.deepEqual((await state()).stops,['hostel2'])
+ if(!phone)assert((await state()).best>=5&&(await state()).best<50)
+ await eq('#dayName','Visit IDC terrace')
+ await click('#sessionPlan');await snap('choose');await click('#dayStops li:has([data-stop=classroom]) button:last-child')
+ await see('#cancel');await eq('#dayName','Take a seat in class');await count(1)
+ await click('#skipRide');await see('#sessionDay')
+ await eq('#dayName','Maggi at Café 92');await count(2)
+ await click('#sessionPlan');await stop('boat');await eq('#action span','Stand up');await count(3)
+ await eq('#dayName','Chai & dosa at Gulmohar')
+ await click('#skipStop');await eq('#dayName','Maggi at Café 92')
+ await click('#skipStop');await eq('#dayName','Swim a length')
+ await click('#skipStop');await eq('#dayName','Visit Sameer Hill')
+ await click('#skipStop');await eq('#dayName','Visit IDC terrace')
+ await click('#skipStop');await eq('#dayName','Chai & dosa at Gulmohar');await count(3)
+ await click('#openPlan');await stop('classroom');await see('#sessionDay');await count(3)
+ await click('#sessionPlan');await stop('92');await see('#food')
+ await p.fill('#dishFilter','Plain Fries');await click('#dishes button:visible');await click('#placeOrder');await click('#placeOrder')
+ await see('#consume');await click('#consume');await count(3)
+ assert.deepEqual((await state()).stops,['hostel2','classroom','boat'])
+ console.log(name,'Skip during route, reload, leave pool, H2, change route to class, sunset, wraparound, no duplicates, no fries credit')
+ await p.evaluate(()=>localStorage.setItem('powai.day.2',JSON.stringify({stops:['gulmohar','92','courts','pool','hill','hostel2','idc','boat'],best:50})))
+ await gate();await count(7);await eq('#dayName','Take a seat in class')
+ assert(!await p.isVisible('#skipStop'))
+ await click('#skipRide');await count(8);await see('#sessionPlan')
+ assert((await state()).stops.includes('courts'))
+ await click('#sessionPlan');await click('#resetDay');await count(0);await see('#invite')
+ await eq('#dayName','Chai & dosa at Gulmohar')
+ assert.deepEqual((await state()).stops,[])
+ await click('#explore');await click('[data-place="courts"]');await see('#gamePlay');await click('#gamePlay');await see('#sessionDay')
+ await count(0);await click('#sessionPlan');await stop('hill');await count(1)
+ assert.deepEqual((await state()).stops,['hill'])
+ console.log(name,'Old save migration, class on real visit only, in-session reset, basketball optional, direct switch to hill')
+ if(phone){
+  await click('#gameExit');await see('#invite')
+  for(const [width,height] of [[320,568],[375,667],[844,390],[390,844]]){
+   await p.setViewportSize({width,height})
+   await p.waitForTimeout(250)
+   await snap('size'+width)
+   for(const selector of ['#invite','#skipStop','#openPlan']){
+    const r=await p.locator(selector).boundingBox()
+    assert(r&&r.x>=0&&r.x+r.width<=width+1,selector+' off screen '+width)
+   }
+   await click('#openPlan')
+   assert(await p.locator('#dayPlan').evaluate(el=>el.scrollWidth<=el.clientWidth+1))
+   await click('#dayPlan .close')
+  }
+ }
+ assert.deepEqual(errors,[]);await p.close()
+ console.log('PASS',name)
+}
+async function main(){
+ const b=await chromium.launch({channel:'chrome',headless:true,args:['--enable-webgl','--ignore-gpu-blocklist']})
+ try{for(const phone of [false,true])await run(b,phone)}finally{await b.close()}
+}
+main().catch(e=>{console.error(e);process.exitCode=1})

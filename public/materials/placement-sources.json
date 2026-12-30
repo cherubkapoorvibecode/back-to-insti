@@ -1,0 +1,437 @@
+{
+  "map": "Map adaptations under ODbL 1.0, https://opendatacommons.org/licenses/odbl/1-0/ © OpenStreetMap contributors and Overture Maps via Vineet Gala, https://github.com/vineetgala/iitbsimulator/blob/7656cbdbde8d9d0675e749703781bb6c6eb97e91/LICENSE-DATA.md",
+  "heightSources": "sat = Google Open Buildings 2.5D Temporal, CC BY 4.0. Other estimates from floor counts (levels), photo interpretation (photo), or a general estimate (est). Heights are not surveyed.",
+  "heights": [
+    {
+      "way": 52511393,
+      "name": "Electrical Engineering (Annex)",
+      "estimatedMetres": 11.0,
+      "method": "levels"
+    },
+    {
+      "way": 52511749,
+      "name": "Hostel 13",
+      "estimatedMetres": 26.5,
+      "method": "sat"
+    },
+    {
+      "way": 52656554,
+      "name": "Hostel 2",
+      "estimatedMetres": 10.5,
+      "method": "est"
+    },
+    {
+      "way": 52664000,
+      "name": "Hostel 5 A",
+      "estimatedMetres": 10.5,
+      "method": "photo"
+    },
+    {
+      "way": 52664001,
+      "name": "Hostel 5 B",
+      "estimatedMetres": 10.5,
+      "method": "photo"
+    },
+    {
+      "way": 52664002,
+      "name": "Hostel 5 C",
+      "estimatedMetres": 10.5,
+      "method": "photo"
+    },
+    {
+      "way": 657830879,
+      "name": "0th Wing of Hostel-1",
+      "estimatedMetres": 7.6,
+      "method": "levels"
+    },
+    {
+      "way": 975941335,
+      "name": "Hostel 18",
+      "estimatedMetres": 33.5,
+      "method": "sat"
+    },
+    {
+      "way": 1413776727,
+      "name": "Academic Science Block-2",
+      "estimatedMetres": 28.0,
+      "method": "levels"
+    },
+    {
+      "way": 1520836508,
+      "name": "Staff Canteen",
+      "estimatedMetres": 4.2,
+      "method": "levels"
+    },
+    {
+      "way": 1521331139,
+      "name": "Academic Science Block-1",
+      "estimatedMetres": 38.2,
+      "method": "levels"
+    },
+    {
+      "way": 1522807789,
+      "name": "Desai Sethi School of Entrepreneurship",
+      "estimatedMetres": 28.0,
+      "method": "levels"
+    }
+  ],
+  "road": {
+    "way": 556314742,
+    "estimatedRunningWidth": 4.6,
+    "existingWidthWithShoulders": 6.2
+  },
+  "trees": "Grid source Meta and WRI, source imagery © Maxar, CC BY 4.0. Coordinates are local metres, x east and z south of 19.132 N, 72.915 E. PositiveTo is the distance to the nearest zero cell boundary. The grid supports canopy, not a surveyed trunk. Photos are references only.",
+  "added": [
+    {
+      "place": "Main Building · behind the left palm",
+      "x": 57,
+      "z": -63,
+      "estimatedHeight": 8,
+      "supportedRadius": 2.85,
+      "shape": "spreading",
+      "gridHeight": 8,
+      "positiveTo": 2.92,
+      "reference": "https://commons.wikimedia.org/wiki/File:Main_building_in_IIT_Bombay.jpg",
+      "photographer": "Shishirdasika",
+      "license": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+      "place": "H2 · middle right driveway crown",
+      "x": -255,
+      "z": -463,
+      "estimatedHeight": 11,
+      "supportedRadius": 2.72,
+      "shape": "column",
+      "gridHeight": 16,
+      "positiveTo": 13.51,
+      "reference": "https://commons.wikimedia.org/wiki/File:Hostel_2_gate_(2152743578).jpg",
+      "photographer": "Ashish Gupta from Noida, India",
+      "license": "https://creativecommons.org/licenses/by/2.0"
+    },
+    {
+      "place": "H2 · far right driveway crown",
+      "x": -254,
+      "z": -471,
+      "estimatedHeight": 10.6,
+      "supportedRadius": 2.9,
+      "shape": "column",
+      "gridHeight": 15,
+      "positiveTo": 9.51,
+      "reference": "https://commons.wikimedia.org/wiki/File:Hostel_2_gate_(2152743578).jpg",
+      "photographer": "Ashish Gupta from Noida, India",
+      "license": "https://creativecommons.org/licenses/by/2.0"
+    },
+    {
+      "place": "SJMSOM · front tree on right",
+      "x": 50,
+      "z": 39,
+      "estimatedHeight": 9,
+      "supportedRadius": 8,
+      "shape": "spreading",
+      "gridHeight": 9,
+      "positiveTo": 14.5,
+      "reference": "https://commons.wikimedia.org/wiki/File:Shailesh_J_Mehta_School_of_Management_IIT_Bombay.jpg",
+      "photographer": "Shishirdasika",
+      "license": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+      "place": "SJMSOM · tree on left",
+      "x": 48,
+      "z": 25,
+      "estimatedHeight": 15,
+      "supportedRadius": 6.2,
+      "shape": "spreading",
+      "gridHeight": 15,
+      "positiveTo": 16.5,
+      "reference": "https://commons.wikimedia.org/wiki/File:Shailesh_J_Mehta_School_of_Management_IIT_Bombay.jpg",
+      "photographer": "Shishirdasika",
+      "license": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+      "place": "Main Building · dense foliage behind the median",
+      "x": 59,
+      "z": -105,
+      "estimatedHeight": 9,
+      "supportedRadius": 5.97,
+      "shape": "spreading",
+      "gridHeight": 9,
+      "positiveTo": 6.36,
+      "reference": "https://commons.wikimedia.org/wiki/File:Main_building_in_IIT_Bombay.jpg",
+      "photographer": "Shishirdasika",
+      "license": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+      "place": "Main Building · near right crown",
+      "x": 103,
+      "z": -98,
+      "estimatedHeight": 5,
+      "supportedRadius": 3.43,
+      "shape": "column",
+      "gridHeight": 5,
+      "positiveTo": 3.5,
+      "reference": "https://commons.wikimedia.org/wiki/File:Main_building_in_IIT_Bombay.jpg",
+      "photographer": "Shishirdasika",
+      "license": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+      "place": "Convocation Hall · left of the drive",
+      "x": -14,
+      "z": -20,
+      "estimatedHeight": 13,
+      "supportedRadius": 5.08,
+      "shape": "spreading",
+      "gridHeight": 14,
+      "positiveTo": 5.15,
+      "reference": "https://commons.wikimedia.org/wiki/File:IITBConvocationHall.JPG",
+      "photographer": "Arne Hückelheim",
+      "license": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+      "place": "Convocation Hall · behind sign",
+      "x": -22,
+      "z": -29.5,
+      "estimatedHeight": 13,
+      "supportedRadius": 4.93,
+      "shape": "spreading",
+      "gridHeight": 14,
+      "positiveTo": 5.32,
+      "reference": "https://commons.wikimedia.org/wiki/File:IITBConvocationHall.JPG",
+      "photographer": "Arne Hückelheim",
+      "license": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+      "place": "Hostel 2 · right-hand side of drive",
+      "x": -255,
+      "z": -457,
+      "estimatedHeight": 12,
+      "supportedRadius": 5.2,
+      "shape": "spreading",
+      "gridHeight": 16,
+      "positiveTo": 17.0,
+      "reference": "https://commons.wikimedia.org/wiki/File:Hostel_2_gate_(2152743578).jpg",
+      "photographer": "Ashish Gupta from Noida, India",
+      "license": "https://creativecommons.org/licenses/by/2.0"
+    },
+    {
+      "place": "Hostel 2 · left of the blue porch",
+      "x": -265,
+      "z": -452,
+      "estimatedHeight": 17,
+      "supportedRadius": 8.71,
+      "shape": "spreading",
+      "gridHeight": 20,
+      "positiveTo": 17.0,
+      "reference": "https://commons.wikimedia.org/wiki/File:Hostel_2_gate_(2152743578).jpg",
+      "photographer": "Ashish Gupta from Noida, India",
+      "license": "https://creativecommons.org/licenses/by/2.0"
+    },
+    {
+      "place": "Café 92 · left of entrance",
+      "x": 90,
+      "z": -2,
+      "estimatedHeight": 10,
+      "supportedRadius": 2.47,
+      "shape": "spreading",
+      "gridHeight": 10,
+      "positiveTo": 2.55,
+      "reference": "https://commons.wikimedia.org/wiki/File:Cafe_92_IIT_Bombay.jpg",
+      "photographer": "Shishirdasika",
+      "license": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+      "place": "Civil · palm silhouette height from two photos",
+      "x": 113,
+      "z": -82,
+      "estimatedHeight": 13.1,
+      "supportedRadius": 2.66,
+      "shape": "gate-palm",
+      "gridHeight": 8,
+      "positiveTo": 7.38,
+      "reference": "https://commons.wikimedia.org/wiki/File:IITBCivilEnigineering.JPG",
+      "photographer": "Arne Hückelheim",
+      "license": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+      "place": "Civil · palm silhouette height from two photos",
+      "x": 114,
+      "z": -78,
+      "estimatedHeight": 12,
+      "supportedRadius": 2.66,
+      "shape": "gate-palm",
+      "gridHeight": 6,
+      "positiveTo": 7.5,
+      "reference": "https://commons.wikimedia.org/wiki/File:IITBCivilEnigineering.JPG",
+      "photographer": "Arne Hückelheim",
+      "license": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+      "place": "Civil · palm silhouette height from two photos",
+      "x": 115,
+      "z": -75,
+      "estimatedHeight": 12.8,
+      "supportedRadius": 2.66,
+      "shape": "gate-palm",
+      "gridHeight": 5,
+      "positiveTo": 8.63,
+      "reference": "https://commons.wikimedia.org/wiki/File:IITBCivilEnigineering.JPG",
+      "photographer": "Arne Hückelheim",
+      "license": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+      "place": "Civil · palm silhouette height from two photos",
+      "x": 113,
+      "z": -67,
+      "estimatedHeight": 12.5,
+      "supportedRadius": 2.66,
+      "shape": "gate-palm",
+      "gridHeight": 6,
+      "positiveTo": 8.5,
+      "reference": "https://commons.wikimedia.org/wiki/File:IITBCivilEnigineering.JPG",
+      "photographer": "Arne Hückelheim",
+      "license": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+      "place": "Civil · palm silhouette height from two photos",
+      "x": 113,
+      "z": -63,
+      "estimatedHeight": 13.2,
+      "supportedRadius": 2.66,
+      "shape": "gate-palm",
+      "gridHeight": 7,
+      "positiveTo": 8.5,
+      "reference": "https://commons.wikimedia.org/wiki/File:IITBCivilEnigineering.JPG",
+      "photographer": "Arne Hückelheim",
+      "license": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+      "place": "Civil · palm silhouette height from two photos",
+      "x": 113,
+      "z": -60,
+      "estimatedHeight": 12.9,
+      "supportedRadius": 2.66,
+      "shape": "gate-palm",
+      "gridHeight": 8,
+      "positiveTo": 8.63,
+      "reference": "https://commons.wikimedia.org/wiki/File:IITBCivilEnigineering.JPG",
+      "photographer": "Arne Hückelheim",
+      "license": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+      "place": "H6 · fork behind the Vikings sign",
+      "x": -834,
+      "z": -370,
+      "estimatedHeight": 9.6,
+      "supportedRadius": 1.99,
+      "shape": "spreading",
+      "gridHeight": 11,
+      "positiveTo": 2.12,
+      "reference": "https://commons.wikimedia.org/wiki/File:Hostle6entrance.jpg",
+      "photographer": "Gaussgsm",
+      "license": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+      "place": "H6 · upright beside the left gate",
+      "x": -830,
+      "z": -375,
+      "estimatedHeight": 10,
+      "supportedRadius": 2.65,
+      "shape": "column",
+      "gridHeight": 14,
+      "positiveTo": 8.28,
+      "reference": "https://commons.wikimedia.org/wiki/File:Hostle6entrance.jpg",
+      "photographer": "Gaussgsm",
+      "license": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+      "place": "H6 · behind the left gate",
+      "x": -828,
+      "z": -379,
+      "estimatedHeight": 10,
+      "supportedRadius": 2.55,
+      "shape": "column",
+      "gridHeight": 11,
+      "positiveTo": 6.52,
+      "reference": "https://commons.wikimedia.org/wiki/File:Hostle6entrance.jpg",
+      "photographer": "Gaussgsm",
+      "license": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+      "place": "H6 · right verge beside gate",
+      "x": -822,
+      "z": -371,
+      "estimatedHeight": 12,
+      "supportedRadius": 3.4,
+      "shape": "column",
+      "gridHeight": 15,
+      "positiveTo": 7.91,
+      "reference": "https://commons.wikimedia.org/wiki/File:Hostle6entrance.jpg",
+      "photographer": "Gaussgsm",
+      "license": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+      "place": "H6 · right of the lane",
+      "x": -820,
+      "z": -378,
+      "estimatedHeight": 9,
+      "supportedRadius": 2.44,
+      "shape": "column",
+      "gridHeight": 10,
+      "positiveTo": 4.74,
+      "reference": "https://commons.wikimedia.org/wiki/File:Hostle6entrance.jpg",
+      "photographer": "Gaussgsm",
+      "license": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+      "place": "H6 · tree on right beyond gate",
+      "x": -816,
+      "z": -386,
+      "estimatedHeight": 5,
+      "supportedRadius": 1.78,
+      "shape": "column",
+      "gridHeight": 5,
+      "positiveTo": 3.54,
+      "reference": "https://commons.wikimedia.org/wiki/File:Hostle6entrance.jpg",
+      "photographer": "Gaussgsm",
+      "license": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+      "place": "H13 · rounded crown in front of the middle stair tower",
+      "x": -1044,
+      "z": -291,
+      "estimatedHeight": 8,
+      "supportedRadius": 4.78,
+      "shape": "spreading",
+      "gridHeight": 8,
+      "positiveTo": 5.15,
+      "reference": "https://commons.wikimedia.org/wiki/File:H13_IIT_Bombay.jpg",
+      "photographer": "Shishirdasika",
+      "license": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+      "place": "H13 · broad crown to the right of the bridge",
+      "x": -1050,
+      "z": -308,
+      "estimatedHeight": 13,
+      "supportedRadius": 6.87,
+      "shape": "spreading",
+      "gridHeight": 13,
+      "positiveTo": 7.11,
+      "reference": "https://commons.wikimedia.org/wiki/File:H13_IIT_Bombay.jpg",
+      "photographer": "Shishirdasika",
+      "license": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+      "place": "H13 · tree at the right of the lawn in the photo",
+      "x": -1066,
+      "z": -310,
+      "estimatedHeight": 11,
+      "supportedRadius": 4.16,
+      "shape": "spreading",
+      "gridHeight": 11,
+      "positiveTo": 4.3,
+      "reference": "https://commons.wikimedia.org/wiki/File:H13_IIT_Bombay.jpg",
+      "photographer": "Shishirdasika",
+      "license": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  ]
+}

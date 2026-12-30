@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#202c25">
+<meta name="description" content="Take a self-guided 3D walk, cycle, auto or Tum-Tum ride around a reconstruction of the IIT Bombay campus in Powai, Mumbai.">
+<title>back to insti · IIT Bombay</title>
+<meta property="og:title" content="back to insti · IIT Bombay">
+<meta property="og:description" content="One more ride through Main Gate. Walk back to your hostel, grab Maggi at Café 92 and catch sunset by the lake.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="./sun.svg">
+<link rel="stylesheet" href="./style.css?v=insti10">
+</head>
+<body>
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+<symbol id="mapicon" viewBox="0 0 24 24"><path d="M2 5l6-2 8 3 6-2v15l-6 2-8-3-6 2zM8 3v15m8-12v15"/></symbol>
+<symbol id="tune" viewBox="0 0 24 24"><path d="M8 18V6l12-3v12M8 9l12-3"/><ellipse cx="5" cy="18" rx="3" ry="2.3"/><ellipse cx="17" cy="15" rx="3" ry="2.3"/></symbol>
+<symbol id="cup" viewBox="0 0 24 24"><path d="M3 9h14v4a6 6 0 0 1-6 6H9a6 6 0 0 1-6-6zM17 9h2a3 3 0 0 1 0 6h-2M2 21h17M6 6c2-1-2-2 0-4m5 4c2-1-2-2 0-4m5 4c2-1-2-2 0-4"/></symbol>
+<symbol id="walk" viewBox="0 0 24 24"><circle cx="14" cy="4" r="1.9"/><path d="M6 13l1-4 5-2 3 5 4 1M12 7l-2 7 5 2 1 6m-6-8-2 5-4 2"/></symbol>
+<symbol id="cycle" viewBox="0 0 24 24"><circle cx="5" cy="16" r="4"/><circle cx="19" cy="16" r="4"/><path d="m5 16 4-8 3.5 8H5m7 0 4.5-8H9L8 5H6m13 11-3-12h3m-9 1H8"/></symbol>
+<symbol id="bus" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="16" rx="3"/><path d="M4 7h16M4 13h16M7 16h1m8 0h1M7 19v2m10-2v2M12 7v6"/></symbol>
+<symbol id="auto" viewBox="0 0 24 24"><path d="M3 17H2V7q0-2 2-2h10q2 0 3 2l3 6 2 1v3h-2M8 17h7m-1-1V6M9 6v7H3m11-1h5"/><circle cx="5.5" cy="17.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+<symbol id="cameraIcon" viewBox="0 0 24 24"><path d="M3 6h4l2-3h6l2 3h4a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="4"/></symbol>
+<symbol id="cross" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+<symbol id="help" viewBox="0 0 24 24"><path d="M7.5 8a4.6 4.6 0 1 1 7.7 3.3C13 13 12 13 12 15m0 3.8v.25" stroke-width="2.4"/></symbol>
+<symbol id="talk" viewBox="0 0 24 24"><path d="M6 17H5a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3h14a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-7l-6 5zM7 8h10M7 12h6"/></symbol>
+<symbol id="speaker" viewBox="0 0 24 24"><path d="M4 9h4l5-5v16l-5-5H4zM16 8a6 6 0 0 1 0 8M19 5a10 10 0 0 1 0 14"/></symbol>
+<symbol id="muted" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 9l6 6m0-6-6 6"/></symbol>
+</svg>
+<canvas id="world" aria-label="Explore the IIT Bombay campus in 3D"></canvas>
+<div id="splash"><img src="sun.svg" width="70" height="70" alt=""><h1>back to insti</h1><div id="loading" role="status">Loading the campus map…</div></div>
+<div id="ui" hidden>
+<header>
+<div class="brand"><img src="./sun.svg" width="40" alt=""><div>back to insti<small>IIT Bombay</small></div></div>
+<button class="pill" id="explore" aria-haspopup="dialog"><svg><use href="#cup"/></svg>Things to do</button>
+<button class="pill" id="atlas" title="Campus map (M)"><svg><use href="#mapicon"/></svg>Map <kbd>M</kbd></button>
+<button class="pill report" id="report" data-report aria-label="Feedback" title="Feedback about this place"><svg><use href="#talk"/></svg><span>Feedback</span></button>
+<button class="pill round" id="music" title="Music and credits" aria-label="Music and credits"><svg><use href="#tune"/></svg></button>
+<button class="pill round" id="how" aria-label="How to explore"><svg><use href="#help"/></svg></button>
+</header>
+<aside id="invite" hidden>
+<button id="daySmall" aria-haspopup="dialog"></button>
+<button id="dayPicture" aria-label="See the day plan"><img id="dayPhoto" src="./references/walk-table.jpg" alt=""></button>
+<div id="dayCopy"><button id="openPlan" aria-haspopup="dialog"><b id="dayCaption"></b><span></span><em>All stops</em><svg><use href="#arrow"/></svg></button><strong id="dayName" aria-live="polite"></strong>
+<div class="options"><button id="takeRide"></button><button id="skipRide"></button><button id="skipStop" title="Suggest another stop">Skip</button></div></div>
+<button id="dismiss" aria-label="Minimize suggestion"><svg><use href="#cross"/></svg></button>
+</aside>
+<div id="excursion" hidden><svg><use href="#auto"/></svg><span>To Gulmohar</span><button id="pace" title="Switch between normal and 3× playback" aria-label="Change ride speed">3×</button><button id="arriveNow">Arrive now</button><button id="endRide" aria-label="Stop ride"><svg><use href="#cross"/></svg></button></div>
+<button id="tableChat" hidden><svg><use href="#talk"/></svg>Talk over chai</button>
+<button id="localPlay" hidden></button>
+<button id="pin" hidden><svg><use href="#cup"/></svg><span></span></button>
+<button id="action" hidden><span></span><kbd>R</kbd></button>
+<button class="takePicture" aria-label="Take a postcard" aria-haspopup="dialog" title="Take a postcard (C)"><svg><use href="#cameraIcon"/></svg></button>
+<div id="notice" role="status"></div>
+<div id="snack" hidden><span id="snackName"></span><button id="consume"></button><button id="putAway" aria-label="Put away order"><svg><use href="#cross"/></svg></button></div>
+<div id="stick" hidden><i></i></div>
+<footer>
+<button id="mini" title="Open campus map" aria-label="Open campus map"><canvas id="miniC" width="304" height="304"></canvas></button>
+<div class="info">
+<button id="here" aria-label="About this location"><span></span> <small>ⓘ</small></button>
+<div id="fact" hidden></div>
+<div class="nxt"><button id="next"><svg><use href="#arrow"/></svg><span></span></button><button id="cancel" title="End directions" hidden><svg><use href="#cross"/></svg></button></div>
+</div>
+<div class="ride">
+<div class="trip" hidden><button id="pauseBus">Pause</button><button id="reverseBus">Reverse</button></div>
+<div id="speed"></div>
+<div class="modes pill">
+<button title="Walk (1)" aria-pressed="true"><svg><use href="#walk"/></svg>Walk</button>
+<button title="Cycle (2 or F)"><svg><use href="#cycle"/></svg>Cycle</button>
+<button title="Auto (3 or T)"><svg><use href="#auto"/></svg>Auto</button>
+<button title="Ride the historical campus bus (4 or B)"><svg><use href="#bus"/></svg>Tum-Tum</button>
+</div>
+</div>
+</footer>
+<a id="osm" target="_blank" rel="noopener" href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>
+<a id="byline" href="https://cherubkapoor.com" target="_blank" rel="noopener noreferrer" aria-label="By Cherub Kapoor (opens in a new tab)">By <span>Cherub Kapoor</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+</div>
+<section id="session" hidden aria-label="Campus activity">
+<div id="look"></div>
+<button class="takePicture" aria-label="Take a postcard" aria-haspopup="dialog" title="Take a postcard (C)"><svg><use href="#cameraIcon"/></svg></button>
+<div class="game-top"><div><strong id="gameTitle"></strong><span id="gameStat"></span></div><button class="report" id="activityReport" data-report aria-label="Feedback"><svg><use href="#talk"/></svg></button><button id="gameExit">Leave <svg><use href="#cross"/></svg></button></div>
+<div id="sessionPath"><button id="sessionDay" hidden></button><button id="sessionPlan" aria-haspopup="dialog">All stops</button></div>
+<div class="game-bottom">
+<div id="gameHint" role="status"></div>
+<div id="gauge" hidden><i id="progress"></i><i id="targetZone"></i></div>
+<div class="game-buttons"><button id="gamePlay"></button><button id="gameExtra"></button><button id="roomGame" hidden>Carrom</button></div>
+</div>
+</section>
+<dialog id="carrom" aria-label="A game of carrom">
+<button class="close" aria-label="Back to friends"><svg><use href="#cross"/></svg></button>
+<div class="eyebrow" id="carromHome"></div>
+<h2>One quick game?</h2>
+<div class="matchScore"><b>You <span id="myScore">0</span></b><span id="boardTurn" role="status"></span><b>Friend <span id="theirScore">0</span></b></div>
+<canvas id="board" width="1200" height="1200" tabindex="0" aria-label="Aim on the board with a tap or left and right arrows. Press Enter to strike."></canvas>
+<div class="carromTools"><div>
+<label>Striker <input type="range" min="97" max="503" value="300" id="slide"></label>
+<label>Power <input type="range" min="0" max="100" value="72" id="power"></label></div>
+<button id="strike">Strike</button></div>
+<p>Tap the board to aim. First to 5 wins. Any coin scores 1, the queen scores 2. Pocket the striker and lose 1. Score to shoot again.</p>
+</dialog>
+<dialog id="postcards" aria-label="Postcards from insti">
+<button class="close" aria-label="Close postcards"><svg><use href="#cross"/></svg></button>
+<div id="stampBook">
+<div class="eyebrow" id="bookCount"></div>
+<h2>Postcards from insti</h2>
+<p>Look for a gold star on the camera. Tap it or press C to catch the moment. Your first shot of each moment stays in this browser.</p>
+<div id="stampGrid"></div>
+</div>
+<div id="print">
+<div class="eyebrow" id="printStatus" role="status"></div>
+<img alt="Campus postcard">
+<form id="personalise" hidden autocomplete="off"><label for="caption">Your caption · download only</label>
+<div><input id="caption" maxlength="52" placeholder="Meet me at Gulloo?" autocomplete="off"><button id="ink" type="submit">Apply</button></div></form>
+<div class="printButtons"><a id="saveCard" download>Save photo</a><button id="signCard">Add a note</button><button id="allCards">My album</button><button id="resumeDay">Keep exploring</button></div>
+</div>
+</dialog>
+<dialog id="dayPlan" aria-labelledby="dayTitle">
+<button class="close" aria-label="Close day plan"><svg><use href="#cross"/></svg></button>
+<small class="eyebrow" id="dayCount"></small><h2 id="dayTitle">Your campus path</h2>
+<div class="dayTrack"><div id="dayFill"></div></div>
+<p>Choose any stop. Tap its photo to jump in or Route for directions.</p>
+<div id="rideOption"><button id="gateRide"><svg><use href="#auto"/></svg>Ride from Main Gate to Gulmohar<svg><use href="#arrow"/></svg></button></div><ol id="dayStops"></ol><button id="resetDay">Start another day</button>
+</dialog>
+<dialog id="feedback" aria-label="Place feedback">
+<button class="close" aria-label="Close feedback"><svg><use href="#cross"/></svg></button>
+<form id="correction">
+<small class="eyebrow">back to insti</small>
+<h2>Save a place note</h2>
+<label for="reportPlace">Place</label>
+<select id="reportPlace" required></select>
+<fieldset><legend>What needs a look?</legend>
+<label><input type="radio" name="problem" value="Missing" checked><span>Missing</span></label>
+<label><input type="radio" name="problem" value="Inaccurate"><span>Looks wrong</span></label>
+<label><input type="radio" name="problem" value="Bug"><span>Bug</span></label>
+<label><input type="radio" name="problem" value="Other"><span>Other</span></label>
+</fieldset>
+<label for="correctionNote">What do you remember?</label>
+<textarea id="correctionNote" placeholder="A landmark, a shortcut or a detail you remember. The year helps too." maxlength="1200" required></textarea>
+<div id="photoField">
+<input hidden type="file" accept="image/jpeg,image/png,image/webp" id="reportPhoto" aria-label="Picture of the place">
+<img id="photoPreview" hidden alt="Selected picture">
+<div class="photoActions"><button type="button" id="addPhoto"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="9" r="1.5"/><path d="m4 17 4-4 3 3 5-6 5 6"/></svg><span>Add a picture</span></button>
+<button type="button" id="removePhoto" hidden>Remove</button>
+<small id="photoInfo" role="status">Optional · JPG, PNG or WebP up to 12 MB</small></div></div>
+<p id="reportPrivacy"></p><div id="reportStatus" role="alert"></div>
+<button type="submit" id="sendReport">Download note</button>
+</form>
+<div id="thanks" hidden><h2>Your place note</h2><p id="reportSummary" role="status"></p><button id="backToGame">Back to campus</button></div>
+</dialog>
+<dialog id="credits" aria-label="Music and credits">
+<button class="close" aria-label="Close credits"><svg><use href="#cross"/></svg></button>
+<small class="eyebrow">IIT Bombay / Powai</small>
+<h2>Music &amp; credits</h2>
+<section class="song">
+<small>Music on your device</small><h3>Choose your soundtrack</h3>
+<p id="songTitle">Pick a song to loop during this visit. It stays in this tab.</p>
+<audio id="player" controls loop preload="metadata"></audio>
+<input type="file" id="audioFile" accept="audio/*" hidden><button id="loadTrack">Play a local file</button><button id="clearTrack" hidden>Remove track</button>
+</section>
+<h3>About the game</h3>
+<p>Made by Cherub Kapoor, H2 · The Wild Ones.</p>
+<a class="creatorLink" href="https://cherubkapoor.com" target="_blank" rel="noopener noreferrer" title="Cherub Kapoor · Opens in a new tab">See other things by the creator<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+<h4>Thanks to</h4>
+<p>The <a href="https://www.insti.app/map" target="_blank" rel="noopener">InstiMap</a> team at DevCom, including <a href="https://medium.com/@210100132/3d-map-iit-b-29350a6e71bf" target="_blank" rel="noopener">Sanskar Gosavi, Vedant Thakre, Abhijat Bharadwaj and Palash Mittal</a>, for their work mapping campus.</p>
+<p><a href="https://campusdaily.in/visit?tab=food" target="_blank" rel="noopener">Campus Daily</a> for location references, <a href="https://deanips.iitb.ac.in/" target="_blank" rel="noopener">IIT Bombay’s infrastructure office</a> for campus plans and <a href="https://dsource.in/dcontent/idc-archive/assets/projects/doc/idc-onkar-khot-p2-report.pdf#page=25" target="_blank" rel="noopener">Onkar Khot</a> for his IDC study of the Tum-Tum routes.</p>
+<p><a href="https://iitb-campus-explorer-powai.shloksane11.chatgpt.site/map" target="_blank" rel="noopener">IIT Bombay Campus Explorer</a>, the hostel communities, the Guest House and IIT Bombay’s <a href="https://gymkhana.iitb.ac.in/sports/aquatics" target="_blank" rel="noopener">Aquatics</a> and <a href="https://gymkhana.iitb.ac.in/sports/basketball" target="_blank" rel="noopener">Basketball</a> clubs for local details.</p>
+<h4>Through their eyes</h4>
+<p>The classroom combines details from <a href="https://commons.wikimedia.org/wiki/File:IITB_Large_hall_in_lecture_hall_complex.JPG" target="_blank" rel="noopener">Prateek Karandikar’s lecture hall photograph</a> and <a href="https://www.iitb.ac.in/lecture-hall-complex-lhc-booking" target="_blank" rel="noopener">IIT Bombay’s LHC gallery</a>. The layout and seating are approximate. The class and its participants are fictional.</p>
+<p>Reference photographs by Shishirdasika and Arne Hückelheim. Thanks to the creators of the <a href="./walk.html#film" target="_blank" rel="noopener">eight campus tours</a> for views of everyday life.</p>
+<h4>Maps, terrain and rendering</h4>
+<p>Thanks to <a href="https://github.com/vineetgala/iitbsimulator" target="_blank" rel="noopener">Vineet Gala</a> for sharing campus data and materials. © OpenStreetMap contributors and Overture Maps, <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a>. Heights include Google Open Buildings estimates, CC BY 4.0. Contains modified Copernicus Sentinel data 2026. Textures and daylight from Poly Haven, CC0.</p>
+<p><a href="./changes.html" target="_blank" rel="noopener">Compare the buildings</a> · <a href="./sources.html#woodland" target="_blank" rel="noopener">Canopy sources</a> · <a href="./sources.html#fieldwork" target="_blank" rel="noopener">Photo credits and field notes</a></p>
+<p>© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> · ODbL. Terrarium elevation tiles, Meta and WRI canopy heights v2 (source imagery © Vantor, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), and <a href="./vendor/LICENSE" target="_blank" rel="noopener">Three.js</a>. See the <a href="./sources.html" target="_blank" rel="noopener">sources, licenses and estimates</a>.</p>
+<p>Independent reconstruction. The hostel room, friends, dialogue, crowd and activities are fictional. The crocodile ride at the Boat House is fictional. The animals’ positions and movements do not represent sightings. Terrace viewpoints use the model roofs and imply no physical access.</p>
+</dialog>
+<dialog id="things" aria-labelledby="thingsTitle">
+<button class="close" aria-label="Close activities"><svg><use href="#cross"/></svg></button>
+<small class="eyebrow">IIT Bombay / Powai</small>
+<h2 id="thingsTitle">Things to do</h2>
+<div class="exploreTools">
+<button id="openAlbum"><svg><use href="#cameraIcon"/></svg>Postcards <span id="stampCount"></span></button>
+<div role="group" aria-label="Outdoor light and weather"><button data-sky="day" aria-pressed="true">Daylight</button><button data-sky="gold" aria-pressed="false">Golden hour</button><button data-sky="rain" aria-pressed="false">Monsoon</button></div>
+</div>
+<div class="moreAtInsti"><button id="dayList"><svg><use href="#mapicon"/></svg> My campus path <svg><use href="#arrow"/></svg></button><a class="creatorLink" href="https://cherubkapoor.com" target="_blank" rel="noopener noreferrer" title="Cherub Kapoor · Opens in a new tab">See other things by the creator<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg></a></div>
+<div id="tabRow"><button id="picks" aria-pressed="true">Experiences</button><button id="kitchens" aria-pressed="false">Food &amp; chai</button><button id="showCredits" aria-label="Music and credits">Credits</button></div>
+<section id="activities" aria-label="Experiences"></section>
+<section id="cafes" hidden>
+<input type="search" id="foodSearch" placeholder="Find a canteen, café or dish" aria-label="Find a canteen, café or dish" autocomplete="off">
+<div id="spots"></div></section>
+<div class="extraLinks"><button data-report>Save a place note</button><a data-coffee aria-disabled="true" title="Support link coming soon"><svg><use href="#cup"/></svg>Buy Me a Coffee</a></div>
+</dialog>
+<dialog id="food" aria-labelledby="foodName">
+<button class="close" aria-label="Close menu"><svg><use href="#cross"/></svg></button>
+<small class="eyebrow">Campus kitchens</small>
+<h2 id="foodName"></h2>
+<p id="foodNote"></p>
+<button id="special" hidden><img src="references/walk-table.jpg" alt=""><span>Sit down for chai &amp; dosa<small>Masala Tea + Mysore Sada Dosa</small></span><svg><use href="#arrow"/></svg></button>
+<div id="foodFilters" hidden><input type="search" id="dishFilter" placeholder="Search dishes" aria-label="Search dishes" autocomplete="off"><select id="course" aria-label="Menu category"></select></div>
+<section id="dishes" aria-label="Menu"></section>
+<section id="receipt" hidden role="status">
+<svg viewBox="0 0 136 84" aria-hidden="true">
+<ellipse cx="68" cy="63" rx="60" ry="16" fill="#e1d3af" stroke="none"/>
+<ellipse cx="68" cy="59" rx="59" ry="16" fill="#fffdf5" stroke="#796e51"/>
+<path d="M76 33 Q110 20 98 43 Q93 51 83 49" fill="none" stroke="#b35931" stroke-width="5"/>
+<path d="M38 28 L43 54 Q48 68 79 57 L85 28Z" fill="#c1683e" stroke="#934825"/>
+<ellipse cx="61.5" cy="28" rx="23.5" ry="7" fill="#ffdbab" stroke="#a8552c"/>
+<ellipse cx="61.5" cy="29" rx="19.5" ry="4.5" fill="#883d1b" stroke="none"/>
+<path d="M54 19 Q59 14 54 10 Q50 6 55 2 M65 17 Q69 12 65 8 Q62 5 66 2" stroke="#928468"/>
+</svg>
+<h3>Order ready</h3><p></p>
+</section>
+<button id="placeOrder" disabled>Choose something</button>
+<small class="sim">Simulated order · <button data-report>Suggest a correction</button></small>
+</dialog>
+<dialog id="guide">
+<button class="close" aria-label="Close"><svg><use href="#cross"/></svg></button>
+<h2>Explore Powai</h2>
+<p>Open the suggestion to plan a day. Choose Things to do for a ride, class, terrace views, a hostel visit or a game. In activities, use the buttons or press Space and E. Press Esc to leave. Students and traffic across campus are simulated. Steer or switch modes to take over a guided ride.</p>
+<div class="keys">
+<span>Move & turn</span><b>W A S D &nbsp; / &nbsp; ↑ ← ↓ →</b>
+<span>Run or ride faster</span><b>Hold Shift</b>
+<span>Look around</span><b>Drag the scene</b>
+<span>Zoom / first person</span><b>Scroll &nbsp; / &nbsp; V</b>
+<span>Walk / cycle / auto / bus</span><b>1 &nbsp; 2 &nbsp; 3 &nbsp; 4</b>
+<span>Order or sit by the lake</span><b>R</b>
+<span>Take a postcard</span><b>C</b>
+<span>Place story / map</span><b>E &nbsp; / &nbsp; M</b>
+</div>
+<p>Tap the camera when you see a star. Look in Things to do for your postcard album, weather and clues. Photos stay in this browser. Add a note before saving a copy.</p>
+<p>Try Carrom in any hostel room. Tap the board or use the arrow keys to aim and press Strike.</p>
+<p>At the Boat House, choose Ride a crocodile. Drag or use the left and right arrows to steer, hold Space to go faster and press E to switch views.</p>
+<p>Tum-Tum boards at the nearest stop and follows Main Gate Road automatically. Click Walk to get off. This recreates a historical ride.</p>
+<p>On touchscreens, drag on the left to move and the right to look. Tap the place name for a tip, or the arrow below it for directions.</p>
+<div class="links"><button id="guideCredits">Music &amp; credits</button><a href="./directory.html" target="_blank" rel="noopener">Campus directory ↗</a><a href="./changes.html" target="_blank" rel="noopener">Before and after ↗</a><a href="./walk.html" target="_blank" rel="noopener">Tour notes ↗</a><a href="./sources.html" target="_blank" rel="noopener">Sources & accuracy ↗</a><a id="coffee" data-coffee aria-disabled="true" title="Support link coming soon">Buy Me a Coffee</a></div>
+</dialog>
+<dialog id="panel">
+<div id="sheet">
+<section class="list"><h2>Campus map</h2><div class="filters"><button data-query="">All</button><button data-query="food">Food</button><button data-query="chai">Chai</button><button data-query="hostel">Hostels</button><button data-query="sports">Sports</button></div><input type="search" placeholder="Find a place, food or chai" aria-label="Search campus" id="search" autocomplete="off"><div id="results"></div></section>
+<section id="overview"><canvas id="big" aria-label="North-up campus map"></canvas>
+<div class="zoom"><button aria-label="Zoom in" id="plus">+</button><button aria-label="Zoom out" id="minus">−</button><button aria-label="Fit campus" id="fit">⤢</button></div><button class="close" aria-label="Close map"><svg><use href="#cross"/></svg></button></section>
+<section id="select"><div><h3 id="selected"></h3><button data-report id="mapReport" aria-label="Feedback about selected place"><svg><use href="#talk"/></svg>Feedback</button><p id="explain"></p></div><div class="choices"><button id="guideMe">Directions</button><button id="jump">Go here <svg><use href="#arrow"/></svg></button></div></section>
+</div>
+</dialog>
+<script type="module">
+import('./app.js?v=insti11').catch(e=>{document.querySelector('#loading').textContent='Could not start the 3D view. Use a WebGL 2 browser. '+e.message;console.error(e)})
+</script>
+</body></html>

@@ -1,0 +1,354 @@
+{
+  "public/campus.json": {
+    "group": "Campus database",
+    "sha256": "de1bc40979fc198956e01a8f5f907a4e3b026ded4c0a3605ba6697cbab9a74dd"
+  },
+  "public/canopy.json": {
+    "group": "Canopy estimates",
+    "sha256": "80e106a8e22b5ee57ed4c97b0b4e981b06ca4484f0c24a65e224fa35e72fe264"
+  },
+  "public/directory-data.json": {
+    "group": "Directory",
+    "sha256": "e05dd21aa65531ce45cb4c9d2150f5d6afd1b2ec3273e37dd9c551c3c6aa526f"
+  },
+  "public/gate-support.json": {
+    "group": "Canopy estimates",
+    "sha256": "48dfe76a5002a01db321c2e2bad27522b8d2721c6e5a33cb4ec6e27ab40babd3"
+  },
+  "public/materials/canopy-receipt.json": {
+    "group": "Canopy estimates",
+    "sha256": "78852773915e2ec20c5d533ab7e800e3d9b894fccb16416e8c582a5f05edb822"
+  },
+  "public/materials/leaf-atlas.webp": {
+    "group": "Original artwork",
+    "sha256": "8dc35af424800265c8b7f03451641c33f57c7000ecec32b861418569d626b151"
+  },
+  "public/materials/normal.webp": {
+    "group": "Ground textures",
+    "sha256": "02f3e1044fac5e3ce5f31f7a7a4987d5f7fb0ae49099b6399a38999a28e4c40b"
+  },
+  "public/materials/placement-sources.json": {
+    "group": "Landmark estimates",
+    "sha256": "2229cd971444463af1f6508ec87117941f0cb69ff79a55cdd094a398e2118b13"
+  },
+  "public/materials/powai.jpg": {
+    "group": "Sentinel colour",
+    "sha256": "1d668ef6aac62bc53a5de7360cc82e6607bbdd68598d67e08a2c776c683525d6"
+  },
+  "public/materials/road-canopy.json": {
+    "group": "Canopy estimates",
+    "sha256": "299135a5cf8e45b7804b0ddbb45b99389b5d7cbc1c95b97266f8899eb136757a"
+  },
+  "public/materials/surfaces.webp": {
+    "group": "Ground textures",
+    "sha256": "b5734be974b05821ec3b088558775458f00cfa8d0d803444244da7d794968576"
+  },
+  "public/materials/woodland.json": {
+    "group": "Canopy estimates",
+    "sha256": "b0f0c5f18bd06fd1e1f9fca9623590e2165b3285f42f2d7f994cff7654587755"
+  },
+  "public/references/arrival-scene.jpg": {
+    "group": "Game renders",
+    "sha256": "d555324f65a0fd75bc64bf199aadc7e84b0d5608e1e2fca4f03219cad7ea10df"
+  },
+  "public/references/before-arrival-scene.jpg": {
+    "group": "Game renders",
+    "sha256": "1d13821bd6474124d1f6c5d595e8c24a44f1c2223753ac70264357a68767f93c"
+  },
+  "public/references/before-walk-avenue.jpg": {
+    "group": "Game renders",
+    "sha256": "e545817115ce61b97a8b8503dc92d4cfd328136596c166968949b4358e08090b"
+  },
+  "public/references/before-walk-gulmohar.jpg": {
+    "group": "Game renders",
+    "sha256": "b5aa55143d25f63f74d1619aef81e846efad97a5fffa977f2fd73a3fb47a82d2"
+  },
+  "public/references/check-courts.jpg": {
+    "group": "Game renders",
+    "sha256": "54184ad2b40feff727ca1c26d0e36ae08d095e78c4d86db15ab1b8bcb7794a9f"
+  },
+  "public/references/check-cricket.jpg": {
+    "group": "Game renders",
+    "sha256": "92063341339bb3f66ef5ff693230141c7717863375218dcdd997e736ee388b47"
+  },
+  "public/references/check-football.jpg": {
+    "group": "Game renders",
+    "sha256": "ca3a1ed0e5a127aec996f299482010c8b80b3522b3c1659bd309aaa72b0466df"
+  },
+  "public/references/check-h3-field.jpg": {
+    "group": "Game renders",
+    "sha256": "b531c3b7abbbb432667b7850c465497550cbf0008e8d3be548e7c2e66434c062"
+  },
+  "public/references/check-hostel14.jpg": {
+    "group": "Game renders",
+    "sha256": "4fe59fd6837d531f9fac2bdee78c049ee6fd3c9d0c89b26bf75d0133b92029fa"
+  },
+  "public/references/check-indoor.jpg": {
+    "group": "Game renders",
+    "sha256": "e2fd96a436ef3299d6bf5a7715a1dafa7ac5de71693ed875037fe26c96fa0e2d"
+  },
+  "public/references/check-jal.jpg": {
+    "group": "Game renders",
+    "sha256": "aee71fda416d3badc7d5eadf4cbc62a4bcbcf1879991493589f693235c507a3b"
+  },
+  "public/references/check-padma.jpg": {
+    "group": "Game renders",
+    "sha256": "dfa5d99dbceca23f212f7a7997969c05274228e2771cfbbd3ab15b8ff9e41b61"
+  },
+  "public/references/check-pool.jpg": {
+    "group": "Game renders",
+    "sha256": "be2043e07ef6b14a1216bd78da8b10168a3f38b459c82b8d4524948a1fbef2cd"
+  },
+  "public/references/check-sbi.jpg": {
+    "group": "Game renders",
+    "sha256": "bbf5ac69eb4beb9a2af88967abffbe126b743d25a713673016d1f76790c0b761"
+  },
+  "public/references/check-tennis.jpg": {
+    "group": "Game renders",
+    "sha256": "02bed153b626ee9a85d3fbfe8e32a51006e151d75d0902e39abf3abe135452f4"
+  },
+  "public/references/check-van.jpg": {
+    "group": "Game renders",
+    "sha256": "3881ca1a25d84f04da708c19ed6d51ed48b67ba7fe50330871bb36cc90388eef"
+  },
+  "public/references/check-volleyball.jpg": {
+    "group": "Game renders",
+    "sha256": "cbfab00bdd95d2cc20c8fc62a86a3f36a80872a015e66a24d2c5cb15d3d87a3b"
+  },
+  "public/references/compare/92-before.jpg": {
+    "group": "Game renders",
+    "sha256": "1dfc11889433b70c646abd871c2b6d10271cbed898144657357f188ef3798208"
+  },
+  "public/references/compare/92-today.jpg": {
+    "group": "Game renders",
+    "sha256": "5eae1deebe5975ef0b7d357ef519f9517e23e4fcd1f51bc19102562e4aeb6ae0"
+  },
+  "public/references/compare/avenue-before.jpg": {
+    "group": "Game renders",
+    "sha256": "6c82879b9942e199745455408caa5a0f8100345041ddb3a6d44f2b07554d273e"
+  },
+  "public/references/compare/avenue-today.jpg": {
+    "group": "Game renders",
+    "sha256": "97c8429f8db749eb4d55a997f26516f7961772f310ce85f7d1e5d8dcab6f302e"
+  },
+  "public/references/compare/central-library-before.jpg": {
+    "group": "Game renders",
+    "sha256": "fb9805ec787269af4145d15404bdb17ee4a7fab550663cd2c470f98163a904c1"
+  },
+  "public/references/compare/central-library-today.jpg": {
+    "group": "Game renders",
+    "sha256": "1bad5a27c5f6363fb62bd58541a7cdbbe9075868155ff1a6862c9beff2e95b4e"
+  },
+  "public/references/compare/civil-eng-before.jpg": {
+    "group": "Game renders",
+    "sha256": "fc5a4a1f5c93bda0fe2c17f63fa8b21af74782f83c61fef55491d2c546c080e4"
+  },
+  "public/references/compare/civil-eng-today.jpg": {
+    "group": "Game renders",
+    "sha256": "15e3d68de7fe460b460038b704b3fb1c8ed6490e1c3f3bf6ac9963a837533fd2"
+  },
+  "public/references/compare/gate-before.jpg": {
+    "group": "Game renders",
+    "sha256": "8d1207dd0838ac568de47254ede9671c7fee2f2ace4aff48a32947951f00bddd"
+  },
+  "public/references/compare/gate-today.jpg": {
+    "group": "Game renders",
+    "sha256": "8cdab57f2715ac0506023e4ec76d964d80a9be5c13e85b736dc959ad5fab9ae6"
+  },
+  "public/references/compare/hall-before.jpg": {
+    "group": "Game renders",
+    "sha256": "e3583beb9954b2063c2026bddc6d9922f7879702f80604c219d720bae9887f53"
+  },
+  "public/references/compare/hall-today.jpg": {
+    "group": "Game renders",
+    "sha256": "7874dc132fa6cc2e3531aaf0d433d573c73e64955477be9b6d72d39dbb961465"
+  },
+  "public/references/compare/hostel13-before.jpg": {
+    "group": "Game renders",
+    "sha256": "b4b95f659fa8a1324bd58519813e624c977be6fa941ee5a89ae47beb4bf1138e"
+  },
+  "public/references/compare/hostel13-today.jpg": {
+    "group": "Game renders",
+    "sha256": "7b31af462ae904709ed25fba8daf819c2588e970cd3b03194f1bb73811aeb467"
+  },
+  "public/references/compare/hostel18-before.jpg": {
+    "group": "Game renders",
+    "sha256": "6aaa503eee8ffef73521afb18d53e3ccdffcbacf3b19bc606d96545c6619800b"
+  },
+  "public/references/compare/hostel18-today.jpg": {
+    "group": "Game renders",
+    "sha256": "ff3f9270a2c0bd503d59af9c33f11950d648047cad3d0ece5d27f1146e0e3495"
+  },
+  "public/references/compare/hostel2-before.jpg": {
+    "group": "Game renders",
+    "sha256": "da395cbf4ecd1c7104184f3e59fea8ac448b894f9b6b403a377484cb0def9fb2"
+  },
+  "public/references/compare/hostel2-today.jpg": {
+    "group": "Game renders",
+    "sha256": "bf4325acbf8d630438e91dd26838d09ab2c26a682e00b88dd719c0d2c9184d88"
+  },
+  "public/references/compare/hostel5-before.jpg": {
+    "group": "Game renders",
+    "sha256": "292188a7012bab0b3ab976aebb9ad773d77f016b817be7e959b8f693fd62535c"
+  },
+  "public/references/compare/hostel5-today.jpg": {
+    "group": "Game renders",
+    "sha256": "bc6aa62b6fb7ad16598555ba853aa60b773de01d5c28abf302dbedc87102eb4d"
+  },
+  "public/references/compare/hostel6-before.jpg": {
+    "group": "Game renders",
+    "sha256": "371cd64ac209c9574c08e38d3aae7293c5e9145d8dcf3acaaff93ae6856d6f4c"
+  },
+  "public/references/compare/hostel6-today.jpg": {
+    "group": "Game renders",
+    "sha256": "114bdba5fb5f8a77d21f34c22fcd08c03f06e3f04f3a7eadeb1283c8c54cff4e"
+  },
+  "public/references/compare/main-before.jpg": {
+    "group": "Game renders",
+    "sha256": "1007d20f784521188ec8822f1db5ce6b1b8c6c66ce23a4d1add0c96f6aea6041"
+  },
+  "public/references/compare/main-today.jpg": {
+    "group": "Game renders",
+    "sha256": "1c2d089efded813938907f6239dd7dab3c5f186cda02a7ac548b67143356e5fa"
+  },
+  "public/references/compare/sjmsom-before.jpg": {
+    "group": "Game renders",
+    "sha256": "11ae5c0866302846ac9564c2352e43dddc54e29355658684fb28a720a2480afc"
+  },
+  "public/references/compare/sjmsom-today.jpg": {
+    "group": "Game renders",
+    "sha256": "565d033fa6789c5ba2ff2dc8c42b960c76f371209e1ff52568bca6cf529b4412"
+  },
+  "public/references/gate-scene.jpg": {
+    "group": "Game renders",
+    "sha256": "a3c8b31166f58a4465baf849329f5acf1fb223eff4937488fe0d1c8ef3f2aa31"
+  },
+  "public/references/hall-scene.jpg": {
+    "group": "Game renders",
+    "sha256": "b5963aa5082bdbf9922025c6f50c432fa57e004ca32b7176cf2272d73cd5027e"
+  },
+  "public/references/life-explore.jpg": {
+    "group": "Game renders",
+    "sha256": "6aa7db537b722312b06a8a844d64c36da5c47e7a08d69d68e40c2bde01280264"
+  },
+  "public/references/life-maggi.jpg": {
+    "group": "Game renders",
+    "sha256": "3a87712c3adb17b7c3ff3731aceefb613dc2886995422c30765529115c006a46"
+  },
+  "public/references/life-table.jpg": {
+    "group": "Game renders",
+    "sha256": "7fd251eb63c6a6b1e6ad97217a6b945b11ed6f183c55f7516beb6775ea5840e3"
+  },
+  "public/references/life-tea.jpg": {
+    "group": "Game renders",
+    "sha256": "d5f798e6cebebfc20322b806ccc1501088f9d65ec2db4d515ed74ca1c20a0f3c"
+  },
+  "public/references/main-scene.jpg": {
+    "group": "Game renders",
+    "sha256": "100e7d67e000f4f737cc7536b6dc38e7c29a55cfd82136c63330585a987e3a6c"
+  },
+  "public/references/walk-92.jpg": {
+    "group": "Game renders",
+    "sha256": "9e89fcddfdbf0409f0f07c6c65038f75c762c227d63745a40a878d43ae433845"
+  },
+  "public/references/walk-avenue.jpg": {
+    "group": "Game renders",
+    "sha256": "8424e9cfa29b2f91b7935d7934e48e03ea38a946a91d1e59116c6a33fa56d006"
+  },
+  "public/references/walk-boat.jpg": {
+    "group": "Game renders",
+    "sha256": "0b79a756c7c8046bc39680b153637022a77afa1d209545f21f899670b3565dbd"
+  },
+  "public/references/walk-bridge.jpg": {
+    "group": "Game renders",
+    "sha256": "b7e6f78104ba41d586171c915311a1460934b8aa92bc987161c8ea663e2e7c6d"
+  },
+  "public/references/walk-chai.jpg": {
+    "group": "Game renders",
+    "sha256": "ce9e155561b48480062f487d382417e48bc513a8a46cfeed3547adbc58fcf1ec"
+  },
+  "public/references/walk-civil.jpg": {
+    "group": "Game renders",
+    "sha256": "5fa3a91dad60468c30d659013675a2ba2ad969cb7c7433a1ddc061deb3e976bc"
+  },
+  "public/references/walk-classroom.jpg": {
+    "group": "Game renders",
+    "sha256": "20ad66954d712ee9dedc2ef98aa6ee46e9da7eca2d5865502ebdafe4ffecf578"
+  },
+  "public/references/walk-corridor.jpg": {
+    "group": "Game renders",
+    "sha256": "e64e71282584e64168cce8dda9bd4b4a5bb06a6ba852e67af56f0b2c01b61dea"
+  },
+  "public/references/walk-courts.jpg": {
+    "group": "Game renders",
+    "sha256": "a9f24bd36ebc6606fe7a6f62238bdddeb15700acd782b8b6d1ce41aae0b2e335"
+  },
+  "public/references/walk-crocodile.jpg": {
+    "group": "Game renders",
+    "sha256": "1fbdf96fb90d637b011b0f92c1d5ba89dfb474d3ead7d625698247e3be9f33a8"
+  },
+  "public/references/walk-gulmohar.jpg": {
+    "group": "Game renders",
+    "sha256": "8c9ff07e28224c508af2a0cb5c67d5a7358b77e4f2e6345fb856a39b521e4fda"
+  },
+  "public/references/walk-gymkhana.jpg": {
+    "group": "Game renders",
+    "sha256": "d7f55ce62331aeb40dcc96d5dec25d036a505b84249b6b5241d84c0a94341cc2"
+  },
+  "public/references/walk-hill.jpg": {
+    "group": "Game renders",
+    "sha256": "00bfb92b2154611d30ae637697fb54e37d0fc942236cceaf817549d662d24cab"
+  },
+  "public/references/walk-himadri.jpg": {
+    "group": "Game renders",
+    "sha256": "5c9d01b29a7d03a2f8723a1066e4047385c16a480aea0a278ff8467d28589a42"
+  },
+  "public/references/walk-hostel3.jpg": {
+    "group": "Game renders",
+    "sha256": "0fd94df1b2bbc8608af3c6c5fbdd32d9f7b62f0a17f3886658eb2f88cef8d2b2"
+  },
+  "public/references/walk-idc.jpg": {
+    "group": "Game renders",
+    "sha256": "272357929cf1fe24cb4518206196066c145f508f48d9c515760741bbe28a7db8"
+  },
+  "public/references/walk-lookout.jpg": {
+    "group": "Game renders",
+    "sha256": "98871f2e4131db3e53d731625d98c58eea25451c6d0481bffeb23c7d90c62827"
+  },
+  "public/references/walk-pool.jpg": {
+    "group": "Game renders",
+    "sha256": "2948272eac8c5db8ecbb9b1eea69d2e2bc07b9938c63575be115154ded9d5325"
+  },
+  "public/references/walk-room.jpg": {
+    "group": "Game renders",
+    "sha256": "63d2c9e4b00ed80827e177e3e45fa80cad6be33a3c7f12ad1b182fe7d58df596"
+  },
+  "public/references/walk-table.jpg": {
+    "group": "Game renders",
+    "sha256": "edbb3ac626ed0086d81c97e605da02253b170c64c9d6a200b12893a28a9023af"
+  },
+  "public/references/walk-western.jpg": {
+    "group": "Game renders",
+    "sha256": "9f1ea7b93beb66f6808a3754d11aca68cb89def2a11c197101b60fff8e962eec"
+  },
+  "public/sample-menu.json": {
+    "group": "Sample dishes",
+    "sha256": "6220f56a6e6f5b52fac3854c9b170382790bca511df9d4a801a55e6db3dd3536"
+  },
+  "public/sun.svg": {
+    "group": "Original artwork",
+    "sha256": "de3e649b5af8d24b12f50990b497712d408fa82fbcb56752aae978d22c54404c"
+  },
+  "public/vendor/LICENSE": {
+    "group": "Three.js",
+    "sha256": "bfe119ea4fd413f5f7ca3fcd63adb0c4a073ed39daa2fe7d3e6b769e21272601"
+  },
+  "public/vendor/three.core.min.js": {
+    "group": "Three.js",
+    "sha256": "61ba0df005b05991361d040d8ff670e1aadfd0ce7aeebd1fdb0725957a8957de"
+  },
+  "public/vendor/three.module.min.js": {
+    "group": "Three.js",
+    "sha256": "e2b5ee6bccd38fd6d8a2428546b83c5f2426d84b152ef82be8055556e3b40eb6"
+  }
+}
