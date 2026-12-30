@@ -207,10 +207,10 @@ function sport(){
  // The indoor court has a barrel roof and stepped seating along the field.
  // Keep the curved spans on the large rectangular parts of the footprint.
  const arc=(x0,x1,z0,z1)=>{
-  const y=alt((x0+x1)/2,(z0+z1)/2)+4.78,at=(s,t)=>[x0+(x1-x0)*s,y+6.35*sin(t*PI),z0+(z1-z0)*t+(x1-x0)*s*.029]
+  const y=alt((x0+x1)/2,(z0+z1)/2)+6.76,at=(s,t)=>[x0+(x1-x0)*s,y+9.09*sin(t*PI),z0+(z1-z0)*t+(x1-x0)*s*.029]
   for(const t of [0,1]){
    const A=at(0,t),B=at(1,t)
-   quad(A,B,[B[0],y-2.1,B[2]],[A[0],y-2.1,A[2]],0xbab9aa)
+   quad(A,B,[B[0],y-3.65,B[2]],[A[0],y-3.65,A[2]],0xbab9aa)
    stick(A,B,.12,.12,0x78868b,6)
   }
   for(let i=0;i<28;i++){
@@ -218,14 +218,14 @@ function sport(){
    quad(at(0,a),at(0,b),at(1,b),at(1,a),i%2?0x90999e:0x8c9499)
    for(let u of [0,1]){
     const C=at(u,a),D=at(u,b)
-    quad(C,D,[D[0],y-2.1,D[2]],[C[0],y-2.1,C[2]],0xcbbfa5)
+    quad(C,D,[D[0],y-3.65,D[2]],[C[0],y-3.65,C[2]],0xcbbfa5)
    }
    for(let k=0;k<=12;k++)stick(at(k/12,a),at(k/12,b),.066,.064,0x81868a,4)
   }
  }
  arc(-382,-296,-425.8,-369.1)
  arc(-452.7,-383,-427.8,-407.5)
- for(let i=0;i<4;i++)box(-339.2,alt(-339,-365)-.16,-364.9-i*.52,81,.39+i*.224,.56,0xccc8b9,.028)
+ // The stepped frontage is built together with the trusses in sports-district.js.
  // Green mesh along the two long sides of the court group beside the
  // indoor complex. The two ends stay open where gates cannot be located.
  for(let [a,b] of [[p[6],p[7]],[p[13],p[14]]])fence(a,b,'sports',3.28)

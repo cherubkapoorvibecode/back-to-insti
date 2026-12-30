@@ -5,7 +5,7 @@ async function run(){
  const b=await chromium.launch({channel:'chrome',headless:true,args:['--enable-webgl','--ignore-gpu-blocklist']})
  try{
   const p=await b.newPage()
-  await p.goto('http://127.0.0.1:4196/?place=courts&play=1')
+  await p.goto((process.env.BASE||'http://127.0.0.1:4196/')+'?place=courts&play=1')
   await p.waitForSelector('#gamePlay')
   assert.deepEqual(await p.locator('#targetZone').evaluate(el=>[el.style.left,el.style.width]),['58%','8%'])
   const results=await p.evaluate(async()=>{

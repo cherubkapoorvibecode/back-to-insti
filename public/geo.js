@@ -1,3 +1,4 @@
+import {courtCut,paintSport} from './sports-layout.js'
 import {roadColour} from './road-materials.js'
 import * as T from './vendor/three.module.min.js'
 export {T}
@@ -19,6 +20,7 @@ export const db=await (await fetch('./campus.json')).json(),{nx,nz,h}=db
   return [a[0]+k*X,a[1]+k*Z]
  }
  ring.splice(2,0,edge(m[1]),m[2],v[0],v[1],edge(v[2]))
+ courtCut(ring)
 }
 export function alt(x,z){
  const u=clamp((x+2480)*.1,0,nx-1.001),v=clamp((z+2020)*.1,0,nz-1.001),i=u|0,j=v|0,n=j*nx+i
@@ -60,20 +62,9 @@ for(let [n,p,id] of db.g){
  path(mk,p);fill(mk,'#602000')
  if(hard&&n!=='parking')stroke(lc,p,'#eee2c6',.25)
 }
-// The hockey outline is mapped. The track is a schematic band, with no
-// claim about a lane count. Its axis follows the long edge of the grounds.
 const hockey=db.g.find(g=>g[2]===659864925)
 if(hockey)stroke(lc,hockey[1],'#e2e4c6',.33)
-for(let c of [lc,mc]){
- c.save();c.translate(-289,-287);c.rotate(.36)
- c.beginPath();c.roundRect(-82,-47,164,94,47)
- c.strokeStyle=c===lc?'#947a5066':'#c89271';c.lineWidth=7;c.stroke()
- if(c===lc)for(let k=-3;k<=3;k+=1.18){
-  c.beginPath();c.roundRect(-82-k,-47-k,164+2*k,94+2*k,47+k)
-  c.strokeStyle='#ede7cfaf';c.lineWidth=.265;c.stroke()
- }
- c.restore()
-}
+paintSport(lc,mc)
 function area(p,col,mapColor,maskColor){
  for(let [c,v] of [[lc,col],[mc,mapColor],[mk,maskColor]])if(v){path(c,p);fill(c,v)}
 }

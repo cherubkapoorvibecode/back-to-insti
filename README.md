@@ -24,6 +24,12 @@ Choose **Show route** to follow the dots, **Jump in** to start a stop, or **Skip
 | Map, place details, order or sit | M, E, R |
 | Postcard, activity, leave | C, Space, Esc |
 
+## Inter-hostel leagues
+
+Choose **Things to do → Inter-hostel leagues** to play basketball or swim a 50 m race for your hostel. Play three simulated opponents per season, follow the standings and replay unfinished fixtures. [Rules, controls and tests](LEAGUES.md) explain how it works.
+
+You can also explore Old SAC and the Open Air Theatre, watch practice at Gymkhana or use the courts and pool for solo play.
+
 ## What stays on your device
 
 Progress uses local storage. Postcards use IndexedDB when available. Clearing site data erases saved progress and the album. Choose your own local music through the speaker button. The recording used on the hosted edition is excluded. The selected track lasts for the current page session.

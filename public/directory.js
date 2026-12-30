@@ -1,3 +1,4 @@
+import {oat,angle} from './sports-layout.js'
 // The point on the map and the place to stand are distinct. The former
 // follows the reference pin, the latter has to lie on accessible ground.
 import {db,allowed,near,dist,cos,sin,TAU,surface} from './geo.js'
@@ -57,11 +58,13 @@ export function directory(add,places){
  spot('van','Vanvihar Guest House',[-27,254],[-9,285],'Next to Padmavihar. The red porch roof and pale entrance follow the alumni photo. The approach angle is estimated.','van vihar guest house guests')
  const sac=named('SAC');sac.name='Old SAC';sac.id='sac';sac.alias+=' sports sac gymnasium';position(sac,[-138,-350],[-87,-340])
  sac.note='Old Students’ Activity Centre, by the SBI branch. The gym and internal courts are represented by their building.'
- spot('new-sac','New SAC',[-321,-209],[-297,-184],'South of Gymkhana near the Evergreen residences. The auditorium and table tennis hall are inside.','sports student activity centre new sac table tennis')
+ const venue=spot('oat','Open Air Theatre',[-162.46,-336.0],oat(0,1.9),'Inside Old SAC, above the sports grounds. Come down the steps for a PAF rehearsal. The stage, rows and performers are a reconstruction.','oat open air theater old sac sports performing arts festival paf amphitheatre theatre')
+ venue.yaw=angle
+ spot('new-sac','New SAC',[-321,-209],[-302,-246],'South of Gymkhana near the Evergreen residences. The auditorium and table tennis hall are inside.','sports student activity centre new sac table tennis')
  spot('sbi','State Bank of India · SAC',[-103,-363],[-69,-353],'The branch is at Old SAC. The bank and its ATM have separate pins. The blue signs are game markers. The frontage is unverified.','sbi bank sac')
  spot('atm','SBI ATM · SAC',[-92,-367],[-70,-364],'Near the bank at Old SAC. The ATM pin comes from Campus Daily.','sbi cash machine state bank atm')
- position(get('gymkhana'),[-269,-289],[-303,-235])
- get('gymkhana').note='The mapped cricket oval sits between football and hockey, below the arched roof on the Hostel Road side. The track and markings are estimates.'
+ position(get('gymkhana'),[-269,-289],[-298,-234])
+ get('gymkhana').note='The mapped cricket oval sits between football and hockey, below the arched roof on the Hostel Road side. Follow a lap of the grass track. The sprint straight is by the football pitch.'
  let tq=named('Tennis Courts');tq.id='tennis';position(tq,[-130,-44],[-126,-73])
  for(const [id,name,pin,stand,note] of [
   ['volleyball','Volleyball Courts · Old SAC',[-118,-328],[-92,-323],'Two outdoor courts at Old SAC. The east approach and the layout inside the mapped pitches are estimates.'],

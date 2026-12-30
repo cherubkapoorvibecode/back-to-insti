@@ -119,22 +119,24 @@ export function troupe(scene){
    for(let i of [-1,1])line([.07,.34+i*.092,0],[.07,.34+i*.045,.549],.004,ink)
   }
  }
- function human(id,kind,t,travel,range,talk=0){
-  const seated=kind==='sit',cycling=kind==='bike',walking=kind==='walk'
+ function human(id,kind,t,travel,range,talk=0,drill=null){
+  const seated=kind==='sit',cycling=kind==='bike',running=kind==='run',athlete=running||kind==='sport',walking=kind==='walk'||running
+  const play=drill?.game,touch=drill?.reach||0,beatStep=t*3.36+(id%5)*.11
+  const dance=kind==='perform'
   const near=range<23,close=range<12
-  const color=skin[(id*5)%7],top=tops[(id*11)%tops.length],legs=jeans[(id*5+1)%6],bag=bags[(id*7+2)%6]
+  const color=skin[(id*5)%7],top=athlete?(play==='cricket'||play==='bat'?0xf5efdc:[0x22658a,0xdd5830,0x173560,0xedb742][id%4]):tops[(id*11)%tops.length],legs=athlete?0x202e48:jeans[(id*5+1)%6],bag=bags[(id*7+2)%6]
   let beat=t*(1.25+(id%3)*.1)+id*29
-  const phase=cycling?id-travel*TAU/4.65:travel*TAU/1.468
+  const phase=cycling?id-travel*TAU/4.65:travel*TAU/(running?2.29:1.468)
   const slim=id%5===1||id%5===3
-  const height=cycling?.984:seated?.512:.924+(walking?-.024*cos(phase*2):.004*sin(beat))
-  const lean=cycling?.42:seated?.12+.063*cos(beat):.034
-  const sway=walking?-.024*sin(phase):.012*sin(beat)
+  const height=cycling?.984:seated?.512:running?.888-.068*cos(phase*2):.924+(walking?-.024*cos(phase*2):.004*sin(beat))
+  const lean=play==='hockey'?.37:play==='bat'?.26:running?.17:cycling?.42:seated?.12+.063*cos(beat):.034
+  const sway=dance?.061*sin(beatStep):walking?-.024*sin(phase):.012*sin(beat)
   const baseZ=cycling?.15:0
   const hip=[sway,height,baseZ],chest=[sway,height+.39*cos(lean),baseZ-.39*sin(lean)]
   if(cycling)cycle(id,phase,travel/.346,near)
   else if(!seated)shade(0,0,.95,.67)
   if(!seated)shade(-.27,-.105,1.42,.85,.04)
-  const backpack=!seated&&kind!=='talk'&&id%6!==2
+  const backpack=!dance&&!athlete&&!seated&&kind!=='talk'&&id%6!==2
   E(...hip,.172,.111,.113,legs)
   part(shirt,...hip,slim?.926:1.02,1,1,top,-lean,walking?-.1*cos(phase):0)
   if(slim&&id%3===0&&!cycling&&!seated)part(shirt,sway,height-.195,baseZ,1.22,.69,1.18,top)
@@ -158,15 +160,22 @@ export function troupe(scene){
     footZ=cycle<.53?(cycle-.265)*1.468:.389-.778*(f*f*(3-2*f))
     lift=.135*sin(PI*f);tip=-.46*sin(PI*f)*sin(PI*f)
    }
+   if(running){
+    const f=(a/TAU)%1,step=clamp((f-.345)/.655,0,1)
+    footZ=f<.345?(f-.1725)*2.29:.395-.79*step*step*(3-2*step)
+    lift=.372*sin(PI*step)**2;tip=-.84*sin(PI*step)
+   }
    if(cycling){lift=.329-.163*sw;footZ=.163*cos(a)+.032}
+   if(dance){lift=.068*Math.max(0,s*sin(beatStep));footZ=.17*s*cos(beatStep)}
+   if(play==='football'&&s===1){lift=.08*touch;footZ-=.39*touch}
    if(seated)footZ=-.454+.03*s
    let x=s*(cycling?.125:.098)+.55*sway,y=.104+lift
    let dz=baseZ-footZ,dy=height-y
    const segment=seated?.442:cycling?.448:walking?.431:.414
    const k=Math.sqrt(Math.max(.00001,segment**2-(dy*dy+dz*dz)*.25))/Math.max(.01,Math.hypot(dy,dz))
    let knee=[x*1.078,height-dy*.5+k*dz,baseZ-dz*.5-k*dy],ankle=[x,y,footZ]
-   line(knee,[x,height,baseZ],.092,legs);line(ankle,knee,.074,legs)
-   E(...knee,.077,.091,.081,legs)
+   line(knee,[x,height,baseZ],.092,legs);line(ankle,knee,.074,athlete?color:legs)
+   E(...knee,.077,.091,.081,athlete?color:legs)
    E(x,y-.042,footZ-.051,.065,.051,.137,id%3===0?0xe6ded0:0x322e2c,tip)
    if(near)B(x,y-.077,footZ-.049,.117,.027,.222,0xcfc9b8,tip)
    if(!cycling&&!seated&&near)shade(x,footZ,.31,.456,.049)
@@ -174,6 +183,10 @@ export function troupe(scene){
    const swing=walking?.307*cos(a):.034*sin(beat),gesture=talk&&s>0?.5+.5*sin(beat*1.8):0
    let elbow=[sx+.043*s,chest[1]-.28,chest[2]+swing*.45+.021]
    let hand=[sx+.028*s,chest[1]-.54+.111*swing*swing,chest[2]-.099+swing]
+   if(running){
+    elbow=[sx+s*.07,chest[1]-.237,.037+.246*cos(a)]
+    hand=[sx+s*.06,chest[1]-.113-.19*cos(a),-.172+.23*cos(a)]
+   }
    if(cycling){elbow=[sx+.083*s,1.123,-.084];hand=[s*.24,1.01,-.379]}
    if(seated){elbow=[sx+.062*s,.765,-.074];hand=[s*.136,.857+gesture*.136,-.307+gesture*.084]}
    else if(talk){elbow[2]-=.038;hand=[sx+s*.042,chest[1]-.422+.283*gesture,chest[2]-.249-.061*gesture]}
@@ -184,6 +197,38 @@ export function troupe(scene){
     const [X,Y,Z]=hand
     D(X-.047,Y+.019,Z,.041,.083,.041,0xe3d1af)
     D(X-.047,Y+.061,Z,.034,.002,.034,0x925531)
+   }
+   if(dance){
+    const swing=1.12+.98*sin(beatStep+s*.63)
+    elbow=[sx+s*.292*sin(swing),shoulder[1]-.3*cos(swing),-.059]
+    hand=[elbow[0]+s*.244*sin(swing+.6),elbow[1]-.25*cos(swing+.6),-.183]
+   }
+   if(play==='volleyball'||play==='basketball'){
+    const high=play==='volleyball',lift=high?.65*touch:.17*touch
+    elbow=[s*.26,1.055+lift*.65,-.146-.106*touch]
+    hand=[s*.116,1.14+lift,-.318-.145*touch]
+   }
+   if(play==='hockey'||play==='bat'){
+    const bat=play==='bat',a=bat?.18:.26
+    hand=[a,.92+s*.083,-.356-.155*touch]
+    elbow=[s*.24,1.021,-.27]
+    if(s===1){
+     const tip=[a+.055,.098,-.58-.21*touch]
+     line([a,1.062,hand[2]+.019],tip,.021,0x573a31)
+     if(bat){
+      line([a+.036,.62,-.476-.178*touch],tip,.058,0xe9ba80)
+      line([a+.023,.96,hand[2]],hand,.028,0x324673)
+     }else line(tip,[.106,.092,tip[2]-.035],.034,0x365676)
+    }
+   }
+   if(play==='tennis'&&s===1){
+    elbow=[.373,1.064,-.118]
+    hand=[.54-.2*touch,.944,-.21-.28*touch]
+    const handle=[hand[0]+.134,.93,hand[2]-.235]
+    line(hand,handle,.021,0x222123)
+    const point=a=>[handle[0]+.091+.097*cos(a),.94+.148*sin(a),handle[2]-.167-.17*cos(a)]
+    for(let j=0;j<12;j++)line(point(j*PI/6),point((j+1)*PI/6),.013,0x275468)
+    if(near)for(let j=1;j<6;j++)line(point(j*PI/6),point(-j*PI/6),.004,0xe7e1c9)
    }
    const cuff=shoulder.map((n,i)=>mix(n,elbow[i],.64))
    E(...shoulder,.073,.072,.082,top)

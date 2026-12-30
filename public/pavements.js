@@ -1,3 +1,4 @@
+import {sportsHeight} from './sports-layout.js'
 // Left and right follow the OSM way direction (+z south). Surface estimates
 // only. Never change the route graph, barriers or carriageway width here.
 import {db,alt,dist,clamp,mix,surface,crowns,woodland} from './geo.js'
@@ -23,7 +24,7 @@ export function riseAt(x,z){
  }
  return h
 }
-export const walkHeight=(x,z)=>alt(x,z)+riseAt(x,z)
+export const walkHeight=(x,z)=>sportsHeight(x,z,alt(x,z)+riseAt(x,z))
 const offset=(a,b)=>{
  const s=dist(a,b)
  return [(a[1]-b[1])/s,(b[0]-a[0])/s]

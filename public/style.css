@@ -617,3 +617,7 @@ a.creatorLink:focus-visible{outline:3px solid #a3531c;outline-offset:3px}
  #print img{max-height:57dvh}
  #postcards:has(#print:not([hidden])){min-width:min(362px,94vw)}
 }
+
+/* Main Building medallion. Leave the compact touch header unobstructed. */
+#splash img{width:88px;height:88px;filter:drop-shadow(0 5px 12px #001b1880)}
+.brand img{filter:drop-shadow(0 1px 4px #052d29a6)}

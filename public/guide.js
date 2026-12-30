@@ -54,7 +54,7 @@ for(const a of data.filter(a=>a.hostel).sort((a,b)=>(+a.hostel||99)-(+b.hostel||
 function picture(container,id,name,caption,src,label){
  const destination=walk(id)+(['courts','pool'].includes(id)?'&play=1':'')
  const fig=add($(container),'figure'),img=add(link(fig,'',destination),'img')
- img.src='./references/check-'+id+'.jpg';img.alt=name+' in the local walk'
+ img.src='./references/'+(id==='oat'||id==='gymkhana'?'walk-':'check-')+id+'.jpg';img.alt=name+' in the local walk'
  const c=add(fig,'figcaption');link(add(c,'h3'),name,destination);add(c,'p',caption)
  link(add(c,'div','','ref'),label+' ↗',src)
 }
@@ -62,13 +62,16 @@ const alumni='https://www.iitbombay.org/page/guest-house',osm='https://www.opens
 picture('guestViews','jal','Jalvihar','Look across the pond at the long white frontage and recessed windows.',alumni,'Alumni photos')
 picture('guestViews','padma','Padmavihar','Look up from the lawn at the two blue strips of glass and rows of recessed windows.','https://commons.wikimedia.org/wiki/File:IITB_Padmavihar.jpg','2024 photograph')
 picture('guestViews','van','Vanvihar','See the terracotta porch, angled braces and handrail beside the ramp.',alumni,'Alumni photos')
+picture('facilityViews','oat','Open Air Theatre','Walk down through the audience at Old SAC. A fictional PAF rehearsal is in progress.','./sources.html#sports','Theatre references')
+picture('facilityViews','gymkhana','Gymkhana Grounds','Look for the 400 m grass track around cricket and the separate 100 m sprint straight by football.',club+'athletics','Athletics club')
+picture('facilityViews','indoor','Indoor Sports Complex','The vaulted hall faces the grounds. Look for students gathered on the steps.','./sources.html#sports','Hall references')
 picture('facilityViews','pool','New Swimming Pool','The larger pool measures 50 by 25 metres. Hold to swim or switch to the side view. Lane markings and deck details are approximate.','https://www.iitb.ac.in/deanpl/bldgs/recre/gym1.html','Institute dimensions')
 picture('facilityViews','courts','Basketball','Two outdoor courts beside New SAC. Move between four shooting positions and release in the green zone.','https://gymkhana.iitb.ac.in/instiapp/org/basketball','Basketball club')
 picture('facilityViews','volleyball','Volleyball','From the east side of Old SAC, look across the nets on the two outdoor pitches.',club+'volleyball','Volleyball club')
 picture('facilityViews','cricket','Cricket','The football and hockey fields flank the central oval. The wicket and track are illustrative.',osm+'723515098','Mapped ground')
 picture('facilityViews','h3-field','H3 football','A small courtyard pitch with the hostel on three sides, separate from the full football field.',osm+'1046452703','Mapped pitch')
 picture('facilityViews','sbi','SBI at Old SAC','The branch and the ATM have separate map points. The labels on the exterior are game directions.','https://campusdaily.in/visit?tab=map','Campus map')
-for(const id of ['gymkhana','indoor','football','hockey','tennis','west-tennis','squash','sac','new-sac','atm']){
+for(const id of ['football','hockey','tennis','west-tennis','squash','sac','new-sac','atm']){
  const a=q(id),e=add($('sportList'),'div','','entry')
  link(e,a.name,walk(id));link(e,'Visit ↗',walk(id),'open')
 }
@@ -80,6 +83,7 @@ for(const [from,to,name,detail] of [
  ['hostel3','h3','Back to H3','Go from the sign to the canteen approach.'],
  ['western','h12','The western hostels','Find the H12–14 shared mess.'],
  ['jal','van','Guest-house gardens','From the pond towards the tiled porch.'],
+ ['gymkhana','oat','From practice to PAF','Leave the track for the Open Air Theatre at Old SAC.'],
  ['pool','courts','Across Gymkhana','Find the outdoor basketball courts.'],
  ['hill','lookout','Sameer Hill','Join the leopard on the ridge walk.']
 ]){

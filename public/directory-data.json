@@ -806,5 +806,12 @@
   "sourcePin": false,
   "note": "The map marks Shree Ganesh Snack Center near Tansa. The night menu is a tender sample.",
   "credit": "Sample dishes in IIT Bombay’s 2024 night canteen tender. The current vendor menu is unknown."
+ },
+ {
+  "id": "oat",
+  "name": "Open Air Theatre",
+  "sourcePin": true,
+  "alias": "oat open air theater old sac sports amphitheatre paf",
+  "note": "Inside Old SAC, above the sports grounds. Come down the steps for a PAF rehearsal. The stage, rows and performers are a reconstruction."
  }
 ]

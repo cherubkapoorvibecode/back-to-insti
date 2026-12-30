@@ -1,6 +1,6 @@
 // Run with the project’s existing Playwright and Chrome against the loopback build.
 const assert=require('node:assert/strict'),{chromium}=require('playwright')
-const base='http://127.0.0.1:4196/',shots=process.env.CAPTURE_DIR
+const base=process.env.BASE||'http://127.0.0.1:4196/',shots=process.env.CAPTURE_DIR
 const ids=['gulmohar','classroom','92','pool','hill','hostel2','idc','boat']
 const labels=['Chai & dosa at Gulmohar','Take a seat in class','Maggi at Café 92','Swim a length','Visit Sameer Hill','Chai with friends at H2','Visit IDC terrace','Sunset at the Boat House']
 async function journey(b,phone){

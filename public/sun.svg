@@ -1,1 +1,32 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><circle cx="24" cy="24" r="23" fill="#ffbd50"/><path d="M8 27a16 16 0 1 1 32 0z" fill="#fff2bd"/><path fill="#153f33" d="M7 21h34v3H7zm3 4h28v11H10zM7 36h34v2H7z"/><path stroke="#ffcf78" stroke-width="2.2" d="M13 25v10m5-10v10m12-10v10m5-10v10m-12-9h2v9h-2z"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+<title id="title">back to insti · Main Building, Powai</title>
+<defs>
+ <clipPath id="frame"><circle cx="64" cy="64" r="61"/></clipPath>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#eb7541"/><stop offset=".62" stop-color="#ffd984"/></linearGradient>
+ <linearGradient id="road" x2="0" y2="1"><stop stop-color="#fff0bc"/><stop offset="1" stop-color="#e69c55"/></linearGradient>
+ <pattern id="jali" patternUnits="userSpaceOnUse" width="7" height="9"><path fill="#ffe1a1" d="M0 0h7v9H0z"/><path fill="#713d31" d="M0 1h2.5v5H0zm3.5 3H6v5H3.5z"/></pattern>
+ <path id="fan" d="M0 1Q-4-3-10-2L-7-5Q-11-6-16-1Q-12-10-3-7L-10-13Q-4-13-1-9L0-16Q3-14 4-9L10-13L7-7Q14-8 17-1Q10-5 7-3Q13-2 14 5Q8 0 4 1L6 7L1 4L-4 10L-5 3L-12 6Q-9 0 0 1Z"/>
+</defs>
+<g clip-path="url(#frame)">
+ <path fill="url(#sky)" d="M0 0h128v128H0z"/>
+ <circle cx="79" cy="46" r="31" fill="#fff1bd"/>
+ <path fill="#e6a359" d="M8 43h51l-8-2H9zm72-9h46v-3H92Z"/>
+ <path fill="#16483e" d="M9 50h111v44H9z"/>
+ <path fill="url(#jali)" d="M51 59h26v21H51z"/>
+ <path fill="#fff0c7" d="M11 47h104v5H11zM20 57h88v3H20zm0 11h88v3H20zm0 11h88v3H20z"/>
+ <path fill="#fac781" d="M37 51h3v40h-3zm11 0h3v40h-3zm28 0h3v40h-3zm12 0h3v40h-3z"/>
+ <path fill="#082f2d" d="M55 82h18v12H55z"/>
+ <path fill="#387658" d="M0 56Q16 43 27 66Q32 59 35 67Q45 68 39 83Q52 80 54 94L14 98Z M76 93Q81 79 88 81Q86 59 96 59Q99 41 111 47Q119 31 128 36V97Z"/>
+ <g fill="#0a3934">
+  <path d="M23 92L25 33H28L28 92ZM42 92L43 37H46L46 92Z"/>
+  <use href="#fan" transform="translate(26 34) scale(.94)"/>
+  <use href="#fan" transform="translate(44 38) scale(.78)"/>
+  <path d="M0 74Q10 62 23 73Q22 61 36 78Q40 88 48 87L55 94H74Q80 85 91 88Q84 75 100 65Q98 53 116 52Q127 40 130 49V130H0Z"/>
+ </g>
+ <path fill="#83a950" d="M5 94h118l-16 6H16Z"/>
+ <path fill="#c45e38" d="M56 94l-34 13 5 5L58 94zm18 0 33 13-6 6-31-19Z"/>
+ <path fill="url(#road)" d="M58 94h12l29 34H29z"/>
+ <path fill="#123631" d="M69 26q5-2 8 1 3-5 9-5-5 2-8 9-3-4-9-5zm19 12q3-2 5 0 3-4 7-4l-6 7z"/>
+</g>
+<circle cx="64" cy="64" r="61.4" fill="none" stroke="#ffe0a0" stroke-width="2.4"/>
+</svg>

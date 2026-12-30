@@ -1,6 +1,6 @@
 import {T,PI,TAU,cos,sin,alt,route,clamp,mix,dist,db} from './geo.js'
 import {roofs} from './scene.js'
-import {hoops,swim} from './sports.js?v=7'
+import {hoops,swim} from './sports.js?v=8'
 import {classroom} from './classroom.js?v=2'
 import {setWeather,weather} from './monsoon.js'
 import {carrom} from './carrom.js'
@@ -9,6 +9,7 @@ const $=s=>document.querySelector(s)
 const write=(id,s)=>{const el=$(id);if(el.textContent!==s)el.textContent=s}
 const ui={
  title:s=>write('#gameTitle',s),hint:s=>write('#gameHint',s),
+ lock:flag=>{$('#gamePlay').disabled=flag},
  stat:s=>write('#gameStat',s),primary:s=>write('#gamePlay',s),secondary:s=>write('#gameExtra',s),
  meter:(f,aim,width)=>{
   const el=$('#gauge');el.hidden=false
@@ -71,10 +72,15 @@ function walkHill(places){
 }
 export function outings(scene,places,leave,lakeLife){
  const match=carrom()
- let game=null,kind='',pointer=null,local=null
+ let game=null,kind='',pointer=null,local=null,duel=null
  const play=$('#gamePlay'),extra=$('#gameExtra'),box=$('#session'),nearby=$('#localPlay')
- const start=(id,place)=>{
+ const start=(id,place,fixture)=>{
   finish();kind=id;box.hidden=false;$('#ui').classList.add('playing')
+  duel=fixture
+  box.classList.toggle('duel',!!duel)
+  $('#matchBoard').hidden=!duel
+  $('#sportLeague').hidden=!!duel||!['courts','pool'].includes(id)
+  extra.hidden=!!duel&&id==='courts'
   $('#gauge').hidden=true;ui.hint('');ui.stat('');ui.title('')
   if(id==='crocodile'){
    box.classList.add('lakeRide')
@@ -82,17 +88,23 @@ export function outings(scene,places,leave,lakeLife){
    game=lakeLife.ride(ui,place)
    return
   }
-  game=id==='classroom'?classroom(ui,place):id==='courts'?hoops(scene,ui):id==='pool'?swim(scene,ui):id==='room'?hangout(ui,place):id==='hill'?walkHill(places):terrace(id)
+  game=id==='classroom'?classroom(ui,place):id==='courts'?hoops(scene,ui,duel):id==='pool'?swim(scene,ui,duel):id==='room'?hangout(ui,place):id==='hill'?walkHill(places):terrace(id)
   if(kind==='room')match.offer(game)
  }
  function finish(){
+  duel=null;ui.lock(false)
+  $('#gauge').classList.remove('caught')
+  box.classList.remove('duel')
+  $('#matchBoard').hidden=$('#sportLeague').hidden=true;extra.hidden=false
   if(kind==='crocodile'){box.classList.remove('lakeRide');$('#gameExit').firstChild.textContent='Leave '}
   if(kind==='room')match.offer(null)
   game?.destroy?.();game=null;pointer=null;kind='';box.hidden=true;$('#ui').classList.remove('playing')
  }
  const end=()=>{finish();leave()}
- $('#gameExit').onclick=end
+ const exit=()=>duel?duel.pause():end()
+ $('#gameExit').onclick=exit
  play.onpointerdown=e=>{e.preventDefault();play.setPointerCapture(e.pointerId);game?.down()}
+ play.onpointercancel=()=>game?.release?.()
  play.onlostpointercapture=()=>game?.up?.()
  play.onclick=e=>{if(e.detail===0){game?.down();game?.up?.()}}
  extra.onclick=()=>{extra.blur();game?.extra()}
@@ -105,9 +117,9 @@ export function outings(scene,places,leave,lakeLife){
   if(!game)return false
   const down=e.type==='keydown',k=e.code
   if(game.key?.(k,down)){e.preventDefault();return true}
-  if(e.target===extra&&(k==='Space'||k==='Enter'))return true
+  if((e.target===extra||e.target.matches('#sportLeague:focus-visible,#gameExit:focus-visible'))&&(k==='Space'||k==='Enter'))return true
   if(e.repeat&&['Space','KeyW','KeyE'].includes(k))return true
-  if(k==='Escape'&&down)end()
+  if(k==='Escape'&&down){e.preventDefault();exit()}
   else if(k==='Space'||k==='KeyW'){
    e.preventDefault()
    if(down)game.down();else game.up?.()
@@ -134,5 +146,5 @@ export function outings(scene,places,leave,lakeLife){
    nearby.onclick=()=>launch(local,local.hostel?'room':local.id)
   }
  }
- return {get paused(){return match.active},start,finish,keyboard,suggest,release:()=>game?.release?.(),get current(){return game},get type(){return kind}}
+ return {get paused(){return match.active},start,finish,end,keyboard,suggest,release:()=>game?.release?.(),get current(){return game},get type(){return kind}}
 }

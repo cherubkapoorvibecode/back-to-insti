@@ -21,6 +21,8 @@ export function activities(places,stop,go,startRide,directions){
   {id:'courts',pic:'courts',title:'Basketball courts',action:'Shoot hoops'},
   {id:'civil-eng',pic:'civil',title:'Civil Engineering',action:'Go to the terrace'},
   {id:'chai',pic:'chai',action:'Stop for chai'},
+  {id:'oat',pic:'oat',title:'Open Air Theatre',action:'Catch a PAF rehearsal'},
+  {id:'gymkhana',pic:'gymkhana',title:'Gymkhana grounds',action:'Walk the grass track'},
   {id:'hostel14',pic:'western',title:'Hostels 12–14',action:'Visit the western loop'}
  ]){
   const place=get(q.id)

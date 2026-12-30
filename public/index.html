@@ -9,11 +9,13 @@
 <meta property="og:title" content="back to insti · IIT Bombay">
 <meta property="og:description" content="One more ride through Main Gate. Walk back to your hostel, grab Maggi at Café 92 and catch sunset by the lake.">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="./sun.svg">
+<link rel="icon" href="./sun.svg?v=insti">
 <link rel="stylesheet" href="./style.css?v=insti10">
+<link rel="stylesheet" href="./league.css">
 </head>
 <body>
 <svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+<symbol id="leagueCup" viewBox="0 0 24 24"><path d="M6 3h12v4c0 5-2.8 8-6 8S6 12 6 7zM6 5H2c0 4 1 6 5 6m11-6h4c0 4-1 6-5 6m-5 4v4m-4 2h8m-6-2h4"/></symbol>
 <symbol id="mapicon" viewBox="0 0 24 24"><path d="M2 5l6-2 8 3 6-2v15l-6 2-8-3-6 2zM8 3v15m8-12v15"/></symbol>
 <symbol id="tune" viewBox="0 0 24 24"><path d="M8 18V6l12-3v12M8 9l12-3"/><ellipse cx="5" cy="18" rx="3" ry="2.3"/><ellipse cx="17" cy="15" rx="3" ry="2.3"/></symbol>
 <symbol id="cup" viewBox="0 0 24 24"><path d="M3 9h14v4a6 6 0 0 1-6 6H9a6 6 0 0 1-6-6zM17 9h2a3 3 0 0 1 0 6h-2M2 21h17M6 6c2-1-2-2 0-4m5 4c2-1-2-2 0-4m5 4c2-1-2-2 0-4"/></symbol>
@@ -30,10 +32,10 @@
 <symbol id="muted" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 9l6 6m0-6-6 6"/></symbol>
 </svg>
 <canvas id="world" aria-label="Explore the IIT Bombay campus in 3D"></canvas>
-<div id="splash"><img src="sun.svg" width="70" height="70" alt=""><h1>back to insti</h1><div id="loading" role="status">Loading the campus map…</div></div>
+<div id="splash"><img src="sun.svg?v=insti" width="70" height="70" alt=""><h1>back to insti</h1><div id="loading" role="status">Loading the campus map…</div></div>
 <div id="ui" hidden>
 <header>
-<div class="brand"><img src="./sun.svg" width="40" alt=""><div>back to insti<small>IIT Bombay</small></div></div>
+<div class="brand"><img src="./sun.svg?v=insti" width="40" alt=""><div>back to insti<small>IIT Bombay</small></div></div>
 <button class="pill" id="explore" aria-haspopup="dialog"><svg><use href="#cup"/></svg>Things to do</button>
 <button class="pill" id="atlas" title="Campus map (M)"><svg><use href="#mapicon"/></svg>Map <kbd>M</kbd></button>
 <button class="pill report" id="report" data-report aria-label="Feedback" title="Feedback about this place"><svg><use href="#talk"/></svg><span>Feedback</span></button>
@@ -80,14 +82,28 @@
 <section id="session" hidden aria-label="Campus activity">
 <div id="look"></div>
 <button class="takePicture" aria-label="Take a postcard" aria-haspopup="dialog" title="Take a postcard (C)"><svg><use href="#cameraIcon"/></svg></button>
-<div class="game-top"><div><strong id="gameTitle"></strong><span id="gameStat"></span></div><button class="report" id="activityReport" data-report aria-label="Feedback"><svg><use href="#talk"/></svg></button><button id="gameExit">Leave <svg><use href="#cross"/></svg></button></div>
-<div id="sessionPath"><button id="sessionDay" hidden></button><button id="sessionPlan" aria-haspopup="dialog">All stops</button></div>
+<div class="game-top"><div><strong id="gameTitle"></strong><span id="gameStat"></span><div id="matchBoard" hidden></div></div><button class="report" id="activityReport" data-report aria-label="Feedback"><svg><use href="#talk"/></svg></button><button id="gameExit">Leave <svg><use href="#cross"/></svg></button></div>
+<div id="sessionPath"><button id="sessionDay" hidden></button><button id="sessionPlan" aria-haspopup="dialog">All stops</button><button id="sportLeague" aria-haspopup="dialog" hidden><svg><use href="#leagueCup"/></svg>Hostel league</button></div>
 <div class="game-bottom">
 <div id="gameHint" role="status"></div>
 <div id="gauge" hidden><i id="progress"></i><i id="targetZone"></i></div>
 <div class="game-buttons"><button id="gamePlay"></button><button id="gameExtra"></button><button id="roomGame" hidden>Carrom</button></div>
 </div>
 </section>
+<dialog id="leagues" aria-labelledby="leagueTitle">
+<button class="close" aria-label="Close leagues"><svg><use href="#cross"/></svg></button>
+<h2 id="leagueTitle">Inter-hostel leagues</h2>
+<div class="leagueSports" role="group" aria-label="Choose a league">
+<button data-sport="courts">Basketball</button><button data-sport="pool">Swimming</button>
+</div>
+<section id="leagueHome"></section>
+</dialog>
+<dialog id="fixturePause" aria-labelledby="pauseTitle">
+<h2 id="pauseTitle">Match paused</h2>
+<p>Leave now to replay this fixture from the start. Completed results stay in the table.</p>
+<button id="keepPlaying" class="leagueGo">Resume match</button>
+<button id="quitFixture">Leave fixture</button>
+</dialog>
 <dialog id="carrom" aria-label="A game of carrom">
 <button class="close" aria-label="Back to friends"><svg><use href="#cross"/></svg></button>
 <div class="eyebrow" id="carromHome"></div>
@@ -171,7 +187,7 @@
 <p>Reference photographs by Shishirdasika and Arne Hückelheim. Thanks to the creators of the <a href="./walk.html#film" target="_blank" rel="noopener">eight campus tours</a> for views of everyday life.</p>
 <h4>Maps, terrain and rendering</h4>
 <p>Thanks to <a href="https://github.com/vineetgala/iitbsimulator" target="_blank" rel="noopener">Vineet Gala</a> for sharing campus data and materials. © OpenStreetMap contributors and Overture Maps, <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a>. Heights include Google Open Buildings estimates, CC BY 4.0. Contains modified Copernicus Sentinel data 2026. Textures and daylight from Poly Haven, CC0.</p>
-<p><a href="./changes.html" target="_blank" rel="noopener">Compare the buildings</a> · <a href="./sources.html#woodland" target="_blank" rel="noopener">Canopy sources</a> · <a href="./sources.html#fieldwork" target="_blank" rel="noopener">Photo credits and field notes</a></p>
+<p><a href="./changes.html" target="_blank" rel="noopener">Compare the buildings</a> · <a href="./sources.html#sports" target="_blank" rel="noopener">Old SAC and the grounds</a> · <a href="./sources.html#woodland" target="_blank" rel="noopener">Canopy sources</a> · <a href="./sources.html#fieldwork" target="_blank" rel="noopener">Photo credits and field notes</a></p>
 <p>© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> · ODbL. Terrarium elevation tiles, Meta and WRI canopy heights v2 (source imagery © Vantor, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), and <a href="./vendor/LICENSE" target="_blank" rel="noopener">Three.js</a>. See the <a href="./sources.html" target="_blank" rel="noopener">sources, licenses and estimates</a>.</p>
 <p>Independent reconstruction. The hostel room, friends, dialogue, crowd and activities are fictional. The crocodile ride at the Boat House is fictional. The animals’ positions and movements do not represent sightings. Terrace viewpoints use the model roofs and imply no physical access.</p>
 </dialog>
@@ -184,6 +200,7 @@
 <div role="group" aria-label="Outdoor light and weather"><button data-sky="day" aria-pressed="true">Daylight</button><button data-sky="gold" aria-pressed="false">Golden hour</button><button data-sky="rain" aria-pressed="false">Monsoon</button></div>
 </div>
 <div class="moreAtInsti"><button id="dayList"><svg><use href="#mapicon"/></svg> My campus path <svg><use href="#arrow"/></svg></button><a class="creatorLink" href="https://cherubkapoor.com" target="_blank" rel="noopener noreferrer" title="Cherub Kapoor · Opens in a new tab">See other things by the creator<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg></a></div>
+<button id="openLeagues" aria-haspopup="dialog"><svg><use href="#leagueCup"/></svg><span>Inter-hostel leagues<small>Basketball · Swimming</small></span><svg><use href="#arrow"/></svg></button>
 <div id="tabRow"><button id="picks" aria-pressed="true">Experiences</button><button id="kitchens" aria-pressed="false">Food &amp; chai</button><button id="showCredits" aria-label="Music and credits">Credits</button></div>
 <section id="activities" aria-label="Experiences"></section>
 <section id="cafes" hidden>
@@ -244,6 +261,6 @@
 </div>
 </dialog>
 <script type="module">
-import('./app.js?v=insti11').catch(e=>{document.querySelector('#loading').textContent='Could not start the 3D view. Use a WebGL 2 browser. '+e.message;console.error(e)})
+import('./app.js?v=insti12').catch(e=>{document.querySelector('#loading').textContent='Could not start the 3D view. Use a WebGL 2 browser. '+e.message;console.error(e)})
 </script>
 </body></html>

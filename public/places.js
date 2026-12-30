@@ -1,3 +1,4 @@
+import {sportsDistrict} from './sports-district.js'
 import {grounds} from './grounds.js'
 import {visitors} from './visitors.js'
 import {directory} from './directory.js'
@@ -107,7 +108,7 @@ export function landmarks(scene){
  mainBuilding()
  convocation(scene)
  arrival()
- streets();dining();visitors();grounds()
+ streets();dining();visitors();grounds();sportsDistrict()
  // 17 recorded rear steps (OSM 1521298279).
  const p=db.r.find(q=>q[4]===1521298279)[2],[[x,z],[X,Z]]=p
  for(let i=0;i<17;i++){

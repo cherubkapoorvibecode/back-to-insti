@@ -9,7 +9,7 @@
   },
   "public/directory-data.json": {
     "group": "Directory",
-    "sha256": "e05dd21aa65531ce45cb4c9d2150f5d6afd1b2ec3273e37dd9c551c3c6aa526f"
+    "sha256": "a1d926804e6f082904c53d95e4fec0a2b581a3e9be9d54cbc1353a792af0f39a"
   },
   "public/gate-support.json": {
     "group": "Canopy estimates",
@@ -65,15 +65,15 @@
   },
   "public/references/check-courts.jpg": {
     "group": "Game renders",
-    "sha256": "54184ad2b40feff727ca1c26d0e36ae08d095e78c4d86db15ab1b8bcb7794a9f"
+    "sha256": "c407178ac668d2ddfc8df64e8c60cef98be60a456379822eb156b0703e426b5b"
   },
   "public/references/check-cricket.jpg": {
     "group": "Game renders",
-    "sha256": "92063341339bb3f66ef5ff693230141c7717863375218dcdd997e736ee388b47"
+    "sha256": "d73bb71edf66b2b1cf3cf235bdc40c6c83197302ed3785405ae07a2a3096916a"
   },
   "public/references/check-football.jpg": {
     "group": "Game renders",
-    "sha256": "ca3a1ed0e5a127aec996f299482010c8b80b3522b3c1659bd309aaa72b0466df"
+    "sha256": "8fb559ac541476fd0ead594d2cd1beb3eb5dd2db3a34d0a8cf48c65bf5a76e33"
   },
   "public/references/check-h3-field.jpg": {
     "group": "Game renders",
@@ -85,7 +85,7 @@
   },
   "public/references/check-indoor.jpg": {
     "group": "Game renders",
-    "sha256": "e2fd96a436ef3299d6bf5a7715a1dafa7ac5de71693ed875037fe26c96fa0e2d"
+    "sha256": "27c36febdf66e42681261d7e222d2e056a111b69a00ae03e795de1f8e2ccbf50"
   },
   "public/references/check-jal.jpg": {
     "group": "Game renders",
@@ -97,7 +97,7 @@
   },
   "public/references/check-pool.jpg": {
     "group": "Game renders",
-    "sha256": "be2043e07ef6b14a1216bd78da8b10168a3f38b459c82b8d4524948a1fbef2cd"
+    "sha256": "81d5c0e4378fc7d0b0bf127ae1b376b7092d734fd82e8f4d5a8a431055d88064"
   },
   "public/references/check-sbi.jpg": {
     "group": "Game renders",
@@ -105,7 +105,7 @@
   },
   "public/references/check-tennis.jpg": {
     "group": "Game renders",
-    "sha256": "02bed153b626ee9a85d3fbfe8e32a51006e151d75d0902e39abf3abe135452f4"
+    "sha256": "e92e1f44410f6a84792a528ff8550707691f8e10aa9c607621f7f383d73e62b2"
   },
   "public/references/check-van.jpg": {
     "group": "Game renders",
@@ -113,7 +113,7 @@
   },
   "public/references/check-volleyball.jpg": {
     "group": "Game renders",
-    "sha256": "cbfab00bdd95d2cc20c8fc62a86a3f36a80872a015e66a24d2c5cb15d3d87a3b"
+    "sha256": "0890e631834c941ebd44feae7c07981f760f580e5e694cd91005b4ad188eb67d"
   },
   "public/references/compare/92-before.jpg": {
     "group": "Game renders",
@@ -293,7 +293,7 @@
   },
   "public/references/walk-gymkhana.jpg": {
     "group": "Game renders",
-    "sha256": "d7f55ce62331aeb40dcc96d5dec25d036a505b84249b6b5241d84c0a94341cc2"
+    "sha256": "fcb09fd8e35e655dc401540fb1292eb174851cf3b02ae12138583fadc3bc1c75"
   },
   "public/references/walk-hill.jpg": {
     "group": "Game renders",
@@ -314,6 +314,10 @@
   "public/references/walk-lookout.jpg": {
     "group": "Game renders",
     "sha256": "98871f2e4131db3e53d731625d98c58eea25451c6d0481bffeb23c7d90c62827"
+  },
+  "public/references/walk-oat.jpg": {
+    "group": "Game renders",
+    "sha256": "8ee827c1f16e77272244ef974f60a09fb5b234c83771dea7434bfe072d4a229d"
   },
   "public/references/walk-pool.jpg": {
     "group": "Game renders",
@@ -337,7 +341,7 @@
   },
   "public/sun.svg": {
     "group": "Original artwork",
-    "sha256": "de3e649b5af8d24b12f50990b497712d408fa82fbcb56752aae978d22c54404c"
+    "sha256": "1d2a3ef49f1c67cc8a12fe2b2f7137e6a75cbacec5876564f177fb6929fe69cf"
   },
   "public/vendor/LICENSE": {
     "group": "Three.js",

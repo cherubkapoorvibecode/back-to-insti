@@ -85,7 +85,7 @@ export function campusLife(places,locals,baseId){
  // Groups at the hostels, lecture buildings, grounds and other approaches.
  // Check both feet, leave the viewpoint clear and never move the map pin.
  for(const q of places){
-  if(q.food||['gate','boat','avenue','lookout','hill','lake','pool'].includes(q.id))continue
+  if(q.food||['gate','boat','avenue','lookout','hill','lake','pool','oat','gymkhana','cricket','indoor','football','hockey','courts'].includes(q.id))continue
   const v=sin(q.yaw),c=cos(q.yaw)
   for(let attempt=0;attempt<30;attempt++){
    const side=(attempt%2?1:-1)*(1.92+rand()*4.15)

@@ -4,7 +4,7 @@ async function main(){
  const b=await chromium.launch({channel:'chrome',headless:true})
  try {
   const p=await b.newPage()
-  await p.goto('http://127.0.0.1:4196/changes.html',{waitUntil:'domcontentloaded'})
+  await p.goto((process.env.BASE||'http://127.0.0.1:4196/')+'changes.html',{waitUntil:'domcontentloaded'})
   const results=await p.evaluate(async()=>{
    const {T}=await import('./geo.js')
    const {car,pose}=await import('./rider.js?v=3')

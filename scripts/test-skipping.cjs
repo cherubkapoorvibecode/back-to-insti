@@ -1,5 +1,5 @@
 const assert=require('node:assert/strict'),{chromium}=require('playwright')
-const base='http://127.0.0.1:4196/',shots=process.env.CAPTURE_DIR
+const base=process.env.BASE||'http://127.0.0.1:4196/',shots=process.env.CAPTURE_DIR
 async function run(b,phone){
  const name=phone?'phone':'desktop',p=await b.newPage({viewport:phone?{width:390,height:844}:{width:1300,height:814},isMobile:phone,hasTouch:phone})
  p.setDefaultTimeout(40000)

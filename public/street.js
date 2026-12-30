@@ -1,3 +1,4 @@
+import {training} from './practice.js?v=2'
 import {riseAt} from './pavements.js'
 import {campusLife} from './campus-life.js'
 import {shape,gap,obstacleSystem} from './clearance.js'
@@ -159,6 +160,7 @@ export function street(scene,places){
    break
   }
  }
+ const play=training()
  const elsewhere=campusLife(places,locals,n)
  // Expose deterministic lane samples for the offline geometry check.
  crowdAudit.lanes=Array.from(tracks,([id,at])=>({id,at}))
@@ -168,8 +170,9 @@ export function street(scene,places){
  }
  for(const a of locals)a.body=shape('person',a.x,a.z)
  let visible=[]
- function animate(camera,dt,x,z,mode,yaw,draw=true){
+ function animate(camera,dt,x,z,mode,yaw,draw=true,shooting=false){
   const player=shape(['walk','bike','auto','bus'][mode],x,z,yaw)
+  player.shooting=shooting
   safety.begin()
   for(const a of locals)if(Math.abs(a.x-x)<21&&Math.abs(a.z-z)<21)safety.add(a.body)
   crowdAudit.clearance=5
@@ -253,6 +256,7 @@ export function street(scene,places){
    visible.push([kind,id,X,Z])
   }
   elsewhere(pop,safety,camera,player,t,dt,draw,range,visible)
+  play(pop,safety,player,t,dt,draw,range)
   if(!draw)return
   for(const a of locals){
    const R=range(a.x,a.z,68)
