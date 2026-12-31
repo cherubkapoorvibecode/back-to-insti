@@ -16,6 +16,7 @@ export function activities(places,stop,go,startRide,directions){
  for(const q of [
   {id:'gate',pic:'avenue',title:'From Main Gate',action:'Ride to Gulmohar'},
   ...journey,
+  {id:'hostel2',kind:'hostel',pic:'wing',title:'H2 · The Wild Ones',action:'Climb the hostel stairs'},
   {id:'boat',kind:'crocodile',pic:'crocodile',title:'Powai Lake',action:'Ride a crocodile'},
   {id:'hostel13',kind:'bridge',pic:'bridge',title:'H13 · House of Titans',action:'Look out from the sky bridge'},
   {id:'courts',pic:'courts',title:'Basketball courts',action:'Shoot hoops'},
@@ -29,7 +30,7 @@ export function activities(places,stop,go,startRide,directions){
   const card=control('button','',()=>q.id==='gate'?startRide(true):go(place,q.kind||'enter',q.filter||''))
   const image=new Image()
   image.src='references/walk-'+q.pic+'.jpg';image.alt=''
-  card.dataset.place=['bridge','crocodile'].includes(q.kind)?q.kind:q.id
+  card.dataset.place=['bridge','crocodile','hostel'].includes(q.kind)?q.kind:q.id
   card.append(image,control('small',q.title||place.name),control('strong',q.action||q.label))
   picks.append(card)
  }

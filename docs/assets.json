@@ -9,7 +9,7 @@
   },
   "public/directory-data.json": {
     "group": "Directory",
-    "sha256": "a1d926804e6f082904c53d95e4fec0a2b581a3e9be9d54cbc1353a792af0f39a"
+    "sha256": "61e5a3a34c1d201c070677c20ab533bdea7a89bb1ca5a3f5c102c2f93685754c"
   },
   "public/gate-support.json": {
     "group": "Canopy estimates",
@@ -62,6 +62,10 @@
   "public/references/before-walk-gulmohar.jpg": {
     "group": "Game renders",
     "sha256": "b5aa55143d25f63f74d1619aef81e846efad97a5fffa977f2fd73a3fb47a82d2"
+  },
+  "public/references/check-badminton.jpg": {
+    "group": "Game renders",
+    "sha256": "aa129f4ca517bef17306543dbb59ffda47d7431cd83f4567d8c63029424772ca"
   },
   "public/references/check-courts.jpg": {
     "group": "Game renders",
@@ -334,6 +338,10 @@
   "public/references/walk-western.jpg": {
     "group": "Game renders",
     "sha256": "9f1ea7b93beb66f6808a3754d11aca68cb89def2a11c197101b60fff8e962eec"
+  },
+  "public/references/walk-wing.jpg": {
+    "group": "Game renders",
+    "sha256": "7c16e53ded81078a29e172f947a1e8eccb25abc92517603900d629847d756eec"
   },
   "public/sample-menu.json": {
     "group": "Sample dishes",

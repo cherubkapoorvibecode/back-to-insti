@@ -31,7 +31,8 @@ export function training(){
  }
  const games=['football','hockey','basketball','basketball','volleyball','volleyball','volleyball','tennis','tennis']
  const passing=new Map()
- const lanes=[0,2.36,-1.18,1.18,0,-2.36,1.18,-1.18,2.36,0]
+ const lanes=[0,2.36,-1.18,1.18,0,-2.36,1.18,-1.18,2.36,0,-1.18,1.18,0,2.36,0,-2.36]
+ const starts=[37,38,86,120,177,216,238,239,248,354,6,7,64,145,301,302]
  return (pop,safety,player,t,dt,draw,range)=>{
   if(draw)practiceAudit.count=0
   if(player.x>10||player.z>18||player.x< -652||player.z< -621)return
@@ -56,14 +57,14 @@ export function training(){
     safety.add(body)
    }
    if(!draw)return
-   const d=range(x,z,132)
+   const d=range(x,z,kind==='run'||id>=201&&id<=217?181:132)
    if(!Number.isFinite(d)||d<.5)return
    pop.root(x,alt(x,z)+h,z,dir,size)
    pop.human(800+id,kind,clock,travel/size,d,kind==='sit'||kind==='talk',drill)
    practiceAudit.count++
   }
   for(let i=0;i<lanes.length;i++){
-   const s=[37,38,86,120,177,216,238,239,248,354][i]+clock*(3.1+(i%3)*.105)
+   const s=starts[i]+clock*(3.1+(i%3)*.105)
    const p=lap(s,lanes[i])
    actor(i,p,face(p,lap(s+.2,lanes[i])),'run',s,.014,.96+.025*(i%4))
   }

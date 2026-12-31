@@ -4,6 +4,7 @@ import {hoops,swim} from './sports.js?v=8'
 import {classroom} from './classroom.js?v=2'
 import {setWeather,weather} from './monsoon.js'
 import {carrom} from './carrom.js'
+import {hostel} from './hostel.js'
 import {hangout} from './hangout.js?v=5'
 const $=s=>document.querySelector(s)
 const write=(id,s)=>{const el=$(id);if(el.textContent!==s)el.textContent=s}
@@ -74,7 +75,7 @@ export function outings(scene,places,leave,lakeLife){
  const match=carrom()
  let game=null,kind='',pointer=null,local=null,duel=null
  const play=$('#gamePlay'),extra=$('#gameExtra'),box=$('#session'),nearby=$('#localPlay')
- const start=(id,place,fixture)=>{
+ const start=(id,place,fixture,landing)=>{
   finish();kind=id;box.hidden=false;$('#ui').classList.add('playing')
   duel=fixture
   box.classList.toggle('duel',!!duel)
@@ -88,8 +89,19 @@ export function outings(scene,places,leave,lakeLife){
    game=lakeLife.ride(ui,place)
    return
   }
+  const wing=$('#wingAction')
+  if(id==='hostel'){
+   wing.hidden=false
+   game=hostel(ui,place,landing,point=>start('room',place,null,point))
+   game.fresh=true
+   return
+  }
   game=id==='classroom'?classroom(ui,place):id==='courts'?hoops(scene,ui,duel):id==='pool'?swim(scene,ui,duel):id==='room'?hangout(ui,place):id==='hill'?walkHill(places):terrace(id)
-  if(kind==='room')match.offer(game)
+  if(kind==='room'){
+   match.offer(game)
+   wing.hidden=false;wing.textContent=landing?'Back to corridor':'Explore hostel'
+   wing.onclick=()=>{wing.blur();start('hostel',place,null,landing)}
+  }
  }
  function finish(){
   duel=null;ui.lock(false)
@@ -98,7 +110,7 @@ export function outings(scene,places,leave,lakeLife){
   $('#matchBoard').hidden=$('#sportLeague').hidden=true;extra.hidden=false
   if(kind==='crocodile'){box.classList.remove('lakeRide');$('#gameExit').firstChild.textContent='Leave '}
   if(kind==='room')match.offer(null)
-  game?.destroy?.();game=null;pointer=null;kind='';box.hidden=true;$('#ui').classList.remove('playing')
+  game?.destroy?.();$('#wingAction').hidden=true;$('#wingAction').onclick=null;game=null;pointer=null;kind='';box.hidden=true;$('#ui').classList.remove('playing')
  }
  const end=()=>{finish();leave()}
  const exit=()=>duel?duel.pause():end()
@@ -128,6 +140,7 @@ export function outings(scene,places,leave,lakeLife){
   return true
  }
  function suggest(x,z,disabled,launch,watching){
+  nearby.dataset.hostel=''
   if(!disabled&&dist([x,z],[-494,221])<10){
    nearby.hidden=false;nearby.textContent='Ride a crocodile'
    nearby.onclick=()=>launch(places.find(p=>p.id==='boat'),'crocodile')
@@ -137,13 +150,14 @@ export function outings(scene,places,leave,lakeLife){
   let best=Infinity,q=null
   for(const p of places){
    if(!['courts','pool','hill','civil-eng','idc','classroom'].includes(p.id)&&!p.hostel)continue
-   const d=Math.min(dist([x,z],p.p),p.door?dist([x,z],p.door):Infinity)
+   const d=Math.min(dist([x,z],p.p),p.door?dist([x,z],p.door):Infinity,p.porch?dist([x,z],p.porch):Infinity)
    if(d<best&&d<(p.hostel?15:p.id==='courts'?44:26)){q=p;best=d}
   }
   local=q;nearby.hidden=disabled||!q
   if(q){
-   nearby.textContent=q.hostel?'Hang out in a room':({classroom:'Enter classroom',courts:'Shoot hoops',pool:'Enter pool',hill:'Walk to the lookout','civil-eng':'Civil terrace',idc:'IDC terrace'})[q.id]
-   nearby.onclick=()=>launch(local,local.hostel?'room':local.id)
+   nearby.dataset.hostel=q.hostel?q.id:''
+   nearby.textContent=q.hostel?'Enter '+(typeof q.hostel==='number'?'H'+q.hostel:q.name):({classroom:'Enter classroom',courts:'Shoot hoops',pool:'Enter pool',hill:'Walk to the lookout','civil-eng':'Civil terrace',idc:'IDC terrace'})[q.id]
+   nearby.onclick=()=>launch(local,local.hostel?'hostel':local.id)
   }
  }
  return {get paused(){return match.active},start,finish,end,keyboard,suggest,release:()=>game?.release?.(),get current(){return game},get type(){return kind}}

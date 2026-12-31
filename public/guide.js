@@ -45,7 +45,9 @@ $('f').onsubmit=e=>e.preventDefault()
 catalog()
 for(const a of data.filter(a=>a.hostel).sort((a,b)=>(+a.hostel||99)-(+b.hostel||99))){
  const n=a.hostel,entry=add($('houses'),'div','','entry')
- link(entry,a.name,walk(a.id))
+ const home=add(entry,'div')
+ link(home,a.name,walk(a.id))
+ link(home,'Enter hostel ↗',walk(a.id)+'&play=explore','open')
  const id=n==='Tansa'?'tansa-food':n===13||n===14?'h12':'h'+n
  if(canteens.includes(id))link(entry,id==='h12'?'Shared canteen ↗':'Canteen ↗',walk(id)+'&menu=','open')
  else if(n===4)link(entry,'Amul nearby ↗',walk('amul4')+'&menu=','open')
@@ -64,6 +66,7 @@ picture('guestViews','padma','Padmavihar','Look up from the lawn at the two blue
 picture('guestViews','van','Vanvihar','See the terracotta porch, angled braces and handrail beside the ramp.',alumni,'Alumni photos')
 picture('facilityViews','oat','Open Air Theatre','Walk down through the audience at Old SAC. A fictional PAF rehearsal is in progress.','./sources.html#sports','Theatre references')
 picture('facilityViews','gymkhana','Gymkhana Grounds','Look for the 400 m grass track around cricket and the separate 100 m sprint straight by football.',club+'athletics','Athletics club')
+picture('facilityViews','badminton','Badminton Hall','The barrel roof between the pool and indoor complex, opposite H2.','./sources.html#sports','Hall references')
 picture('facilityViews','indoor','Indoor Sports Complex','The vaulted hall faces the grounds. Look for students gathered on the steps.','./sources.html#sports','Hall references')
 picture('facilityViews','pool','New Swimming Pool','The larger pool measures 50 by 25 metres. Hold to swim or switch to the side view. Lane markings and deck details are approximate.','https://www.iitb.ac.in/deanpl/bldgs/recre/gym1.html','Institute dimensions')
 picture('facilityViews','courts','Basketball','Two outdoor courts beside New SAC. Move between four shooting positions and release in the green zone.','https://gymkhana.iitb.ac.in/instiapp/org/basketball','Basketball club')

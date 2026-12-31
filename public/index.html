@@ -10,7 +10,7 @@
 <meta property="og:description" content="One more ride through Main Gate. Walk back to your hostel, grab Maggi at Café 92 and catch sunset by the lake.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="./sun.svg?v=insti">
-<link rel="stylesheet" href="./style.css?v=insti10">
+<link rel="stylesheet" href="./style.css?v=insti11">
 <link rel="stylesheet" href="./league.css">
 </head>
 <body>
@@ -83,7 +83,7 @@
 <div id="look"></div>
 <button class="takePicture" aria-label="Take a postcard" aria-haspopup="dialog" title="Take a postcard (C)"><svg><use href="#cameraIcon"/></svg></button>
 <div class="game-top"><div><strong id="gameTitle"></strong><span id="gameStat"></span><div id="matchBoard" hidden></div></div><button class="report" id="activityReport" data-report aria-label="Feedback"><svg><use href="#talk"/></svg></button><button id="gameExit">Leave <svg><use href="#cross"/></svg></button></div>
-<div id="sessionPath"><button id="sessionDay" hidden></button><button id="sessionPlan" aria-haspopup="dialog">All stops</button><button id="sportLeague" aria-haspopup="dialog" hidden><svg><use href="#leagueCup"/></svg>Hostel league</button></div>
+<div id="sessionPath"><button id="sessionDay" hidden></button><button id="sessionPlan" aria-haspopup="dialog">All stops</button><button id="wingAction" hidden></button><button id="sportLeague" aria-haspopup="dialog" hidden><svg><use href="#leagueCup"/></svg>Hostel league</button></div>
 <div class="game-bottom">
 <div id="gameHint" role="status"></div>
 <div id="gauge" hidden><i id="progress"></i><i id="targetZone"></i></div>
@@ -261,6 +261,6 @@
 </div>
 </dialog>
 <script type="module">
-import('./app.js?v=insti12').catch(e=>{document.querySelector('#loading').textContent='Could not start the 3D view. Use a WebGL 2 browser. '+e.message;console.error(e)})
+import('./app.js?v=insti13').catch(e=>{document.querySelector('#loading').textContent='Could not start the 3D view. Use a WebGL 2 browser. '+e.message;console.error(e)})
 </script>
 </body></html>

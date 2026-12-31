@@ -1,4 +1,4 @@
-import {courtCut,paintSport} from './sports-layout.js'
+import {hallFloor,courtCut,paintSport} from './sports-layout.js'
 import {roadColour} from './road-materials.js'
 import * as T from './vendor/three.module.min.js'
 export {T}
@@ -111,6 +111,8 @@ for(let b of db.b)if(b[6]){path(mk,b[2]);for(let h of b[5]){mk.moveTo(...h[0]);f
 for(let p of [...db.water,db.pond]){path(mk,p);fill(mk,'#000')}
 // Water surfaces cannot be walked or driven across.
 for(const [kind,ring] of db.g)if(kind==='swimming_pool'){path(mk,ring);fill(mk,'#000');path(mc,ring);fill(mc,'#78bcc5')}
+area(hallFloor,'#45453a','#978f84','#000')
+stroke(mc,hallFloor,'#827a6d',.75)
 const mask=mk.getImageData(0,0,span,span).data
 export function surface(x,z,k=0){let i=Math.floor(x-left),j=Math.floor(z-top);return i<0||i>=span||j<0||j>=span?0:mask[(i+j*span)*4+k]}
 // Prevent vegetation and vehicles occupying buildings or water.

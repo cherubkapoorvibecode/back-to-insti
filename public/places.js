@@ -80,7 +80,7 @@ const cafeDoor=places.find(p=>p.id==='92')
 cafeDoor.p=[107.7,2.7];cafeDoor.yaw=-.698
 // OSM 556314742 runs from Hostel Road towards the south wing.
 const h2=places.find(p=>p.id==='hostel2')
-h2.p=[-262.6,-440.2];h2.yaw=.135;h2.door=[-258,-465]
+h2.p=[-262.6,-440.2];h2.yaw=.135;h2.door=[-258,-465];h2.porch=[-257.4,-480.5]
 h2.note+=' The gate and blue porch follow 2005 photos. Their dimensions and setbacks are estimates.'
 const h18=places.find(p=>p.id==='hostel18')
 h18.p=[-636.9,-471.6];h18.yaw=.45

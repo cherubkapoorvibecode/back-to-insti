@@ -1,5 +1,6 @@
 // A canopy group is a patch estimate, not an individually surveyed tree.
 // All positions are world metres. See materials/canopy-receipt.json.
+import {crownLight} from './crown-light.js'
 import {surfaces} from './materials.js'
 import {branchShape,branchAudit,rootAt,connectFork} from './road-crowns.js'
 import {T,alt,surface,crowns,block,shade,woodland,roadCanopy,PI,TAU,cos,sin} from './geo.js'
@@ -91,8 +92,12 @@ function batch(scene,list){
   const x=(k&3)*.25,y=k<4?.5:0
   uv.push(x+.003,y+.006,x+.247,y+.006,x+.247,y+.494,x+.003,y+.494)
   const tint=(v,t=base)=>Math.max(0,Math.min(255,Math.round(v*t*142)))
-  const br=tint(r),bg=tint(g),bb=tint(blue),tr=tint(r,1),tg=tint(g,1),tb=tint(blue,1)
-  colors.push(br,bg,bb,br,bg,bb,tr,tg,tb,tr,tg,tb)
+  for(let i=0;i<4;i++){
+   const n=3*(s+i)
+   const light=profile||k>=6||H<3?1:crownLight((p[n]-X)/R,(p[n+1]-Y-.68*H)/(.4*H),(p[n+2]-Z)/R)
+   const level=i<2?base:1
+   colors.push(tint(r*light,level),tint(g*light,level),tint(blue*(.24+.76*light),level))
+  }
  }
  function tuft(x,y,z,w,h,t,lean,k,c){
   const a=.5*w*cos(t),b=.5*w*sin(t),u=lean*sin(t),v=-lean*cos(t)

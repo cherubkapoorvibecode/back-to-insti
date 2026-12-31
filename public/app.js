@@ -1,17 +1,18 @@
+import {reflect} from './reflection.js'
 import {sportsHeight,theatre} from './sports-layout.js'
 import {walkHeight} from './pavements.js'
 import {setWeather} from './monsoon.js'
 import {postcards} from './postcards.js'
 import {showReveals} from './reveals.js'
 import {feedback,placeKey} from './feedback.js?v=2'
-import {outings} from './outings.js?v=11'
+import {outings} from './outings.js?v=12'
 import {leagues} from './league-ui.js'
 import {poolTime} from './grounds.js'
 import {credits} from './credits.js?v=7'
 import {takeaway} from './takeaway.js?v=2'
-import {activities} from './activities.js?v=8'
+import {activities} from './activities.js?v=9'
 import {dayPlan} from './day.js?v=9'
-import {street,safety,ridePoint,drop,closestStation} from './street.js?v=6'
+import {street,safety,ridePoint,drop,closestStation} from './street.js?v=7'
 import {markBuildings,inBuilding} from './landmark-pins.js'
 import {safeApproaches} from './directory.js'
 import {seat,lunch} from './table.js'
@@ -136,7 +137,7 @@ function launch(q,id,fixture){
  outingsUI.start(id,q,fixture);dirty=true
 }
 function enter(q,action,filter){
- if(action==='crocodile'||action==='bridge'){launch(q,action);return}
+ if(action==='hostel'||action==='crocodile'||action==='bridge'){launch(q,action);return}
  if(action==='room'||['civil-eng','idc','courts','pool','hill','classroom'].includes(q.id)){
   launch(q,action==='room'?'room':q.id);return
  }
@@ -225,7 +226,7 @@ function reset(q,note=true){
  if((q.food||q.id==='oat')&&!first){first=true;resize()}
  clearTimeout(toastTimer);$('#notice').style.opacity=0
  if(ride)setMode(0)
- gateView=q===places[3]&&first?1:0;opening=q===places[0]&&first;framing=opening?1:0;hallLens=q.id==='hall'&&first?1:0;porchLens=q.id==='hostel2'&&first?1:0;projectCamera();stop();clearRoute();[x,z]=q.p;yaw=q.yaw;tilt=q.id==='oat'?-.169:q.id==='indoor'?.121:q.id==='new-sac'?.086:q===places[0]?(first?.0129:.048):q===places[6]?.162:q.id==='hostel13'?.165:q.id==='hostel6'?.046:q.id==='hostel2'?.0169:q.id==='hostel18'?.355:q.id==='civil-eng'?.118:q.name==='SJMSOM'?.194:q.name==='Central Library'?.36:q===places[3]&&first?.011:q.id==='padma'?.37:q.id==='hostel14'?.217:['hostel7','hostel8','hostel21'].includes(q.id)?.29:q.id==='pool'?-.148:q.id==='van'?.115:q.id==='jal'?.038:['atm','sbi'].includes(q.id)?.077:q.id==='hill'?.062:q.id==='lookout'?-.177:q.id==='restaurant'?.112:q.id==='chai'?.011:q.id==='avenue'?.037:q.id==='92'?.144:q.id==='himadri'?.055:-.07;viewY=walkHeight(x,z);jump=vertical=0;dirty=true;closest=null
+ gateView=q===places[3]&&first?1:0;opening=q===places[0]&&first;framing=opening?1:0;hallLens=q.id==='hall'&&first?1:0;porchLens=q.id==='hostel2'&&first?1:0;projectCamera();stop();clearRoute();[x,z]=q.p;yaw=q.yaw;tilt=q.id==='oat'?-.169:q.id==='badminton'?.117:q.id==='indoor'?.121:q.id==='new-sac'?.086:q===places[0]?(first?.0129:.048):q===places[6]?.162:q.id==='hostel13'?.165:q.id==='hostel6'?.046:q.id==='hostel2'?.0169:q.id==='hostel18'?.355:q.id==='civil-eng'?.118:q.name==='SJMSOM'?.194:q.name==='Central Library'?.36:q===places[3]&&first?.011:q.id==='padma'?.37:q.id==='hostel14'?.217:['hostel7','hostel8','hostel21'].includes(q.id)?.29:q.id==='pool'?-.148:q.id==='van'?.115:q.id==='jal'?.038:['atm','sbi'].includes(q.id)?.077:q.id==='hill'?.062:q.id==='lookout'?-.177:q.id==='restaurant'?.112:q.id==='chai'?.011:q.id==='avenue'?.037:q.id==='92'?.144:q.id==='himadri'?.055:-.07;viewY=walkHeight(x,z);jump=vertical=0;dirty=true;closest=null
  updateHUD()
  if(q.id==='boat'){yaw=-1.99;tilt=.003;first=true;resize()}
  if(note)showFact(6)
@@ -312,6 +313,8 @@ function move(dt){
  return d*Math.sign(speed)
 }
 const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)')
+const h2Entry=places.find(q=>q.id==='hostel2')
+let porchReady=true
 let stride=0,walking=0
 function render(t,dt){
  poolTime.value=t*.001
@@ -319,7 +322,7 @@ function render(t,dt){
  if(game){
   if(outingsUI.type!=='crocodile')lakeLife.hide()
   pose(0,0,0,0,true)
-  cam.fov=cam.aspect<.94?(outingsUI.type==='room'?84:73):outingsUI.type==='room'?63:56
+  cam.fov=outingsUI.type==='hostel'?(cam.aspect<.94?88:70):cam.aspect<.94?(outingsUI.type==='room'?84:73):outingsUI.type==='room'?63:56
   cam.updateProjectionMatrix()
   game.tick(cam,dt)
   const kind=outingsUI.type
@@ -329,13 +332,13 @@ function render(t,dt){
   }
   const hideNext=day.complete||(kind!=='civil-eng'&&game.visited!==true)
   if($('#sessionDay').hidden!==hideNext)$('#sessionDay').hidden=hideNext
-  if(game.scene){renderer.render(game.scene,cam);return}
+  if(game.scene){if(dirty||game.fresh){renderer.shadowMap.needsUpdate=true;game.fresh=false;dirty=false}renderer.render(game.scene,cam);return}
   const [u,v]=game.position
   if(dirty||Math.hypot(u-px,v-pz)>7){lights(u,v,alt(u,v));renderer.shadowMap.needsUpdate=true;px=u;pz=v;dirty=false}
   wildlife(u,v,game.heading||0,t*.001,dt,outingsUI.type==='hill')
   atmosphere(t*.001,cam,dt,game.dusk||0)
   streetLife(cam,dt,u,v,0,game.heading||0,true,kind==='courts')
-  showReveals(cam);renderer.render(scene,cam)
+  showReveals(cam);reflect(renderer,scene,cam,t,outingsUI.type==='crocodile');renderer.render(scene,cam)
   return
  }
  // Fast-forward the whole street. Keep the driving speed and braking
@@ -345,6 +348,13 @@ function render(t,dt){
  for(let i=0;i<parts;i++){
   d+=move(step)
   if(i+1<parts)streetLife(cam,step,x,z,mode,yaw,false)
+ }
+ // Only crossing the H2 porch on foot triggers the wing automatically.
+ // Exit onto the same driveway. Require leaving the threshold before re-entry.
+ const porchDistance=dist(pos(),h2Entry.porch)
+ if(porchDistance>5)porchReady=true
+ if(!mode&&porchReady&&porchDistance<2.5&&d>0&&cos(yaw)>.55&&!target&&!visit.sitting){
+  porchReady=false;stop();outingsUI.start('hostel',h2Entry);dirty=true;return
  }
  let y=mode===0?walkHeight(x,z):sportsHeight(x,z,alt(x,z))
  if(opening&&(Math.abs(d)>0||Math.abs(steer)>.035))opening=false
@@ -416,7 +426,7 @@ function render(t,dt){
  lakeLife.update(x,z,dt,reduceMotion.matches)
  if(cam.far!==range)projectCamera()
  streetLife(cam,step,x,z,mode,yaw)
- showReveals(cam);renderer.render(scene,cam)
+ showReveals(cam);reflect(renderer,scene,cam,t,outingsUI.type==='crocodile');renderer.render(scene,cam)
  orderInHand.draw(dt,fp&&!mode&&!visit.sitting,stride,walking)
  activity.update(cam,x,z,
   !ride&&!trip&&!visit.sitting&&$('#action').hidden)
@@ -661,7 +671,7 @@ window.onkeydown=e=>{
   if(!e.repeat)photos.snap()
   return
  }
- if((k==='Space'||k==='Enter')&&e.target.matches('.takePicture:focus-visible,#roomGame:focus-visible'))return
+ if((k==='Space'||k==='Enter')&&e.target.matches('.takePicture:focus-visible,#roomGame:focus-visible,#wingAction:focus-visible'))return
  if(day.open||report.open||about.open||visit.dialog.open||activity.dialog.open||outingsUI.keyboard(e))return
  if(panel.open||guide.open){if(k==='KeyM'&&panel.open&&e.target!==search)panel.close();return}
  if(k==='Space'&&e.target.matches('button:focus-visible'))return
@@ -670,7 +680,8 @@ window.onkeydown=e=>{
  if(k==='KeyR'){e.preventDefault();visit.order();return}
  if(visit.sitting&&['KeyV','Escape','Space'].includes(k)){visit.leave();return}
  if(k==='KeyM'){e.preventDefault();atlas()}
- if(k==='KeyE')toggleFact()
+ if(k==='KeyE'&&!$('#localPlay').hidden&&$('#localPlay').dataset.hostel)$('#localPlay').click()
+ else if(k==='KeyE')toggleFact()
  if(k==='KeyH'||k==='Slash')how()
  if(k==='KeyV'){if(opening)tilt=.048;opening=false;first=!first;resize();if(!first&&zoom<2)zoom=6.1}
  if(k==='KeyF')setMode(mode===1?0:1)
@@ -687,6 +698,7 @@ const initial=new URLSearchParams(location.search)
 const findPlace=key=>places.find(q=>placeKey(q)===key||q.name===key)
 const here=findPlace(initial.get('place'))||places[3]
 reset(here,false);setMode(0)
+if(['day','rain','gold'].includes(initial.get('sky')))setWeather(initial.get('sky'))
 const onward=findPlace(initial.get('to'))
 if(onward&&onward!==here)findRoute(onward,true)
 $('#loading').textContent='Opening the 3D view…'
@@ -709,6 +721,7 @@ function loop(t){
   }
  }else if(initial.has('play')&&['civil-eng','idc','courts','pool','hill','classroom'].includes(here.id))launch(here,here.id)
  else if(here.id==='hostel13'&&initial.get('play')==='bridge')launch(here,'bridge')
+ else if(here.hostel&&initial.get('play')==='explore')launch(here,'hostel')
  else if(initial.has('play')&&here.hostel)launch(here,'room')
  else if(initial.get('play')==='crocodile'&&here.id==='boat')launch(here,'crocodile')
  else if(initial.has('play')&&here.id==='boat')visit.order()

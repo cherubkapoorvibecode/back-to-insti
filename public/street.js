@@ -1,4 +1,4 @@
-import {training} from './practice.js?v=2'
+import {training} from './practice.js?v=3'
 import {riseAt} from './pavements.js'
 import {campusLife} from './campus-life.js'
 import {shape,gap,obstacleSystem} from './clearance.js'

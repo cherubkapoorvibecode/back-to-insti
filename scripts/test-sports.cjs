@@ -20,10 +20,10 @@ async function run(browser,phone){
   const data=await p.evaluate(async phone=>{
    const {places}=await import('./places.js?v=3'),{route,dist,allowed,alt}=await import('./geo.js')
    const {lap,sprint,oat,oatHeight,local}=await import('./sports-layout.js')
-   const {practiceAudit}=await import('./practice.js?v=2')
+   const {practiceAudit}=await import('./practice.js?v=3')
    const gate=places.find(q=>q.id==='gate')
    const bad=[]
-   if(!phone)for(const id of ['oat','gymkhana','new-sac','volleyball','indoor','pool','football','hockey','cricket','courts','sac','sbi','tennis','west-tennis','squash']){
+   if(!phone)for(const id of ['oat','gymkhana','new-sac','volleyball','indoor','badminton','pool','football','hockey','cricket','courts','sac','sbi','tennis','west-tennis','squash']){
     const q=places.find(q=>q.id===id)
     const path=route(gate.p,q.p,0)
     if(!allowed(...q.p,.55)||!path.length||dist(path.at(-1),q.p)>4)bad.push(id)

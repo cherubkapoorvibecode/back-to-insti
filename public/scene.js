@@ -1,3 +1,5 @@
+import {reflectionInputs,registerWater} from './reflection.js'
+import {crownLight} from './crown-light.js'
 import {connectTrunk} from './road-crowns.js'
 import {T,db,alt,rand,rng,clamp,mix,pick,PI,TAU,sin,cos,canvas,texture,lc,shade,span,left,top,box2,corners,surface,crowns,woodland,roadCanopy,block,paving,trailDistance} from './geo.js'
 import {reveal,installReveals} from './reveals.js'
@@ -33,8 +35,10 @@ export function quad(a,b,c,d,col,mat=solid,u=0,v=0,U=1,V=1){
  g.p.push(...a,...b,...c,...d);g.i.push(s,s+1,s+2,s,s+2,s+3);g.uv.push(u,v,U,v,U,V,u,V)
  rgb.set(col);for(let j=0;j<4;j++)g.color.push(rgb.r,rgb.g,rgb.b)
 }
+const contacts=[]
 export function box(x,y,z,w,h,d,col,t=0){
  const C=cos(t),S=sin(t),f=(u,v)=>[x+u*C-v*S,y,z+v*C+u*S],a=f(-w/2,d/2),b=f(w/2,d/2),c=f(w/2,-d/2),e=f(-w/2,-d/2),up=p=>[p[0],y+h,p[2]],A=up(a),B=up(b),D=up(c),E=up(e)
+ if(h>.6&&w>.12&&d>.12&&Math.abs(y-alt(x,z))<.6)contacts.push([a,b,c,e])
  quad(a,b,B,A,col);quad(b,c,D,B,col);quad(c,e,E,D,col);quad(e,a,A,E,col);quad(A,B,D,E,col);if(h<.85)quad(e,c,b,a,col)
 }
 export function stick(a,b,ra,rb,col,n=5,mat=solid){
@@ -284,6 +288,23 @@ function headroom(){
   // onto the kerbs without relighting building approaches across campus.
   draw(road,x,z,r*2.83)
  }
+ // Store contact falloff in the unused alpha channel. This also works
+ // on paved paths where the old ground texture was painted over.
+ c.globalCompositeOperation='destination-out';c.lineJoin='round'
+ const rings=db.b.filter(b=>b[6]&&b[0]!==52511749).flatMap(b=>[b[2],...b[5]])
+ c.beginPath()
+ for(const ring of rings){
+  c.moveTo(...ring[0]);for(const [x,z] of ring)c.lineTo(x,z)
+ }
+ for(const ring of contacts){
+  c.moveTo(ring[0][0],ring[0][2])
+  for(const [x,,z] of ring)c.lineTo(x,z)
+  c.closePath()
+ }
+ for(const [width,alpha] of [[4,.12],[1.8,.22],[.82,.44]]){
+  c.strokeStyle='rgba(0,0,0,'+alpha+')';c.lineWidth=width;c.stroke()
+ }
+ contacts.length=0
  const t=texture(c,false)
  t.anisotropy=1
  return t
@@ -384,7 +405,8 @@ export function earth(){
  diffuseColor.rgb*=1.+groundCover*.23*(grainRatio(0.,campus*.049).r-1.);
  // Shade is already in the shadow map. Model the finer breaks in the
  // leaves with two world-space scales and very slow movement in daylight.
- vec3 ceilingCover=texture2D(overstory,vMapUv).rgb;
+ vec4 cover=texture2D(overstory,vMapUv);
+ vec3 ceilingCover=cover.rgb;
  float leafyStreet=ceilingCover.b;
  float sunlight=(1.-wet)*(1.-.82*lastLight);
  float canopy=ceilingCover.x;
@@ -419,14 +441,15 @@ export function earth(){
  outgoingLight*=1.-leafyStreet*canopy*sunlight*(.11+.21*spotted);
  outgoingLight+=leafyStreet*vec3(.027,.037,.006)*groundCover*sunlight*(1.-spotted)*canopy;
  outgoingLight+=scattered*mix(vec3(1.19,1.07,.81)*.86,vec3(1.26,1.14,.72)*1.28,leafyStreet)*diffuseColor.rgb;
+ outgoingLight*=.36+.64*cover.a;
  #include <opaque_fragment>`)}
  let ground=new T.Mesh(geom,m);ground.receiveShadow=true;scene.add(ground)
  let clock={value:0},dusk=lastLight;const reduce=matchMedia('(prefers-reduced-motion: reduce)')
  for(let [i,ring] of [...db.water,db.pond].entries()){
  let shape=new T.Shape(ring.map(([x,z])=>new T.Vector2(x,-z)))
  let geo=new T.ShapeGeometry(shape);geo.rotateX(-PI/2)
- let mat=new T.ShaderMaterial({uniforms:{tm:clock,dusk,grain:{value:grit}},vertexShader:`varying vec3 p;void main(){p=(modelMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);}`,fragmentShader:`
- uniform sampler2D grain; uniform float dusk,tm; varying vec3 p;
+ let mat=new T.ShaderMaterial({uniforms:{...reflectionInputs(i),tm:clock,dusk,grain:{value:grit}},vertexShader:`varying vec3 p;void main(){p=(modelMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);}`,fragmentShader:`
+ uniform sampler2D waterView,grain; uniform mat4 waterMatrix; uniform float waterWeight,dusk,tm; varying vec3 p;
  void main(){
  vec3 v=normalize(cameraPosition-p);float r=length(cameraPosition-p);
  float a=texture2D(grain,p.xz*vec2(.0015,.008)+tm*.001).g;
@@ -441,10 +464,21 @@ export function earth(){
  float catchlight=pow(max(0.,dot(normalize(-v.xz),normalize(vec2(-.915,.405)))),116.)*max(0.,rip+.78*a+.19*b-.37);
  col=mix(col,vec3(.42,.49,.51),smoothstep(85.,900.,r));
  col=mix(col,col*vec3(1.07,.55,.47)+vec3(.08,.02,.05)+vec3(1.,.6,.16)*catchlight,dusk);
+ if(waterWeight>0.){
+  vec4 loc=waterMatrix*vec4(p,1.);
+  vec2 uv=loc.xy/max(.001,loc.w)*.5+.5;
+  vec2 edge=min(uv,1.-uv);
+  float blend=smoothstep(.001,.023,min(edge.x,edge.y));
+  uv+=vec2((a-b)*.009,(b-.5)*.032+.004*rip);
+  vec3 reflection=texture2D(waterView,uv).rgb;
+  float amount=waterWeight*blend*(.3+.29*f)*(1.-smoothstep(46.,196.,r));
+  col=mix(col,reflection*vec3(.86,.95,.96)+vec3(.007,.021,.021),amount);
+  col+=amount*(vec3(1.,.61,.17)*catchlight*dusk+vec3(.021)*rip);
+ }
  gl_FragColor=vec4(col,1.);
  #include <colorspace_fragment>
  }`,side:T.DoubleSide})
- let lake=new T.Mesh(geo,mat);lake.position.y=[.6,17,10.035][i];scene.add(lake)
+ let lake=new T.Mesh(geo,mat);lake.position.y=[.6,17,10.035][i];scene.add(lake);registerWater(lake)
  }
  let sky=new T.Mesh(new T.SphereGeometry(925,40,26),new T.ShaderMaterial({depthWrite:false,side:T.BackSide,
  uniforms:{dusk,wet:weather.wet,grain:{value:grit}},vertexShader:`varying vec3 v;void main(){v=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
@@ -603,11 +637,15 @@ export function landscape(){
   for(const [g,start] of planting){
    for(let i=start;i<g.p.length;i+=3)extent=Math.max(extent,Math.hypot(g.p[i]-x,g.p[i+2]-z))
   }
-  const scale=Math.min(1,(r-.002)/extent)
+  const scale=Math.min(1,(r-.002)/extent),mid=alt(x,z)+.68*h
   for(const [g,start] of planting){
    for(let i=start;i<g.p.length;i+=3){
     g.p[i]=x+(g.p[i]-x)*scale
     g.p[i+2]=z+(g.p[i+2]-z)*scale
+    if(g.mat===green||g.mat===brown){
+     const lum=crownLight((g.p[i]-x)/r,(g.p[i+1]-mid)/(.39*h),(g.p[i+2]-z)/r)
+     g.color[i]*=lum;g.color[i+1]*=lum;g.color[i+2]*=.24+.76*lum
+    }
     canopyAudit.vertices++
     canopyAudit.maxExcess=Math.max(canopyAudit.maxExcess,Math.hypot(Math.fround(g.p[i])-x,Math.fround(g.p[i+2])-z)-r)
    }

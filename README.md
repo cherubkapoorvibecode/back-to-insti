@@ -4,6 +4,18 @@ Take an auto down Main Gate Road, order chai and dosa at Gulmohar, or head strai
 
 ![A ride along the tree-lined approach to campus](public/references/walk-avenue.jpg)
 
+## Find your room
+
+Walk straight up the H2 driveway or select **Enter H2**. On the verandah, hold **Hold to walk** and drag to look, or use WASD and the arrow keys. **Go upstairs** follows both flights. Walk into the open rooms, or choose **Explore a room**, then **Find friends** and **Join friends** for chai and carrom. **Back to corridor** returns to the same floor.
+
+The [hostel directory](public/directory.html) offers this shared wing at all 20 numbered hostels and Tansa. Interiors, floor counts and furnishings are illustrative. No room represents a real resident.
+
+Try these paths after starting the local server.
+
+- [Walk into H2](http://127.0.0.1:4196/?place=hostel2&play=explore)
+- [See the Badminton Hall](http://127.0.0.1:4196/?place=badminton)
+- [Look across Powai at sunset](http://127.0.0.1:4196/?place=boat&play=1)
+
 ## Play locally
 
 Use Node.js 20 or newer and a WebGL 2 browser. The game runs from static files with the bundled Three.js modules. No package install, API key, build command, account or online map service is required.
@@ -43,6 +55,8 @@ The feedback form downloads a JSON note with the selected place, optional game c
 - `public/scene.js`, `public/campus-frontages.js`, `public/woodland.js` and `public/road-crowns.js` draw the world. `public/people.js` and `public/rider.js` animate it.
 - `public/visit.js` handles food and seating. `public/activities.js`, `public/outings.js` and `public/postcards.js` connect the other experiences.
 - `public/sources.html`, `public/walk.html` and `public/directory.html` document visual references, estimates and places. [Data and tooling notes](docs/DATA.md) explain how to inspect the packaged layers.
+
+The wing geometry lives in `public/hostel-wing.js`. Keep the stair contacts in `public/hostel.js` aligned with the rendered treads. After changes, run `node scripts/test-hostel.cjs` against the local server for keyboard and touch coverage.
 
 Run `npm test` for offline checks. With the server running and Playwright plus Chrome already available, run `npm run test:browser` for the full interactive suite. [Contribution instructions](CONTRIBUTING.md) include setup, review and mobile checks. See [security and privacy](SECURITY.md) for sensitive reports.
 

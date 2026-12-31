@@ -18,6 +18,8 @@ export function theatre(x,z){
 export const rise=.349,rows=10,tread=1.03
 // South edge of the hall, aligned to the mapped wall from walks.js.
 export function sportsHeight(x,z,ground){
+ if(x>-272.73&&x< -269.27&&z<=-362&&z>=-366.45)
+  return ground+.12*Math.min(3,1+Math.floor((-362-z)/.42))
  if(x>=-384&&x<=-296&&z>=-369.1&&z<=-361.7){
   const dx=x+383.2,dz=z+369.1,t=Math.atan2(2.5,86.5)
   const u=dx*Math.cos(t)+dz*Math.sin(t),v=dz*Math.cos(t)-dx*Math.sin(t)
@@ -83,3 +85,9 @@ export function paintSport(lc,mc){
   ctx.restore()
  }
 }
+
+// Way 556314740 covers the pool-side badminton hall in IITB's sports diagram.
+// Fit the straight sides only. Leave the curved end aprons walkable.
+export const hallAngle=.089
+export const hallPoint=(u,v)=>[-262.1+u*Math.cos(hallAngle)-v*Math.sin(hallAngle),-396.1+u*Math.sin(hallAngle)+v*Math.cos(hallAngle)]
+export const hallFloor=[[-19,-24.4],[19,-24.4],[19,24.4],[-19,24.4],[-19,-24.4]].map(p=>hallPoint(...p))

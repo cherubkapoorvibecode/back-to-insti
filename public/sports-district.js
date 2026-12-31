@@ -1,6 +1,6 @@
 import {T,alt,db,block,barrier,canvas,texture,PI,cos,sin,TAU} from './geo.js'
 import {box,quad,stick} from './scene.js'
-import {angle,oat,lap,sprint,tread,rows,rise} from './sports-layout.js'
+import {hallAngle,hallPoint,angle,oat,lap,sprint,tread,rows,rise} from './sports-layout.js'
 
 // All objects share the game's spatial batches. No extra lights or global
 // scene randomness. Warm and cool surfaces suggest depth in the shaded arcade.
@@ -149,7 +149,7 @@ function newSac(){
  B(L/2,.3,9.19,L,1.74,.41,rim)
  B(L*.66,1.28,3.12,L*.28,3,.28,0xc9d8d1)
 }
-export function sportsDistrict(){stage();track();newSac();pavilion();trainingGear()}
+export function sportsDistrict(){badmintonHall();stage();track();newSac();pavilion();trainingGear()}
 
 // Centre trusses use the rounded roof section on IITB's Gymkhana page.
 // Frontage, louvre pitch and shades are visual estimates.
@@ -211,6 +211,12 @@ function pavilion(){
  }
  // Respect the field edge and use the two mapped stair locations.
  for(let [X,Z] of [[-349,-362],[-271,-362]]){
+  const y=alt(X,Z)
+  // Give the field-side handrails their missing treads.
+  if(X===-271){
+   for(let i=0;i<3;i++)box(X,y-.13,Z-.21-i*.42,3.46,.25+.12*i,.426,0xb4a690)
+   box(X,y-.21,Z-2.86,3.46,.57,3.22,0xbaac94)
+  }
   for(let s of [-1,1]){
    for(let i=0;i<3;i++)box(X+s*1.71,y-.04,Z-.42*i,.061,.81+i*.17,.072,steel)
    stick([X+s*1.71,y+.78,Z],[X+s*1.71,y+1.12,Z-.85],.045,.045,steel)
@@ -260,6 +266,55 @@ function trainingGear(){
    const q=(u,H)=>side?P(2.08*s,1.91*u,H):P(2.08*u,1.91*s,H)
    quad(q(-1,2.48),q(1,2.48),top,top,side?0x225694:0x294d8d)
    quad(q(-1,2.21),q(1,2.21),q(1,2.49),q(-1,2.49),0x1b407c)
+  }
+ }
+}
+
+// The Dean's Gymkhana illustration shows a ribbed vault, recessed blue
+// end screens, a low pool gallery and a curved entrance canopy. Dimensions,
+// bay count and the treatment of the field end are estimates.
+function badmintonHall(){
+ const y=alt(...hallPoint(0,0))
+ const P=(u,v,H)=>{const [x,z]=hallPoint(u,v);return [x,y+H,z]}
+ const B=(u,v,h,w,d,H,c)=>box(...P(u,v,h),w,H,d,c,hallAngle)
+ const rod=(a,b,r,c)=>stick(a,b,r,r,c,7)
+ const roof=u=>5.82+10.95*(1-(u/20)**2)
+ const blue=0x234960,white=0xe1ded2
+ B(0,0,-.61,37.96,48.74,6.48,0xcac0aa)
+ for(const s of [-1,1]){
+  B(s*18.96,0,-.42,.32,48.8,1.16,0x868275)
+  B(s*19.07,0,3.37,1.58,49.37,.26,white)
+  B(s*19.1,0,3.69,.35,48.8,2.26,0x294350)
+  for(let j=0;j<12;j++){
+   const v=(j-5.5)*4.04
+   B(s*19,v,.71,.28,3.87,2.6,j%3?0x31454b:0x354c55)
+   B(s*19.16,v-2,-.25,.34,.29,3.81,white)
+   for(let k=-1;k<2;k++)B(s*19.15,v+k,1,.073,.065,2.38,steel)
+   for(let k=0;k<6;k++)B(s*19.27,v,3.86+k*.328,.145,4,.076,0x84939a)
+  }
+  B(0,s*24.45,5.61,38.45,.56,.39,white)
+  B(0,s*24.4,.12,15,.15,4.12,0x223a45)
+  for(let i=-6;i<=6;i++)B(i*1.21,s*24.52,.09,.085,.097,4.16,0x88969b)
+  for(const a of [-1,1]){
+   B(a*10.8,s*24.43,-.54,5.82,.69,5.63,0xc6ad71)
+   B(a*15.98,s*24.46,1.31,4.09,.19,2.71,steel)
+   for(let j=0;j<12;j++)B(a*15.98,s*24.59,1.38+j*.227,4.13,.114,.106,0x77827f)
+  }
+  for(let j=0;j<32;j++){
+   const a=PI*j/32,b=PI*(j+1)/32
+   const point=(t,h)=>P(12.3*cos(t),s*(24.55+6.83*sin(t)),h)
+   quad(P(0,s*24.45,4.63),point(a,4.63),point(b,4.63),P(0,s*24.45,4.63),white)
+   quad(point(a,4.31),point(b,4.31),point(b,4.63),point(a,4.63),white)
+  }
+ }
+ for(let i=0;i<52;i++){
+  const a=-20+i*40/52,b=a+40/52
+  const arch=(u,v,h=0)=>P(u,v,roof(u)+h)
+  quad(arch(a,-25),arch(b,-25),arch(b,25),arch(a,25),[0x707f8b,0x78858e,0x76838e][i%3])
+  for(let j=-5;j<=5;j++)rod(arch(a,5*j),arch(b,5*j),Math.abs(j)===5?.24:.097,white)
+  for(let v of [-24.23,24.23]){
+   quad(P(a,v,5.75),P(b,v,5.75),arch(b,v),arch(a,v),i%3?blue:0x2c5168)
+   if(i%2===0)rod(P(a,v,5.76),arch(a,v),.045,steel)
   }
  }
 }

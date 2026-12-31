@@ -730,9 +730,16 @@
   "note": "Look southeast at the pool pair. The map pin is near the access side. Lane positions are illustrative."
  },
  {
+  "name": "Badminton Hall",
+  "id": "badminton",
+  "alias": "sports badminton",
+  "sourcePin": false,
+  "note": "Between the pool and the indoor sports complex, opposite H2. The curved roof follows the Gymkhana project illustration. Exterior only."
+ },
+ {
   "name": "Indoor Sports Complex",
   "id": "indoor",
-  "alias": "sports badminton indoor stadium",
+  "alias": "sports indoor stadium",
   "sourcePin": false,
   "note": "Look north across the steps at the arched spans. The courts are inside."
  },

@@ -203,7 +203,6 @@ function housing(){
  board(hx+.24,y+2.68,hz-.08,angle+PI,2.02,1.08,['हिमाद्री','Himadri'])
 }
 function sport(){
- const p=db.g.find(g=>g[2]===556314740)[1]
  // The indoor court has a barrel roof and stepped seating along the field.
  // Keep the curved spans on the large rectangular parts of the footprint.
  const arc=(x0,x1,z0,z1)=>{
@@ -226,9 +225,6 @@ function sport(){
  arc(-382,-296,-425.8,-369.1)
  arc(-452.7,-383,-427.8,-407.5)
  // The stepped frontage is built together with the trusses in sports-district.js.
- // Green mesh along the two long sides of the court group beside the
- // indoor complex. The two ends stay open where gates cannot be located.
- for(let [a,b] of [[p[6],p[7]],[p[13],p[14]]])fence(a,b,'sports',3.28)
  // Mapped cone part over the shared mess of hostels 12, 13 and 14.
  const ring=db.outlines[1227105825],h=alt(-1040,-339)
  for(let j=1;j<ring.length;j++){

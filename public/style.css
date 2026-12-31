@@ -621,3 +621,12 @@ a.creatorLink:focus-visible{outline:3px solid #a3531c;outline-offset:3px}
 /* Main Building medallion. Leave the compact touch header unobstructed. */
 #splash img{width:88px;height:88px;filter:drop-shadow(0 5px 12px #001b1880)}
 .brand img{filter:drop-shadow(0 1px 4px #052d29a6)}
+#session #wingAction{color:#18352e;background:#ffe2a0;padding:10px 15px;font-size:14px}
+#session:has(#wingAction:not([hidden])) .game-top{gap:6px}
+#session:has(#wingAction:not([hidden])) #gameExit{white-space:nowrap}
+@media(max-width:540px){
+ #session #wingAction{padding:10px 12px;font-size:13px}
+ #session:has(#wingAction:not([hidden])) :is(#gameTitle,#gameHint){font-size:14px}
+ #session:has(#wingAction:not([hidden])) #gameStat{font-size:12px}
+ #session:has(#wingAction:not([hidden])) .game-top>div{padding:11px}
+}

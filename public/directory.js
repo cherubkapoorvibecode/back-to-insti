@@ -70,6 +70,7 @@ export function directory(add,places){
   ['volleyball','Volleyball Courts · Old SAC',[-118,-328],[-92,-323],'Two outdoor courts at Old SAC. The east approach and the layout inside the mapped pitches are estimates.'],
   ['h3-field','H3 Football Ground',[-343,-522],[-324,-516],'The small football ground inside the H3 wings. Markings and goals are schematic.'],
   ['pool','New Swimming Pool',[-237,-420],[-232,-422],'Look southeast at the pool pair. The map pin is near the access side. Lane positions are illustrative.'],
+  ['badminton','Badminton Hall',[-262.1,-396.1],[-266,-340],'Between the pool and the indoor sports complex, opposite H2. The curved roof follows the Gymkhana project illustration. Exterior only.'],
   ['indoor','Indoor Sports Complex',[-345,-397],[-323,-347],'Look north across the steps at the arched spans. The courts are inside.'],
   ['football','Football Field',[-414,-301],[-374,-259],'West of the cricket oval, towards Hostel 5. The goals and markings are fitted to the pitch.'],
   ['hockey','Hockey Ground',[-185,-208],[-159,-166],'The long axis follows the mapped ground east of cricket. Markings are schematic.'],
@@ -77,7 +78,7 @@ export function directory(add,places){
   ['courts','Basketball Courts',[-252,-195],[-259,-171],'Two mapped courts east of New SAC. The hoops and markings are schematic.'],
   ['squash','Squash Court',[-214,-94],[-207,-74],'The court is marked west of Convocation Hall. Its entrance is unverified.'],
   ['west-tennis','Western Tennis Courts',[-232,-72],[-254,-51],'The western bank of courts is next to squash. Net and line spacing are estimates.']
- ])spot(id,name,pin,stand,note,'sports '+(id==='pool'?'swim pool aquatics':id==='indoor'?'badminton indoor stadium':''))
+ ])spot(id,name,pin,stand,note,'sports '+(id==='pool'?'swim pool aquatics':id==='indoor'?'indoor stadium':''))
  for(const [id,name,pin,stand] of [['h16','H16 Canteen',[-199,-636],[-183,-615]],['tansa-food','Tansa Canteen',[-507,-421],[-503,-418]]]){
   let q=spot(id,name,pin,stand,id==='h16'?'H16 has a documented night canteen. The stop uses the C Wing approach because the exact door is unknown.':'The map marks Shree Ganesh Snack Center near Tansa. The night menu is a tender sample.','food hostel '+(id==='h16'?'16':'tansa shree ganesh')+' canteen')
   Object.assign(q,{food:true,items:tender,credit:contract})

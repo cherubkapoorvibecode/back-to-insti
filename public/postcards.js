@@ -189,6 +189,9 @@ export function postcards(gl,places,state,stop){
  for(const b of triggers)b.onclick=snap
  for(const b of $$('[data-sky]'))b.onclick=()=>{
   setWeather(b.dataset.sky)
+  const url=new URL(location.href)
+  url.searchParams.set('sky',b.dataset.sky)
+  history.replaceState(history.state,'',url)
   $('#things').close()
  }
  function frame(t){
