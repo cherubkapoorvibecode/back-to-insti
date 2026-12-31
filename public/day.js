@@ -7,7 +7,7 @@ export const journey=[
  {id:'92',pic:'92',label:'Maggi at Café 92',verb:'Pick a bowl',filter:'Maggi',action:'Pick a bowl of Maggi'},
  {id:'pool',pic:'pool',label:'Swim a length',verb:'Go swimming'},
  {id:'hill',pic:'hill',label:'Visit Sameer Hill',verb:'Start walk',action:'Walk with the leopard'},
- {id:'hostel2',pic:'room',label:'Chai with friends at H2',verb:'Hang out',kind:'room',title:'H2 · The Wild Ones',action:'Gup over chai'},
+ {id:'hostel2',pic:'h2-chai',label:'Chai with friends at H2',verb:'Hang out',kind:'room',title:'H2 · The Wild Ones',action:'Gup over chai'},
  {id:'idc',pic:'idc',label:'Visit IDC terrace',verb:'Go up',action:'Go to the terrace'},
  {id:'boat',pic:'boat',label:'Sunset at the Boat House',verb:'Watch sunset',action:'Watch the sunset'}
 ]

@@ -159,6 +159,10 @@
     "group": "Game renders",
     "sha256": "8cdab57f2715ac0506023e4ec76d964d80a9be5c13e85b736dc959ad5fab9ae6"
   },
+  "public/references/compare/h2-porch.jpg": {
+    "group": "Game renders",
+    "sha256": "8cfed8f7e9965351a98ed688d05537634fbb5c88f7c61e54762875a0fcb19894"
+  },
   "public/references/compare/hall-before.jpg": {
     "group": "Game renders",
     "sha256": "e3583beb9954b2063c2026bddc6d9922f7879702f80604c219d720bae9887f53"
@@ -298,6 +302,14 @@
   "public/references/walk-gymkhana.jpg": {
     "group": "Game renders",
     "sha256": "fcb09fd8e35e655dc401540fb1292eb174851cf3b02ae12138583fadc3bc1c75"
+  },
+  "public/references/walk-h2-chai.jpg": {
+    "group": "Game renders",
+    "sha256": "ab02309d465bdff5e43212ffb279f1d60b983c312614ccdf1a3ca5dff5b9d51a"
+  },
+  "public/references/walk-h2-room.jpg": {
+    "group": "Game renders",
+    "sha256": "66f7937e7c0b6b74a6db3dbdabea76e0819edfc4d62e8ab2d1a0c6b29184ad32"
   },
   "public/references/walk-hill.jpg": {
     "group": "Game renders",

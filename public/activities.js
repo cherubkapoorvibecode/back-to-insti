@@ -1,6 +1,6 @@
 // All cards use captures of this local scene. Menu facts stay with the place
 // records so the map, counter and directory share one source of truth.
-import {journey} from './day.js?v=9'
+import {journey} from './day.js?v=10'
 import {T,alt} from './geo.js'
 const $=s=>document.querySelector(s)
 const clean=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f’']/g,'')
@@ -16,7 +16,7 @@ export function activities(places,stop,go,startRide,directions){
  for(const q of [
   {id:'gate',pic:'avenue',title:'From Main Gate',action:'Ride to Gulmohar'},
   ...journey,
-  {id:'hostel2',kind:'hostel',pic:'wing',title:'H2 · The Wild Ones',action:'Climb the hostel stairs'},
+  {id:'hostel2',kind:'hostel',pic:'h2-room',title:'H2 · The Wild Ones',action:'Explore H2 rooms, mess and courtyard'},
   {id:'boat',kind:'crocodile',pic:'crocodile',title:'Powai Lake',action:'Ride a crocodile'},
   {id:'hostel13',kind:'bridge',pic:'bridge',title:'H13 · House of Titans',action:'Look out from the sky bridge'},
   {id:'courts',pic:'courts',title:'Basketball courts',action:'Shoot hoops'},

@@ -8,7 +8,9 @@ Take an auto down Main Gate Road, order chai and dosa at Gulmohar, or head strai
 
 Walk straight up the H2 driveway or select **Enter H2**. On the verandah, hold **Hold to walk** and drag to look, or use WASD and the arrow keys. **Go upstairs** follows both flights. Walk into the open rooms, or choose **Explore a room**, then **Find friends** and **Join friends** for chai and carrom. **Back to corridor** returns to the same floor.
 
-The [hostel directory](public/directory.html) offers this shared wing at all 20 numbered hostels and Tansa. Interiors, floor counts and furnishings are illustrative. No room represents a real resident.
+H2 has four staggered pairs of wings on three levels. Choose **Courtyard** for the lawn, or **Mess → Find a seat → Sit down** to join friends at lunch. Steer to interrupt a guided walk. Only sharing chai in the room earns the H2 journey stop.
+
+The [other hostels](public/directory.html) use a shared interior. H2 follows the mapped footprint, with estimates for stair and doorway positions, furniture and mess seating. See the [reference notes](public/sources.html#residences). No room represents a real resident.
 
 Try these paths after starting the local server.
 
@@ -56,7 +58,7 @@ The feedback form downloads a JSON note with the selected place, optional game c
 - `public/visit.js` handles food and seating. `public/activities.js`, `public/outings.js` and `public/postcards.js` connect the other experiences.
 - `public/sources.html`, `public/walk.html` and `public/directory.html` document visual references, estimates and places. [Data and tooling notes](docs/DATA.md) explain how to inspect the packaged layers.
 
-The wing geometry lives in `public/hostel-wing.js`. Keep the stair contacts in `public/hostel.js` aligned with the rendered treads. After changes, run `node scripts/test-hostel.cjs` against the local server for keyboard and touch coverage.
+H2 uses `public/h2-layout.js` for navigation and the dimensions shared with its rendering modules. Run `node scripts/test-h2-layout.mjs` to check room, stair and return paths. Other hostels use `public/hostel-wing.js` for geometry and `public/hostel.js` for movement. After changes, run `node scripts/test-hostel.cjs` against the local server for keyboard and touch coverage.
 
 Run `npm test` for offline checks. With the server running and Playwright plus Chrome already available, run `npm run test:browser` for the full interactive suite. [Contribution instructions](CONTRIBUTING.md) include setup, review and mobile checks. See [security and privacy](SECURITY.md) for sensitive reports.
 

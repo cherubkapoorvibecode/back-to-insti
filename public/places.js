@@ -8,7 +8,7 @@ import {streets} from './walks.js'
 import {arrival} from './arrival.js'
 import {mainBuilding,convocation} from './precinct.js'
 import {db,alt,sin,cos,corners,near,allowed,barrier} from './geo.js'
-import {titans,vikings,wildOnes,library,lycans,civil,management} from './campus-frontages.js'
+import {titans,vikings,wildOnes,library,lycans,civil,management} from './campus-frontages.js?v=2'
 import {box,stick,roofs} from './scene.js'
 // Point to a safe approach, then look toward the landmark.
 export const places=[]
@@ -81,7 +81,7 @@ cafeDoor.p=[107.7,2.7];cafeDoor.yaw=-.698
 // OSM 556314742 runs from Hostel Road towards the south wing.
 const h2=places.find(p=>p.id==='hostel2')
 h2.p=[-262.6,-440.2];h2.yaw=.135;h2.door=[-258,-465];h2.porch=[-257.4,-480.5]
-h2.note+=' The gate and blue porch follow 2005 photos. Their dimensions and setbacks are estimates.'
+h2.note+=' The gate follows historical photos and the sign follows H2 council photos. Four pairs of wings follow the mapped footprint. The rooms, seating and stairs are estimates.'
 const h18=places.find(p=>p.id==='hostel18')
 h18.p=[-636.9,-471.6];h18.yaw=.45
 h18.note+=' The coloured bays and screened stairs follow 2024 photos. Their alignment along the west access lane is estimated.'

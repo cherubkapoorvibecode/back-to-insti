@@ -8,7 +8,7 @@
   "license": "SEE LICENSE IN LICENSE",
   "scripts": {
     "start": "node scripts/serve.mjs",
-    "test": "node scripts/check.mjs && node scripts/test-lake.mjs && node scripts/test-carrom.mjs && node scripts/test-league-rules.mjs",
+    "test": "node scripts/check.mjs && node scripts/test-h2-layout.mjs && node scripts/test-lake.mjs && node scripts/test-carrom.mjs && node scripts/test-league-rules.mjs",
     "test:browser": "node scripts/browser-suite.mjs"
   }
 }

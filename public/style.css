@@ -630,3 +630,13 @@ a.creatorLink:focus-visible{outline:3px solid #a3531c;outline-offset:3px}
  #session:has(#wingAction:not([hidden])) #gameStat{font-size:12px}
  #session:has(#wingAction:not([hidden])) .game-top>div{padding:11px}
 }
+#session [data-h2]{color:#fff9e8;background:#12362ee8;padding:10px 15px;font-size:14px}
+#session [data-h2]:hover{background:#285b47}
+@media(max-width:600px){
+ #sessionPath:has([data-h2]){gap:5px}
+ #session [data-h2]{font-size:13px;padding:10px 12px}
+}
+@media(max-height:500px){
+ #sessionPath:has([data-h2]){top:73px;gap:4px}
+ #sessionPath:has([data-h2]) button{padding:8px 9px;font-size:12px}
+}

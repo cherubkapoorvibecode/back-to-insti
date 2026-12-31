@@ -14,7 +14,7 @@ function wall(x,z,a,y){
  return {p,B,Q,post,sign,stop}
 }
 
-// Ashish Gupta, Hostel 2 gate and entrance (2005). The blue porch is
+// Ashish Gupta, Hostel 2 gate and entrance (2005). The current porch is
 // aligned with the end of mapped drive 556314742, not the dormitory pin.
 export function wildOnes(){
  const a=Math.atan2(3.8,42.6)
@@ -66,16 +66,12 @@ export function wildOnes(){
    B(2.69*side,-.96,0,.23,1.85,2.95,0x627963)
   }
   B(0,.44,2.82,5.36,5.9,.39,0xd8d5c7)
-  for(const side of [-1,1])for(const v of [-1.34,3.05])post(side*2.38,v,-.24,3.58,.21,blue)
-  B(0,3.05,2.83,4.67,.6,.63,blue)
-  B(0,3.05,3.46,5.42,.58,.44,chalk)
-  B(0,3.05,3.87,4.52,.54,.35,chalk)
-  for(let j=-14;j<14;j++){
-   const l=j*2.24/14,r=(j+1)*2.24/14,top=u=>4.99-.79*(u/2.24)**2
-   for(const v of [2.8,3.3])quad(p(l,v,4.16),p(r,v,4.16),p(r,v,top(r)),p(l,v,top(l)),chalk)
-   quad(p(l,2.8,top(l)),p(r,2.8,top(r)),p(r,3.3,top(r)),p(l,3.3,top(l)),chalk)
-  }
-  sign(0,3.36,3.95,1.05,.63,'H-2','#ebf5ff','#192c46')
+  // H2 council photos show a flat slab and a yellow-on-charcoal board.
+  for(const side of [-1,1])for(const v of [-1.34,3.05])B(side*2.38,v,-.24,.43,.432,3.64,stone)
+  B(0,3.05,2.83,5.42,.6,.468,stone)
+  B(0,3.05,3.31,5.55,.72,.101,0xa99576)
+  B(0,3.39,2.883,4.522,.063,.89,0xc79c47)
+  sign(0,3.433,2.92,4.45,.822,'HOSTEL 2   ·   THE WILD ONES','#343237','#f9cb48')
   for(let v of [-1,1,2.62])B(0,v,2.755,1.61,.16,.058,0xf8f6e6)
   B(0,-.73,.1,1.92,.67,.88,0x504a42);B(0,-.73,.97,2.07,.78,.09,0x252526)
   stop(-2.8,2.8,-1.9,.2);stop(-1,1,-.73,.32)

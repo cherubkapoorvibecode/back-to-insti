@@ -4,6 +4,8 @@ import {hoops,swim} from './sports.js?v=8'
 import {classroom} from './classroom.js?v=2'
 import {setWeather,weather} from './monsoon.js'
 import {carrom} from './carrom.js'
+import {h2} from './h2.js'
+import {chaiRoom} from './h2-room.js'
 import {hostel} from './hostel.js'
 import {hangout} from './hangout.js?v=5'
 const $=s=>document.querySelector(s)
@@ -92,11 +94,12 @@ export function outings(scene,places,leave,lakeLife){
   const wing=$('#wingAction')
   if(id==='hostel'){
    wing.hidden=false
-   game=hostel(ui,place,landing,point=>start('room',place,null,point))
+   const walk=place.id==='hostel2'?h2:hostel
+   game=walk(ui,place,landing,point=>start('room',place,null,point))
    game.fresh=true
    return
   }
-  game=id==='classroom'?classroom(ui,place):id==='courts'?hoops(scene,ui,duel):id==='pool'?swim(scene,ui,duel):id==='room'?hangout(ui,place):id==='hill'?walkHill(places):terrace(id)
+  game=id==='classroom'?classroom(ui,place):id==='courts'?hoops(scene,ui,duel):id==='pool'?swim(scene,ui,duel):id==='room'?(place.id==='hostel2'?chaiRoom:hangout)(ui,place):id==='hill'?walkHill(places):terrace(id)
   if(kind==='room'){
    match.offer(game)
    wing.hidden=false;wing.textContent=landing?'Back to corridor':'Explore hostel'
@@ -129,7 +132,7 @@ export function outings(scene,places,leave,lakeLife){
   if(!game)return false
   const down=e.type==='keydown',k=e.code
   if(game.key?.(k,down)){e.preventDefault();return true}
-  if((e.target===extra||e.target.matches('#sportLeague:focus-visible,#gameExit:focus-visible'))&&(k==='Space'||k==='Enter'))return true
+  if((e.target===extra||e.target.matches('#sportLeague:focus-visible,#gameExit:focus-visible,[data-h2]:focus-visible'))&&(k==='Space'||k==='Enter'))return true
   if(e.repeat&&['Space','KeyW','KeyE'].includes(k))return true
   if(k==='Escape'&&down){e.preventDefault();exit()}
   else if(k==='Space'||k==='KeyW'){
