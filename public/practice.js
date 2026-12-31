@@ -1,3 +1,4 @@
+import {passingPlay} from './passing.js'
 // Fictional activity, never a roster or a live event. Use the same instanced
 // crowd, distance checks and player clearance as the avenue.
 import {court} from './grounds.js'
@@ -77,6 +78,17 @@ export function training(){
   group.forEach((corners,g)=>{
    if(g===2&&player.shooting)return
    const game=games[g],tennis=game==='tennis',basket=game==='basketball'
+   if(basket){
+    const {actors,ball,flight}=passingPlay(corners,clock+g*1.45)
+    actors.forEach((pose,j)=>actor(310+10*g+j,corners[j],pose.heading,'sport',0,.07,1,pose))
+    const [x,y,z]=ball
+    if(draw&&Number.isFinite(range(x,z,136))){
+     pop.root(x,alt(x,z)+.07+y,z,0,1,-flight*7)
+     pop.E(0,0,0,.118,.118,.118,0xcc551c)
+     if(range(x,z,24)<24)for(let j=0;j<3;j++)pop.E(0,0,0,j===0?.004:.119,j===1?.004:.119,j===2?.004:.119,0x48291e)
+    }
+    return
+   }
    const q=clock/(g===0?2.82:tennis?1.36:2.12)+g*.423,u=q%1,i=Math.floor(q)%corners.length
    const players=corners.map(([x,z],k)=>[x+.085*sin(clock*1.9+k),z+.081*cos(clock*1.85+k)])
    const end=(i+1)%players.length,a=players[i],b=players[end]
@@ -85,14 +97,14 @@ export function training(){
    players.forEach((v,j)=>{
     const phase=j===i?u:j===end?1-u:1
     const reach=Math.max(0,1-4.5*phase)**2
-    actor(310+10*g+j,v,face(v,p),'sport',0,basket?.07:0,1,{game,reach})
+    actor(310+10*g+j,v,face(v,p),'sport',0,0,1,{game,reach})
    })
    if(draw&&Number.isFinite(range(...p,136))){
     const [x,z]=p,r=tennis?.044:g===1||g===6?.05:.115
     const h=tennis?(u<.76?.97*(1-u/.76)+1.43*sin(u*Math.PI/.76):.94*(u-.76)/.24)
-     :g>=4?1.68+1.86*sin(u*Math.PI):basket?1.16+.68*sin(u*Math.PI):g===1?.018:.13*Math.abs(sin(u*Math.PI*2))
+     :g>=4?1.68+1.86*sin(u*Math.PI):g===1?.018:.13*Math.abs(sin(u*Math.PI*2))
     pop.root(x,alt(x,z)+r+.055+h,z,q*9)
-    pop.E(0,0,0,r,r,r,tennis?0xe8fc48:basket?0xd96624:0xfff4d7)
+    pop.E(0,0,0,r,r,r,tennis?0xe8fc48:0xfff4d7)
     if(g===0)for(let s of [-1,1])pop.E(s*.108,0,0,.018,.049,.049,0x313239)
    }
   })

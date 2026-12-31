@@ -36,3 +36,4 @@ campus-note*.json
 private/
 inbox/
 uploads/
+!scripts/chat/circles.sql

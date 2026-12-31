@@ -5,7 +5,7 @@ The [MIT license](LICENSE) covers original code, documentation and original artw
 ## Software and illustration
 
 - **Three.js** r180. The two minified modules in `public/vendor` are distributed with their [MIT notice](public/vendor/LICENSE), © 2010–2025 Three.js authors. [Upstream release](https://github.com/mrdoob/three.js/tree/r180).
-- **Original artwork** includes the illustrated icon and the procedural leaf atlas. See `scripts/leaf-atlas.cjs` for the leaf generator.
+- **Original artwork** includes the illustrated icon, the dawn scene in `public/powai-dawn.svg` and the procedural leaf atlas. See `scripts/leaf-atlas.cjs` for the leaf generator.
 - **Game renders** in `public/references` are screenshots of this simulation. They contain map-derived views. Keep the map and imagery acknowledgements below with them. Some show earlier iterations of the game. No rights to third-party marks or institute identity are conveyed. The project is independent of IIT Bombay.
 
 ## Geographic data
@@ -28,6 +28,8 @@ Additional map and texture inputs come via [Vineet Gala’s IITB Simulator, pinn
 [Field notes](public/sources.html) link to institutional plans, Commons photographs by Shishirdasika and Arne Hückelheim, and other visual references. Prateek Karandikar’s [lecture hall photograph](https://commons.wikimedia.org/wiki/File:IITB_Large_hall_in_lecture_hall_complex.JPG) helped inform the classroom. External photographs, tour videos, commercial basemap tiles and recordings remain with their owners. A reference link does not grant permission to copy those works. This edition contains no soundtrack, user feedback store or hosted inbox.
 
 ### Additional visual references
+
+The [campus notes](public/campus-notes.html) cite the IIT Bombay room tables, lecture hall gallery and housing references used for the new classrooms and residential exteriors. Room layouts, housing details and weather are visual estimates. No resident records or external photographs are bundled.
 
 The shared wing and sports hall are original geometry. The [IITB sports map](https://www.math.iitb.ac.in/~assoc/Department%20Handbook.pdf#page=40) and [institute illustration](https://www.iitb.ac.in/deanpl/bldgs/recre/gym1.html) informed the pool-side hall. The wing and lighting take design cues from [IITB Simulator](https://github.com/vineetgala/iitbsimulator) and [MiniWorld City Kit](https://themini.world/city-kit/). These changes add no external models, code, textures or reference photos. The new Game renders were captured in this project.
 

@@ -2,7 +2,8 @@
 const assert = require('node:assert/strict')
 const {readFile} = require('node:fs/promises')
 const {chromium} = require('playwright')
-const base = 'http://127.0.0.1:4196/'
+const base = process.env.BASE || 'http://127.0.0.1:4196/'
+assert(/^http:\/\/(?:127\.0\.0\.1|localhost):\d+\/$/.test(base),'local preview only')
 
 function silentWave() {
   const data = Buffer.alloc(44 + 16000)

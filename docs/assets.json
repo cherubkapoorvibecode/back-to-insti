@@ -47,6 +47,10 @@
     "group": "Canopy estimates",
     "sha256": "b0f0c5f18bd06fd1e1f9fca9623590e2165b3285f42f2d7f994cff7654587755"
   },
+  "public/powai-dawn.svg": {
+    "group": "Original artwork",
+    "sha256": "730c86ce5fe9c6ab8f3d83ea7094c4daf4d6701cec8c365f1632cf01dbb51ef2"
+  },
   "public/references/arrival-scene.jpg": {
     "group": "Game renders",
     "sha256": "d555324f65a0fd75bc64bf199aadc7e84b0d5608e1e2fca4f03219cad7ea10df"

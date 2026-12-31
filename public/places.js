@@ -1,3 +1,4 @@
+import {addHomes} from './neighbourhoods.js'
 import {sportsDistrict} from './sports-district.js'
 import {grounds} from './grounds.js'
 import {visitors} from './visitors.js'
@@ -66,6 +67,7 @@ add('PC Saxena Auditorium',80,-53,85,-35,'The auditorium stands on the south edg
 add('Tennis Courts',-138,-78,-135,-43,'The courts sit between the grounds and the wooded Convocation Hall slope.','sports')
 stops(add,places)
 directory(add,places)
+addHomes(add,places)
 for(const [name,id,alias] of [['Lecture Hall Complex','classroom','classroom class lecture hall back bench'],['Civil Engineering','civil-eng','Civil terrace rooftop'],['IDC School of Design','idc','IDC terrace design building rooftop']]){
  const q=places.find(p=>p.name===name)
  q.id=id;q.alias+=' '+alias

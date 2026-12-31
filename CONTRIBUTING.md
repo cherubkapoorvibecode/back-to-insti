@@ -12,12 +12,13 @@ For security or privacy problems use [the private reporting instructions](SECURI
 
 ## Run a change
 
-Use a branch in your fork. Start a server with `npm start`, then visit [the game](http://127.0.0.1:4196/). There is no bundling step. Use `npm test` for the dependency-free checks.
+Use Node 24 or newer with built-in SQLite for full coverage. Use a branch in your fork. Start a server with `npm start`, then visit [the game](http://127.0.0.1:4196/). There is no bundling step. Use `npm test` for the dependency-free checks.
 
 For interactive tests use Chrome and Playwright. Version 1.62.1 was used for the release checks. If you need the optional automation dependency, install it in your own development environment with `npm install --no-save --package-lock=false playwright@1.62.1`. The tests use an existing Chrome installation. In a second terminal run `npm run test:browser`, or use a narrow test such as `node scripts/test-local.cjs` or `node scripts/test-journey.cjs`. A full pass takes several minutes. The checks exercise desktop and emulated touch layouts. Include any real-device observations separately.
 
 ## Review a change
 
+- For chat, use two separate local browser sessions and fictional names. Check message isolation, leaving and expiry. Run `node scripts/test-circles.mjs` and `node scripts/test-friends.cjs`. Never commit transcripts or group codes. See [Campus life](CAMPUS-LIFE.md).
 - Preserve direct links, saved progress, free exploration and the ability to skip. Test your change from a fresh session and after a reload.
 - For map changes, separate a destination pin from its safe approach. Check on foot and in a vehicle. Retest route guidance, entry and exit. Keep the overlay usable at a width of 375 CSS pixels.
 - For visual changes, include before and after views with the same camera, time and weather. Preserve lighting and visibility on mobile. Document estimates. See [data notes](docs/DATA.md).

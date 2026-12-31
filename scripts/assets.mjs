@@ -5,7 +5,7 @@ import assert from 'node:assert/strict'
 const groups = {
   'campus.json':'Campus database', 'canopy.json':'Canopy estimates',
   'gate-support.json':'Canopy estimates', 'directory-data.json':'Directory',
-  'sample-menu.json':'Sample dishes', 'sun.svg':'Original artwork',
+  'sample-menu.json':'Sample dishes', 'sun.svg':'Original artwork', 'powai-dawn.svg':'Original artwork',
   'materials/powai.jpg':'Sentinel colour', 'materials/normal.webp':'Ground textures',
   'materials/surfaces.webp':'Ground textures', 'materials/leaf-atlas.webp':'Original artwork',
   'materials/placement-sources.json':'Landmark estimates',

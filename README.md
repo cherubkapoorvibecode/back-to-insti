@@ -4,6 +4,12 @@ Take an auto down Main Gate Road, order chai and dosa at Gulmohar, or head strai
 
 ![A ride along the tree-lined approach to campus](public/references/walk-avenue.jpg)
 
+## Explore together
+
+Press **G** outdoors or open **Things to do → Friends & chat**. Pick **Meet students** to walk or cycle with one of three fictional companions. In **Group chat**, start a group in one window, then use its code in a separate browser session on this computer. Suggest a meeting spot and either follow the route or jump there. Each player controls their own view.
+
+Try [44 teaching spaces](http://127.0.0.1:4196/?show=classes) or [eight campus housing walks](http://127.0.0.1:4196/?show=housing). These are reconstructions. [Campus life](CAMPUS-LIFE.md) covers room estimates, chat limits and local tests.
+
 ## Find your room
 
 Walk straight up the H2 driveway or select **Enter H2**. On the verandah, hold **Hold to walk** and drag to look, or use WASD and the arrow keys. **Go upstairs** follows both flights. Walk into the open rooms, or choose **Explore a room**, then **Find friends** and **Join friends** for chai and carrom. **Back to corridor** returns to the same floor.
@@ -22,15 +28,15 @@ Try these paths after starting the local server.
 
 ## Play locally
 
-Use Node.js 20 or newer and a WebGL 2 browser. The game runs from static files with the bundled Three.js modules. No package install, API key, build command, account or online map service is required.
+Use Node.js 24 or newer with built-in SQLite for chat and the full tests. Solo play also works on Node.js 20 with a WebGL 2 browser. The game uses the bundled Three.js modules. No package install, API key, build command, account or online map service is required.
 
 ```sh
 npm start
 ```
 
-Open [the Main Gate](http://127.0.0.1:4196/) or try [H2](http://127.0.0.1:4196/?place=hostel2), [Café 92](http://127.0.0.1:4196/?place=92&menu=Maggi) or [the Boat House](http://127.0.0.1:4196/?place=boat). The development server binds to loopback. Opening the HTML directly from disk prevents module and map loading. For a different port, set `PORT` when starting the server. The browser test suite uses port 4196.
+Open [the Main Gate](http://127.0.0.1:4196/) or try [H2](http://127.0.0.1:4196/?place=hostel2), [Café 92](http://127.0.0.1:4196/?place=92&menu=Maggi) or [the Boat House](http://127.0.0.1:4196/?place=boat). The development server binds to loopback. Opening the HTML directly from disk prevents module and map loading. For a different port, set `PORT` when starting the server. The browser test suite uses port 4196 by default. Set the same `PORT` for the server and the suite to change it.
 
-Choose **Show route** to follow the dots, **Jump in** to start a stop, or **Skip** to keep exploring. All eight stops are optional. In the pool, swim the whole length for credit. On touch screens use the on-screen controls and drag to look around.
+Tap a suggestion title for nearby ideas. Choose **Route** to follow the dots, **Jump in** to start a stop, or **Skip** to keep exploring. All eight stops are optional. In the pool, swim the whole length for credit. On touch screens use the on-screen controls and drag to look around.
 
 | Action | Keyboard or mouse |
 | --- | --- |
@@ -38,6 +44,7 @@ Choose **Show route** to follow the dots, **Jump in** to start a stop, or **Skip
 | Look, zoom, change camera | Drag, scroll, V |
 | Walk, cycle, auto, Tum-Tum | 1, 2, 3, 4 |
 | Map, place details, order or sit | M, E, R |
+| Friends outdoors | G |
 | Postcard, activity, leave | C, Space, Esc |
 
 ## Inter-hostel leagues
@@ -46,7 +53,9 @@ Choose **Things to do → Inter-hostel leagues** to play basketball or swim a 50
 
 You can also explore Old SAC and the Open Air Theatre, watch practice at Gymkhana or use the courts and pool for solo play.
 
-## What stays on your device
+## Local storage and privacy
+
+Group chat is optional. Anyone with the group code can read recent messages. The loopback server holds messages in memory and forgets them on restart. Groups expire after two hours. See [chat privacy](CAMPUS-LIFE.md#data-and-limits) before testing.
 
 Progress uses local storage. Postcards use IndexedDB when available. Clearing site data erases saved progress and the album. Choose your own local music through the speaker button. The recording used on the hosted edition is excluded. The selected track lasts for the current page session.
 

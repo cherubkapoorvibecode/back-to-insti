@@ -41,7 +41,12 @@ leaves.onBeforeCompile=s=>{
   // Warm sunlit tips interspersed with cooler deep shade.
   float rim=smoothstep(.3,.92,sparkle+.20*fresh);
   diffuseColor.rgb+=green*vec3(.074,.086,.017)*rim*top;
-  diffuseColor.rgb*=vec3(1.06,1.04,.99);
+  // Separate neighbouring crowns with cool undersides and yellow-green tips.
+  float grove=.5+.5*sin(dot(leafPoint.xz,vec2(.23,.31))+sin(leafPoint.x*.12));
+  vec3 greenTint=mix(vec3(.72,1.055,1.12),vec3(1.14,1.08,.79),grove);
+  float freshTip=smoothstep(.66,.97,top)*smoothstep(.14,.76,fresh);
+  diffuseColor.rgb*=mix(greenTint,vec3(1.),bark);
+  diffuseColor.rgb+=vec3(.043,.059,.009)*freshTip*(1.-bark);
   // World-space bark grain follows the trunk through its flared base.
   if(bark>.5){
    vec2 lateral=leafPoint.xz+vec2(.32,-.3)*leafPoint.zx;

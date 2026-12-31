@@ -107,6 +107,9 @@ export function outings(scene,places,leave,lakeLife){
    return
   }
   game=id==='classroom'?classroom(ui,place):id==='courts'?hoops(scene,ui,duel):id==='pool'?swim(scene,ui,duel):id==='room'?chaiRoom(ui,place):id==='hill'?walkHill(places):terrace(id)
+  if(kind==='classroom'){
+   wing.hidden=false;wing.textContent='Rooms'
+  }
   if(kind==='room'){
    match.offer(game)
    wing.hidden=false;wing.textContent=landing?'Back to corridor':'Explore hostel'

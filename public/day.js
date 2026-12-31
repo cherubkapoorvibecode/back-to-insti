@@ -80,11 +80,13 @@ export function dayPlan(places,go,ride,stop,onMap,routeTo){
   open.setAttribute('aria-label','All stops · Open your campus path · '+count+' visited')
   $('#dayName').textContent=current?.label||'A day well spent'
   if(current?.id==='pool'&&best>0&&best<50&&!along)$('#dayCaption').textContent='Best '+best+'/50 m'
-  $('#dayPhoto').src=asset(current||stops.at(-1))
+  card.classList.toggle('record',current?.id==='pool'&&best>0&&best<50&&!along)
+  card.style.setProperty('--progress',100*seen.size/stops.length+'%')
+  open.setAttribute('aria-label',$('#dayName').textContent+' · '+count+' · See all stops and nearby ideas')
   quick.textContent=current?near?current.verb:'Jump in':'Revisit'
   second.hidden=!current
   $('#skipStop').hidden=complete||(!seen.has(current.id)&&seen.size===stops.length-1)
-  second.innerHTML=along||near?'<svg><use href="#mapicon"/></svg> Map':'<svg><use href="#arrow"/></svg> Show route'
+  second.innerHTML=along||near?'<svg><use href="#mapicon"/></svg> Map':'<svg><use href="#arrow"/></svg> Route'
   second.onclick=()=>along||near?onMap(current.place):routeTo(current.place)
   $('#rideOption').hidden=!byGate
   $('#daySmall').textContent=complete?'✓ All stops':next.label+'  ›'
@@ -143,7 +145,7 @@ export function dayPlan(places,go,ride,stop,onMap,routeTo){
   seen.clear();cursor=0;best=0;legacyPool=earlierGup=previousCourt=collapsed=false
   save();routeTo(null);paint()
  }
- $('#sessionPlan').onclick=$('#daySmall').onclick=open.onclick=$('#dayPicture').onclick=show
+ $('#sessionPlan').onclick=$('#daySmall').onclick=open.onclick=show
  $('#dayList').onclick=()=>{$('#things').close();show()}
  $('#dismiss').onclick=()=>{collapsed=true;paint()}
  $('#sessionDay').onclick=()=>{if(!next){show();return}leaveActivity();routeTo(next.place)}

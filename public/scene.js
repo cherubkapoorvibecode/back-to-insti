@@ -1,3 +1,4 @@
+import {homeIDs} from './neighbourhoods.js'
 import {reflectionInputs,registerWater} from './reflection.js'
 import {crownLight} from './crown-light.js'
 import {connectTrunk} from './road-crowns.js'
@@ -96,8 +97,8 @@ function facades(){
  dirt(c,340000,2048);let a=texture(c);a.anisotropy=8;return lam({map:a,vertexColors:true})
 }
 const fa=facades()
-function unit(a,b,h,l,row,col=0xffffff){
- let k=(rand()*8)|0
+function unit(a,b,h,l,row,col=0xffffff,variant){
+ let k=variant??((rand()*8)|0)
  quad([a[0],h,a[1]],[b[0],h,b[1]],[b[0],h+l,b[1]],[a[0],h+l,a[1]],col,fa,k/8+.0007,1-(row+1)/8+.001,(k+1)/8-.0007,1-row/8-.001)
 }
 const offwhite=0xe5dbc9,con=0xbdb5a6
@@ -108,6 +109,10 @@ export function buildings(){
  let [x,z,w,d]=box2(p),far=!inc
  if(far&&(z<580&&x<480||x>1470||z>1420)&&x>-1330)continue
  const isMB=id===52511388,host=k===1,lib=id===723512524,VM=id===52663747,hall=id===52511756
+ const home=homeIDs.has(id),tower=id===52511408||id===355057957,originalLevels=l
+ // IITB alumni account, cross-referenced to mapped Ananta and Aravali.
+ // Preserve downstream seeds by sampling the old number of bays only.
+ if(tower)l=18
  let fl=(host||k===0)?3.06:k===2?3.15:3.8
  if(hall||[52511381,52511755,52511382,622519503].includes(id))continue
  if(isMB)fl=3.82
@@ -117,6 +122,8 @@ export function buildings(){
  if(observed)fl=observed/l
  let vals=p.map(q=>alt(...q)),floor=isMB?alt(45,-90)+.06:Math.max(...vals)-.34,mn=Math.min(...vals)-.56,roof=floor+l*fl,base=pick([0xf5ecdb,0xfff3d9,0xdaddd5,0xdbd4c8,0xf6e5d2])
  if(id===52656553){floor=alt(-374,-468)-.03;roof=floor+fl*l}
+ if(home)base=0xf4f0df
+ if(tower)base=id===52511408?0xfff9dc:0xf6edd9
  if(k===4)base=0xfff9ea
  let tone=host?pick([0xb78766,0x838483,0xafa18d,0xb76443]):VM?0xab6948:pick([0xc9b599,0xbcb3a1,0xad795e,0xd2c6a9])
  let panels=host?(l>6?0:1):lib?7:VM?3:k===3?pick([1,2,7]):k===4?2:0
@@ -167,6 +174,21 @@ export function buildings(){
  if(!far){box(u,roof-.12,v,L+.16,.53,.36,con,t)
  if(!short&&l>1){
  for(let j=1;j<l;j++)box(u,floor+j*fl-.28,v,L+.1,.24,.65,offwhite,t)
+ if(tower){
+  const core=Math.floor(N/2),width=L/N
+  for(const i of [core-1,core+1]){
+   const [X,Z]=point(width*i)
+   box(X,floor,Z,.38,roof-floor,.88,0xb08a62,t)
+  }
+  box(u,roof-.48,v,L+.71,.22,1.4,0xfff2d5,t)
+  box(u,floor+fl*3-.29,v,L+.25,.21,1.09,0xfdf0dc,t)
+ }else if(home&&id!==959719177&&L>5){
+  // Use the mapped walls as the only sill runs. Avoid extra freestanding props.
+  for(let i=0;i<=N;i+=Math.max(2,Math.round(N/2))){
+   const [X,Z]=point(i*L/N)
+   box(X,floor,Z,.21,roof-floor,.51,id===52663999?0xaf8a67:0xddd2bc,t)
+  }
+ }
  if(host||VM||k===3||lib||id===959719177)for(let i=0;i<N;i+=VM?1:2){let [X,Z]=point(i*L/N);box(X,floor,Z,i===0?.68:.32,l*fl,.8,tone,t)}
  }}
  for(let i=0;i<N;i++){
@@ -174,7 +196,11 @@ export function buildings(){
  for(let j=0;j<l;j++){
  if(short||host&&l>6&&i===0){quad([q[0],floor+j*fl,q[1]],[s[0],floor+j*fl,s[1]],[s[0],floor+(j+1)*fl,s[1]],[q[0],floor+(j+1)*fl,q[1]],short||host?tone:0xe5d9c0);continue}
  let row=VM&&i%4===0?5:panels
- unit(q,s,floor+j*fl,fl,row,j===0&&host?0xd2cabe:base)
+ const highBay=tower&&Math.abs(i+.5-N/2)<=1.02
+ if(home&&id!==959719177&&L>5)row=tower?(highBay&&j>0?1:0):(i%3===1&&j?1:0)
+ const variant=j<originalLevels?undefined:(id+i*29+j*13)%8
+ const tint=tower?(j<3?0xb0a48f:highBay?0xdcb389:base):home&&j===0?0xe1d8c7:base
+ unit(q,s,floor+j*fl,fl,row,j===0&&host?0xd2cabe:tint,variant)
  if(!far&&!isMB)reveal(q,s,floor+j*fl,fl,row,outward,id,j)
  }}
  })
@@ -410,6 +436,14 @@ export function earth(){
  float leafyStreet=ceilingCover.b;
  float sunlight=(1.-wet)*(1.-.82*lastLight);
  float canopy=ceilingCover.x;
+ // Use the existing registered image only to tint mapped green ground.
+ // No new surface classes or extrapolation across paths and clearings.
+ float vigour=smoothstep(.006,.075,site.g-.55*site.r-.45*site.b);
+ float lush=clamp(.23+.51*vigour+.34*canopy+.17*(midG-.5)+.19*wet,0.,1.);
+ vec3 turf=mix(vec3(1.055,.957,.93),vec3(.65,1.056,.84),lush);
+ diffuseColor.rgb*=mix(vec3(1.),turf,groundCover);
+ float blade=texture2D(grain,vec2(P.x*.43+P.y*.07,P.y*.11)).r;
+ diffuseColor.rgb*=1.+groundCover*microFade*.36*(blade-.5);
  float atRoots=smoothstep(.09,.83,ceilingCover.y);
  vec2 branchSpace=campus*vec2(.81,1.84)+vec2(campus.y*.41,0.);
  float wind=.19*sin(leafTime*.68+campus.y*.59);
@@ -557,6 +591,9 @@ function leaves(type){
    diffuseColor.rgb*=mix(vec3(.71,.75,.83),vec3(1.39,1.38,1.21),sunlit);
    diffuseColor.rgb*=mix(vec3(.78,.81,.86),vec3(1.73,1.43,1.09),speck);
    diffuseColor.rgb+=vec3(.008,.012,.013)*(.75+leaf);
+   float family=.5+.5*sin(dot(leafWorld.xz,vec2(.17,.293))+.72*air);
+   diffuseColor.rgb*=mix(vec3(.71,1.035,1.105),vec3(1.13,1.07,.78),family);
+   diffuseColor.rgb+=vec3(.034,.043,.009)*speck*sunlit;
   `)
  }
  return m

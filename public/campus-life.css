@@ -1,0 +1,74 @@
+/* Keep the road visible. Open the title for the longer itinerary. */
+#invite:not(.folded){width:fit-content;min-width:min(265px,90vw);padding:6px 9px 9px;border-radius:19px;border:1px solid #fff3;background:#102f2aec;box-shadow:0 4px 18px #12261c26;overflow:hidden}
+#invite:not(.folded):after{content:"";position:absolute;bottom:0;left:0;height:2px;background:#f9c666;width:var(--progress);transition:width .25s}
+#invite:not(.folded) #dayCopy{padding:0;min-width:0}
+#invite:not(.folded) #openPlan{display:flex;gap:9px;min-height:32px;margin:0 31px 0 3px;color:#fffdf2;white-space:normal;text-align:left}
+#invite #openPlan span{font-size:11px;color:#ffe0a2;font-weight:600;white-space:nowrap}
+#invite #openPlan #dayName{display:block;margin:0;font-size:15px;letter-spacing:-.3px;line-height:1.15;font-weight:630}
+#invite #openPlan svg{margin-left:-6px;width:18px;color:#ffe9b8}
+#invite:not(.folded) #dismiss{top:5px;right:4px;width:33px;height:33px}
+#invite:not(.folded) .options{display:flex;gap:4px;margin:3px 0 0}
+#invite:not(.folded) .options button{padding:5px 11px;font-weight:575;min-height:34px;flex:1;white-space:nowrap;font-size:13px}
+#invite:not(.folded) .options #skipStop{flex:0}
+#invite:not(.record) #dayCaption{display:none}
+#invite.record #dayCaption{display:block;font-size:12px;margin:0 4px 6px;color:#ffdd99}
+#detours h3{font-size:15px;letter-spacing:-.25px;margin:14px 0 6px}
+#nearIdeas,.chatTop,#compose>div,#roster,#companions footer{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+#nearIdeas button,#blockChoices button{font-size:14px;padding:9px 13px;border-radius:13px;background:#e8eee6;color:#174637;min-height:38px}
+#nearIdeas button:first-child{background:#1f503e;color:#fff}
+#session #sessionChat,#ui #friends{position:absolute;pointer-events:auto;padding:0;top:calc(49% - 53px);right:var(--pad);width:44px;height:44px;border-radius:50%;color:#fffef4;background:#112e29d9;border:1px solid #ffffff63;box-shadow:0 3px 10px #05170733}
+#friends:hover,#ui #friends.paired{background:#205942}
+#friends span:not(:empty){position:absolute;right:49px;font-size:13px;background:#112e29e6;border-radius:20px;padding:6px 11px;white-space:nowrap}
+#friends.unread:after,#sessionChat.unread:after{content:"";position:absolute;top:-2px;right:1px;width:12px;height:12px;border-radius:100%;background:#ffc15a}
+@media(max-width:730px),(max-height:540px){
+ #invite:not(.folded){padding:4px 7px 7px;max-width:calc(100vw - 20px);top:63px}
+ #invite #openPlan #dayName{font-size:14px}
+ #invite:not(.folded) .options button{font-size:12px;min-height:32px}
+ #invite:not(.folded) #dismiss{top:3px}
+ #ui #friends span:not(:empty){display:none}
+ #session #sessionChat,#ui #friends{top:calc(49% + 52px)}
+}
+#session.duel #sessionChat{display:none}
+@media(max-height:540px){
+ #session #sessionChat,#ui #friends{top:47%;right:calc(var(--pad) + 48px);width:39px;height:39px}
+ #ui:has(#action:not([hidden])):has(#localPlay:not([hidden])) #localPlay{top:111px}
+}
+@media(max-height:335px){
+ #ui:has(#action:not([hidden])):has(#localPlay:not([hidden])) #friends{display:none}
+}
+#social,#buildings{width:min(480px,94vw);max-height:92dvh;color:#18382f;background:#fffdf5}
+#social h2,#buildings h2{font-size:28px;margin:4px 40px 16px 0}
+#social h3,#buildings h3{font-size:18px;letter-spacing:-.5px;margin:16px 0 5px}
+#social p,#buildings p{line-height:1.45;color:#475952}
+#social .switch{display:flex;gap:3px;padding:4px;border-radius:24px;background:#ebeee6;margin:10px 0 12px}
+#social .switch button{flex:1;min-height:36px;background:transparent;font-weight:550;border-radius:22px}
+#social .switch button[aria-pressed=true]{background:white;box-shadow:0 2px 5px #0d2a211e}
+#social .primary,#buildings .current{background:#164e3f;color:white}
+#social label{display:block;margin:14px 0 6px;font-size:14px;font-weight:600}
+#social label small{display:inline;font-weight:400;padding-left:3px}
+#social input,#social select{margin:5px 0;padding:10px 12px;width:100%;min-width:0;border:1px solid #c9d2c6;background:#fff;color:#153a31;font:16px system-ui;border-radius:12px}
+#social #joinFriends{width:100%;margin:5px 0}
+#social #chatStatus{font-weight:600;color:#98452d}
+#social #compose input{flex:1;margin:0;width:64%}
+#social button:disabled{opacity:.6}
+#social #compose label{margin:3px 0}
+.chatTop{justify-content:space-between}
+#social .chatTop button,#social #roster button{background:transparent;color:#205342;font-weight:600;font-size:13px;min-height:34px;padding:6px}
+#social #roster button{background:#f1f1e5;gap:5px}
+#roster button:before{content:"";width:7px;height:7px;background:#abb2ad;border-radius:50%}
+#roster button.here:before{background:#168558}
+#groupCode{font:600 15px ui-monospace,monospace;user-select:all}
+#social #history{height:clamp(135px,30dvh,300px);overflow:auto;overscroll-behavior:contain;padding-right:3px;margin:10px 0 0;user-select:text}
+#history article{margin:0 0 7px;padding:9px 12px;background:#edf0e6;border-radius:15px 15px 15px 3px;width:fit-content;max-width:90%;overflow-wrap:anywhere}
+#history article.mine{background:#fce8b9;margin-left:auto;border-radius:15px 15px 3px 15px}
+#social #history p{color:#15382c;line-height:1.3;margin:2px 0}
+#history b{font-size:12px}
+#social #history button{min-height:32px;margin:2px 4px 0 0;font-size:13px;padding:4px 8px;background:#fffdf6}
+#social #history .remove{background:none;min-height:23px;color:#735047;font-size:12px;padding:0;margin:0 0 0 9px}
+#companions section{margin-top:12px;background:#f1f1e6;border-radius:17px;padding:14px}
+#social #companions h3{margin:0}
+#companions footer{position:static;margin:10px 0 0}
+#companions footer button{background:#fffdf6}
+#blockChoices section{border-top:1px solid #dedfd3;margin:13px 0}
+#blockChoices button{margin:2px;padding:9px;min-width:72px;border-radius:11px;font-variant-numeric:tabular-nums}
+#social button:hover,#buildings button:hover,#nearIdeas button:hover{filter:brightness(.94)}

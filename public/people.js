@@ -1,3 +1,4 @@
+import {hands} from './passing.js'
 import {hood} from './canopy-auto.js'
 // Original low-poly figures, measured in metres, local forward -Z.
 // Batch body parts by shape. Actor transforms do not touch scene randomness.
@@ -128,7 +129,8 @@ export function troupe(scene){
   let beat=t*(1.25+(id%3)*.1)+id*29
   const phase=cycling?id-travel*TAU/4.65:travel*TAU/(running?2.29:1.468)
   const slim=id%5===1||id%5===3
-  const height=cycling?.984:seated?.512:running?.888-.068*cos(phase*2):.924+(walking?-.024*cos(phase*2):.004*sin(beat))
+  const hoops=play==='basketball'
+  const height=hoops?.89-.074*drill.ready+.031*touch:cycling?.984:seated?.512:running?.888-.068*cos(phase*2):.924+(walking?-.024*cos(phase*2):.004*sin(beat))
   const lean=play==='hockey'?.37:play==='bat'?.26:running?.17:cycling?.42:seated?.12+.063*cos(beat):.034
   const sway=dance?.061*sin(beatStep):walking?-.024*sin(phase):.012*sin(beat)
   const baseZ=cycling?.15:0
@@ -168,8 +170,9 @@ export function troupe(scene){
    if(cycling){lift=.329-.163*sw;footZ=.163*cos(a)+.032}
    if(dance){lift=.068*Math.max(0,s*sin(beatStep));footZ=.17*s*cos(beatStep)}
    if(play==='football'&&s===1){lift=.08*touch;footZ-=.39*touch}
+   if(hoops)footZ=s*(.099+.024*touch)
    if(seated)footZ=-.454+.03*s
-   let x=s*(cycling?.125:.098)+.55*sway,y=.104+lift
+   let x=s*(cycling?.125:hoops?.157:.098)+.55*sway,y=.104+lift
    let dz=baseZ-footZ,dy=height-y
    const segment=seated?.442:cycling?.448:walking?.431:.414
    const k=Math.sqrt(Math.max(.00001,segment**2-(dy*dy+dz*dz)*.25))/Math.max(.01,Math.hypot(dy,dz))
@@ -203,8 +206,13 @@ export function troupe(scene){
     elbow=[sx+s*.292*sin(swing),shoulder[1]-.3*cos(swing),-.059]
     hand=[elbow[0]+s*.244*sin(swing+.6),elbow[1]-.25*cos(swing+.6),-.183]
    }
-   if(play==='volleyball'||play==='basketball'){
-    const high=play==='volleyball',lift=high?.65*touch:.17*touch
+   if(hoops){
+    const {height:y,forward}=hands(touch)
+    hand=[s*(.127+.028*touch),y-.015,-forward+.024]
+    elbow=[s*(.284-.096*touch),1.012+.293*touch,-.093-.207*touch]
+   }
+   if(play==='volleyball'){
+    const lift=.65*touch
     elbow=[s*.26,1.055+lift*.65,-.146-.106*touch]
     hand=[s*.116,1.14+lift,-.318-.145*touch]
    }

@@ -1,3 +1,6 @@
+import {discover} from './discover.js'
+import {social} from './social.js'
+import {roomOf} from './teaching.js'
 import {byHall,hallsAt} from './facilities.js'
 import {reflect} from './reflection.js'
 import {sportsHeight,theatre} from './sports-layout.js'
@@ -57,11 +60,13 @@ function resize(){
 const panel=$('#panel'),guide=$('#guide'),mini=$('#miniC').getContext('2d'),big=$('#big').getContext('2d'),search=$('#search')
 window.addEventListener('resize',resize)
 const raf=()=>new Promise(r=>requestAnimationFrame(r))
+$('#splash').dataset.phase='1'
 $('#loading').textContent='Building the campus…'
 await raf()
 buildings()
 const trees=landscape()
 landmarks(scene);flush();addWoodland(scene);safeApproaches(places);markBuildings(places,db)
+$('#splash').dataset.phase='2'
 $('#loading').textContent='Preparing the paths…'
 await raf()
 const streetLife=street(scene,places)
@@ -100,10 +105,10 @@ const visit=visits(places,stop,sit=>{
  }else if(seatedView){
   ;({yaw,tilt,first,zoom}=seatedView);seatedView=null;resize()
  }
- glance=chatLine=0;$('#tableChat').hidden=!items;meal(items);if(items)day.mark('gulmohar');dirty=true
+ glance=chatLine=0;$('#tableChat').hidden=!items;meal(items);if(items){day.mark('gulmohar');friends.progress('gulmohar')};dirty=true
 },(items,counter)=>{
  setMode(0);first=true;resize();stop();orderInHand.make(items);takeawayCounter=counter.id
- if(counter.id==='92'&&items.some(item=>/\bmaggi\b/i.test(item)))day.mark('92')
+ if(counter.id==='92'&&items.some(item=>/\bmaggi\b/i.test(item))){day.mark('92');friends.progress('92')}
  clearTimeout(infoTimer);$('#fact').hidden=true
 })
 $('#tableChat').onclick=()=>{
@@ -138,6 +143,7 @@ function launch(q,id,fixture){
  outingsUI.start(id,q,fixture);dirty=true
 }
 function enter(q,action,filter){
+ if(action==='lesson'){launch(q,'classroom');return}
  if(action?.startsWith('hall:')){launch(q,action);return}
  if(action==='view'){
   visit.leave();clearRoute();setMode(0);first=true;resize();reset(q,false);return
@@ -188,6 +194,10 @@ const activity=activities(places,stop,enter,startRide,q=>{
  visit.leave();clearRoute();setMode(0);findRoute(q)
 })
 const day=dayPlan(places,enter,startRide,stop,q=>{atlas();choose(q);drawMap()},q=>{stop();clearRoute();if(q)findRoute(q);updateHUD()})
+const routeFromHere=q=>{clearRoute();findRoute(q);updateHUD()}
+const friends=social(scene,places,stop,enter,routeFromHere,q=>enter(q,'view'),toast,outingsUI)
+const explore=discover(places,stop,pos,enter,routeFromHere,outingsUI,friends)
+$('#wingAction').addEventListener('click',()=>{if(outingsUI.type==='classroom')explore.teaching()})
 function setMode(m){
  if((m===1||m===2)&&theatre(x,z)){
   toast('Walk down the steps to ride outside Old SAC',3000)
@@ -231,7 +241,7 @@ function reset(q,note=true){
  if((q.food||q.id==='oat')&&!first){first=true;resize()}
  clearTimeout(toastTimer);$('#notice').style.opacity=0
  if(ride)setMode(0)
- gateView=q===places[3]&&first?1:0;opening=q===places[0]&&first;framing=opening?1:0;hallLens=q.id==='hall'&&first?1:0;porchLens=q.id==='hostel2'&&first?1:0;projectCamera();stop();clearRoute();[x,z]=q.p;yaw=q.yaw;tilt=q.id==='oat'?-.169:q.id==='sac'?.076:q.id==='badminton'?.117:q.id==='indoor'?.121:q.id==='new-sac'?.086:q===places[0]?(first?.0129:.048):q===places[6]?.162:q.id==='hostel13'?.165:q.id==='hostel6'?.046:q.id==='hostel2'?.0169:q.id==='hostel18'?.355:q.id==='civil-eng'?.118:q.name==='SJMSOM'?.194:q.name==='Central Library'?.36:q===places[3]&&first?.011:q.id==='padma'?.37:q.id==='hostel14'?.217:['hostel7','hostel8','hostel21'].includes(q.id)?.29:q.id==='pool'?-.148:q.id==='van'?.115:q.id==='jal'?.038:['atm','sbi'].includes(q.id)?.077:q.id==='hill'?.062:q.id==='lookout'?-.177:q.id==='restaurant'?.112:q.id==='chai'?.011:q.id==='avenue'?.037:q.id==='92'?.144:q.id==='himadri'?.055:-.07;viewY=walkHeight(x,z);jump=vertical=0;dirty=true;closest=null
+ gateView=q===places[3]&&first?1:0;opening=q===places[0]&&first;framing=opening?1:0;hallLens=q.id==='hall'&&first?1:0;porchLens=q.id==='hostel2'&&first?1:0;projectCamera();stop();clearRoute();[x,z]=q.p;yaw=q.yaw;tilt=q.id==='ananta'?.51:q.id==='aravali'?.555:q.housing?.08:q.id==='oat'?-.169:q.id==='sac'?.076:q.id==='badminton'?.117:q.id==='indoor'?.121:q.id==='new-sac'?.086:q===places[0]?(first?.0129:.048):q===places[6]?.162:q.id==='hostel13'?.165:q.id==='hostel6'?.046:q.id==='hostel2'?.0169:q.id==='hostel18'?.355:q.id==='civil-eng'?.118:q.name==='SJMSOM'?.194:q.name==='Central Library'?.36:q===places[3]&&first?.011:q.id==='padma'?.37:q.id==='hostel14'?.217:['hostel7','hostel8','hostel21'].includes(q.id)?.29:q.id==='pool'?-.148:q.id==='van'?.115:q.id==='jal'?.038:['atm','sbi'].includes(q.id)?.077:q.id==='hill'?.062:q.id==='lookout'?-.177:q.id==='restaurant'?.112:q.id==='chai'?.011:q.id==='avenue'?.037:q.id==='92'?.144:q.id==='himadri'?.055:-.07;viewY=walkHeight(x,z);jump=vertical=0;dirty=true;closest=null
  updateHUD()
  if(q.id==='boat'){yaw=-1.99;tilt=.003;first=true;resize()}
  if(note)showFact(6)
@@ -325,12 +335,15 @@ function render(t,dt){
  poolTime.value=t*.001
  const game=outingsUI.current
  if(game){
+  friends.hide()
   if(outingsUI.type!=='crocodile')lakeLife.hide()
   pose(0,0,0,0,true)
   cam.fov=(outingsUI.type==='hostel'||outingsUI.type==='hall')?(cam.aspect<.94?88:70):cam.aspect<.94?(outingsUI.type==='room'?84:73):outingsUI.type==='room'?63:56
   cam.updateProjectionMatrix()
   game.tick(cam,dt)
   const kind=outingsUI.type
+  if(kind==='hostel'&&game.place?.id==='hostel2')friends.progress('hostel')
+  if(game.visited===true)friends.progress(kind==='room'?game.hostelId:kind)
   if(kind==='pool')day.swim(game.distance)
   else if(game.visited===true){
    day.mark(kind==='room'?game.hostelId:kind)
@@ -431,6 +444,8 @@ function render(t,dt){
  lakeLife.update(x,z,dt,reduceMotion.matches)
  if(cam.far!==range)projectCamera()
  streetLife(cam,step,x,z,mode,yaw)
+ if(visit.lake)friends.progress('boat')
+ if(visit.sitting||trip)friends.hide();else friends.tick(x,z,yaw,mode,t*.001,dt)
  showReveals(cam);reflect(renderer,scene,cam,t,outingsUI.type==='crocodile');renderer.render(scene,cam)
  orderInHand.draw(dt,fp&&!mode&&!visit.sitting,stride,walking)
  activity.update(cam,x,z,
@@ -604,6 +619,10 @@ let bigLabels=[]
 // A shared pin may lead to several rooms. Resolve a specific search
 // before falling back to its first tour or the pool's original swim action.
 function mapVisit(q){
+ const classroom=roomOf(search.value)
+ if(classroom?.place===q.name)return ['lesson','Enter '+classroom.code,q.name]
+ if(q.id==='classroom')return ['teaching','Rooms',q.name]
+
  if(q.hostel)return ['hostel','Enter',q.name]
  if(q.id==='courts')return ['courts','Play',q.name]
  if(!q.tour)return []
@@ -672,7 +691,10 @@ big.canvas.onclick=e=>{
 $('#inside').onclick=()=>{
  const mode=selected&&mapVisit(selected)[0]
  if(!mode)return
- panel.close();launch(selected,mode)
+ panel.close()
+ if(mode==='lesson'){explore.launchRoom(search.value);return}
+ if(mode==='teaching'){explore.teaching();return}
+ launch(selected,mode)
 }
 $('#jump').onclick=()=>{panel.close();reset(selected)}
 $('#guideMe').onclick=()=>{panel.close();findRoute(selected)}
@@ -702,12 +724,12 @@ window.onblur=()=>{stop();outingsUI.release()}
 window.onkeydown=e=>{
  if(e.altKey||e.metaKey||e.ctrlKey)return
  let k=e.code
- if(photos.open||league.open||document.querySelector('.innerGuide[open],#visitList[open]'))return
+ if(photos.open||league.open||document.querySelector('.innerGuide[open],.campusDialog[open],#visitList[open]'))return
  if(k==='KeyC'&&!document.querySelector('dialog[open]')){
   if(!e.repeat)photos.snap()
   return
  }
- if((k==='Space'||k==='Enter')&&e.target.matches('.takePicture:focus-visible,#roomGame:focus-visible,#wingAction:focus-visible'))return
+ if((k==='Space'||k==='Enter')&&e.target.matches('#sessionChat:focus-visible,.takePicture:focus-visible,#roomGame:focus-visible,#wingAction:focus-visible'))return
  if(day.open||report.open||about.open||visit.dialog.open||activity.dialog.open||outingsUI.keyboard(e))return
  if(panel.open||guide.open){if(k==='KeyM'&&panel.open&&e.target!==search)panel.close();return}
  if(k==='Space'&&e.target.matches('button:focus-visible'))return
@@ -715,6 +737,7 @@ window.onkeydown=e=>{
  keys.add(k);if(e.repeat)return
  if(k==='KeyR'){e.preventDefault();visit.order();return}
  if(visit.sitting&&['KeyV','Escape','Space'].includes(k)){visit.leave();return}
+ if(k==='KeyG'){e.preventDefault();friends.open();return}
  if(k==='KeyM'){e.preventDefault();atlas()}
  if(k==='KeyE'&&!$('#localPlay').hidden&&!visit.sitting)$('#localPlay').click()
  else if(k==='KeyE')toggleFact()
@@ -728,7 +751,7 @@ window.onkeydown=e=>{
  if(/^Digit[1234]$/.test(k))setMode(+k[5]-1)
  if(k==='Escape'){clearRoute();finishRide()}
 }
-window.onkeyup=e=>{keys.delete(e.code);if(!league.open)outingsUI.keyboard(e)}
+window.onkeyup=e=>{keys.delete(e.code);if(!league.open&&!document.querySelector('.campusDialog[open]'))outingsUI.keyboard(e)}
 first=true;resize()
 const initial=new URLSearchParams(location.search)
 const findPlace=key=>places.find(q=>placeKey(q)===key||q.name===key)
@@ -737,16 +760,21 @@ reset(here,false);setMode(0)
 if(['day','rain','gold'].includes(initial.get('sky')))setWeather(initial.get('sky'))
 const onward=findPlace(initial.get('to'))
 if(onward&&onward!==here)findRoute(onward,true)
+$('#splash').dataset.phase='3'
 $('#loading').textContent='Opening the 3D view…'
 let last=performance.now(),frame=0
 function loop(t){
  let dt=clamp((t-last)/1000,0,.09);last=t
- if(!league.open&&!document.querySelector('.innerGuide[open],#visitList[open]')&&!outingsUI.paused&&!photos.open&&!day.open&&!panel.open&&!guide.open&&!visit.dialog.open&&!activity.dialog.open&&!about.open&&!report.open){
+ if(!league.open&&!document.querySelector('.innerGuide[open],.campusDialog[open],#visitList[open]')&&!outingsUI.paused&&!photos.open&&!day.open&&!panel.open&&!guide.open&&!visit.dialog.open&&!activity.dialog.open&&!about.open&&!report.open){
  render(t,dt);frame++
  photos.frame(t)
  if(frame===2){
  $('#splash').hidden=true;$('#ui').hidden=false
- if(initial.get('league')==='basketball'||initial.get('league')==='swimming'){
+ if(initial.get('social')==='chat'||initial.get('social')==='friends')friends.open(initial.get('social')==='chat')
+ else if(roomOf(initial.get('room')))explore.launchRoom(initial.get('room'))
+ else if(initial.get('show')==='classes')explore.teaching()
+ else if(initial.get('show')==='housing')explore.housing()
+ else if(initial.get('league')==='basketball'||initial.get('league')==='swimming'){
   league.show(initial.get('league')==='swimming'?'pool':'courts')
  }else if(here.items?.length&&initial.has('menu')&&!target){
   visit.order()

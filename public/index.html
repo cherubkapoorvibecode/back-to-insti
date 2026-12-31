@@ -10,9 +10,10 @@
 <meta property="og:description" content="One more ride through Main Gate. Walk back to your hostel, grab Maggi at Café 92 and catch sunset by the lake.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="./sun.svg?v=insti">
-<link rel="stylesheet" href="./style.css?v=insti12">
+<link rel="stylesheet" href="./style.css?v=insti15">
 <link rel="stylesheet" href="./league.css">
 <link rel="stylesheet" href="./interior.css">
+<link rel="stylesheet" href="./campus-life.css">
 </head>
 <body>
 <svg style="display:none" xmlns="http://www.w3.org/2000/svg">
@@ -33,7 +34,10 @@
 <symbol id="muted" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 9l6 6m0-6-6 6"/></symbol>
 </svg>
 <canvas id="world" aria-label="Explore the IIT Bombay campus in 3D"></canvas>
-<div id="splash"><img src="sun.svg?v=insti" width="70" height="70" alt=""><h1>back to insti</h1><div id="loading" role="status">Loading the campus map…</div></div>
+<div id="splash">
+ <div class="dawnTitle"><span>IIT Bombay</span><h1>back to insti</h1></div>
+ <div id="loading" role="status">Loading the campus map…</div>
+</div>
 <div id="ui" hidden>
 <header>
 <div class="brand"><img src="./sun.svg?v=insti" width="40" alt=""><div>back to insti<small>IIT Bombay</small></div></div>
@@ -45,14 +49,15 @@
 </header>
 <aside id="invite" hidden>
 <button id="daySmall" aria-haspopup="dialog"></button>
-<button id="dayPicture" aria-label="See the day plan"><img id="dayPhoto" src="./references/walk-table.jpg" alt=""></button>
-<div id="dayCopy"><button id="openPlan" aria-haspopup="dialog"><b id="dayCaption"></b><span></span><em>All stops</em><svg><use href="#arrow"/></svg></button><strong id="dayName" aria-live="polite"></strong>
+<div id="dayCopy"><button id="openPlan" aria-haspopup="dialog" title="See the whole path and nearby ideas"><span></span><strong id="dayName" aria-live="polite"></strong><svg viewBox="0 0 20 20"><path d="m6 8 4 4 4-4"/></svg></button>
+<b id="dayCaption"></b>
 <div class="options"><button id="takeRide"></button><button id="skipRide"></button><button id="skipStop" title="Suggest another stop">Skip</button></div></div>
 <button id="dismiss" aria-label="Minimize suggestion"><svg><use href="#cross"/></svg></button>
 </aside>
 <div id="excursion" hidden><svg><use href="#auto"/></svg><span>To Gulmohar</span><button id="pace" title="Switch between normal and 3× playback" aria-label="Change ride speed">3×</button><button id="arriveNow">Arrive now</button><button id="endRide" aria-label="Stop ride"><svg><use href="#cross"/></svg></button></div>
 <button id="tableChat" hidden><svg><use href="#talk"/></svg>Talk over chai</button>
 <button id="localPlay" hidden></button>
+<button id="friends" aria-label="Friends and group chat" aria-haspopup="dialog" title="Friends and group chat (G)"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 20v-1a7 6 0 0 1 14 0v1M16 5a3.5 3.5 0 0 1 0 7m2 2a6 6 0 0 1 4 6"/></svg><span></span></button>
 <button id="pin" hidden><svg><use href="#cup"/></svg><span></span></button>
 <button id="action" hidden><span></span><kbd>R</kbd></button>
 <button class="takePicture" aria-label="Take a postcard" aria-haspopup="dialog" title="Take a postcard (C)"><svg><use href="#cameraIcon"/></svg></button>
@@ -82,6 +87,7 @@
 </div>
 <section id="session" hidden aria-label="Campus activity">
 <div tabindex="-1" id="look"></div>
+<button id="sessionChat" hidden aria-label="Group chat" title="Group chat" aria-haspopup="dialog"><svg><use href="#talk"/></svg></button>
 <button class="takePicture" aria-label="Take a postcard" aria-haspopup="dialog" title="Take a postcard (C)"><svg><use href="#cameraIcon"/></svg></button>
 <div class="game-top"><div><strong id="gameTitle"></strong><span id="gameStat"></span><div id="matchBoard" hidden></div></div><button class="report" id="activityReport" data-report aria-label="Feedback"><svg><use href="#talk"/></svg></button><button id="gameExit">Leave <svg><use href="#cross"/></svg></button></div>
 <div id="sessionPath"><button id="sessionDay" hidden></button><button id="sessionPlan" aria-haspopup="dialog">All stops</button><button id="wingAction" hidden></button><button id="sportLeague" aria-haspopup="dialog" hidden><svg><use href="#leagueCup"/></svg>Hostel league</button></div>
@@ -133,11 +139,41 @@
 <div class="printButtons"><a id="saveCard" download>Save photo</a><button id="signCard">Add a note</button><button id="allCards">My album</button><button id="resumeDay">Keep exploring</button></div>
 </div>
 </dialog>
-<dialog id="dayPlan" aria-labelledby="dayTitle">
+<dialog id="social" class="campusDialog" aria-labelledby="socialTitle">
+<button class="close" aria-label="Back to campus">×</button>
+<h2 id="socialTitle">Friends</h2>
+<div class="switch"><button id="liveTab" aria-pressed="true">Group chat</button><button id="meetTab" aria-pressed="false">Meet students</button></div>
+<div id="livePane">
+<form id="chatEntry">
+<h3>Who’s coming to Insti?</h3>
+<p>Start a group or use a friend’s code. Anyone with the code can join and read the last 60 messages. Groups expire after two hours.</p>
+<label>Nickname<input name="nick" maxlength="20" autocomplete="off" placeholder="Pick a nickname" required></label>
+<label>Group code <small>Leave blank for a new group</small><input name="code" maxlength="24" autocapitalize="none" autocomplete="off" spellcheck="false" placeholder="Paste a code to join"></label>
+<button id="joinFriends" class="primary">Start a group</button>
+</form>
+<section hidden id="chatRoom">
+<div class="chatTop"><code id="groupCode"></code><button id="copyCode">Copy code</button></div>
+<div id="roster"></div>
+<div id="history" role="log" aria-label="Conversation" aria-live="polite" tabindex="0"></div>
+<form id="compose"><label><select id="meeting" aria-label="Suggest a meeting spot"></select></label>
+<div><input id="line" aria-label="Message" placeholder="Send a message…" maxlength="240" autocomplete="off"><button class="primary">Send</button></div></form>
+<div class="chatTop"><small id="chatExpiry"></small><button id="leaveGroup"></button></div>
+</section>
+<p id="chatStatus" role="status"></p>
+<small>Meetup pins are invitations. Players have separate 3D views. Your position stays off chat. Keep names and messages free of personal details.</small>
+</div>
+<div id="meetPane" hidden><p>Fictional students · Solo play</p><div id="companions"></div></div>
+</dialog>
+<dialog id="buildings" class="campusDialog" aria-labelledby="blockTitle">
+<button class="close" aria-label="Close directory">×</button>
+<h2 id="blockTitle"></h2><p id="blockIntro"></p><div id="blockChoices"></div>
+</dialog>
+<dialog id="dayPlan"  aria-labelledby="dayTitle">
 <button class="close" aria-label="Close day plan"><svg><use href="#cross"/></svg></button>
 <small class="eyebrow" id="dayCount"></small><h2 id="dayTitle">Your campus path</h2>
 <div class="dayTrack"><div id="dayFill"></div></div>
-<p>Choose any stop. Tap its photo to jump in or Route for directions.</p>
+<div id="detours"><h3>While you’re here</h3><div id="nearIdeas"></div></div>
+<p>Pick any stop or follow the route.</p>
 <div id="rideOption"><button id="gateRide"><svg><use href="#auto"/></svg>Ride from Main Gate to Gulmohar<svg><use href="#arrow"/></svg></button></div><ol id="dayStops"></ol><button id="resetDay">Start another day</button>
 </dialog>
 <dialog id="feedback" aria-label="Place feedback">
@@ -178,13 +214,12 @@
 </section>
 <h3>About the game</h3>
 <p>Made by Cherub Kapoor, H2 · The Wild Ones.</p>
-<a class="creatorLink" href="https://cherubkapoor.com" target="_blank" rel="noopener noreferrer" title="Cherub Kapoor · Opens in a new tab">See other things by the creator<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
 <h4>Thanks to</h4>
 <p>The <a href="https://www.insti.app/map" target="_blank" rel="noopener">InstiMap</a> team at DevCom, including <a href="https://medium.com/@210100132/3d-map-iit-b-29350a6e71bf" target="_blank" rel="noopener">Sanskar Gosavi, Vedant Thakre, Abhijat Bharadwaj and Palash Mittal</a>, for their work mapping campus.</p>
 <p><a href="https://campusdaily.in/visit?tab=food" target="_blank" rel="noopener">Campus Daily</a> for location references, <a href="https://deanips.iitb.ac.in/" target="_blank" rel="noopener">IIT Bombay’s infrastructure office</a> for campus plans and <a href="https://dsource.in/dcontent/idc-archive/assets/projects/doc/idc-onkar-khot-p2-report.pdf#page=25" target="_blank" rel="noopener">Onkar Khot</a> for his IDC study of the Tum-Tum routes.</p>
 <p><a href="https://iitb-campus-explorer-powai.shloksane11.chatgpt.site/map" target="_blank" rel="noopener">IIT Bombay Campus Explorer</a>, the hostel communities, the Guest House and IIT Bombay’s <a href="https://gymkhana.iitb.ac.in/sports/aquatics" target="_blank" rel="noopener">Aquatics</a> and <a href="https://gymkhana.iitb.ac.in/sports/basketball" target="_blank" rel="noopener">Basketball</a> clubs for local details.</p>
 <h4>Through their eyes</h4>
-<p>The classroom combines details from <a href="https://commons.wikimedia.org/wiki/File:IITB_Large_hall_in_lecture_hall_complex.JPG" target="_blank" rel="noopener">Prateek Karandikar’s lecture hall photograph</a> and <a href="https://www.iitb.ac.in/lecture-hall-complex-lhc-booking" target="_blank" rel="noopener">IIT Bombay’s LHC gallery</a>. The layout and seating are approximate. The class and its participants are fictional.</p>
+<p>The classrooms draw on <a href="https://commons.wikimedia.org/wiki/File:IITB_Large_hall_in_lecture_hall_complex.JPG" target="_blank" rel="noopener">Prateek Karandikar’s lecture hall photograph</a> and <a href="https://www.iitb.ac.in/lecture-hall-complex-lhc-booking" target="_blank" rel="noopener">IIT Bombay’s LHC gallery</a>. Room layouts and seat positions are estimates. The class and its participants are fictional. <a href="./campus-notes.html" target="_blank" rel="noopener">Sources, coverage and chat privacy</a>.</p>
 <p>Reference photographs by Shishirdasika and Arne Hückelheim. Thanks to the creators of the <a href="./walk.html#film" target="_blank" rel="noopener">eight campus tours</a> for views of everyday life.</p>
 <h4>Maps, terrain and rendering</h4>
 <p>Thanks to <a href="https://github.com/vineetgala/iitbsimulator" target="_blank" rel="noopener">Vineet Gala</a> for sharing campus data and materials. © OpenStreetMap contributors and Overture Maps, <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a>. Heights include Google Open Buildings estimates, CC BY 4.0. Contains modified Copernicus Sentinel data 2026. Textures and daylight from Poly Haven, CC0.</p>
@@ -203,11 +238,12 @@
 <button class="close" aria-label="Close activities"><svg><use href="#cross"/></svg></button>
 <small class="eyebrow">IIT Bombay / Powai</small>
 <h2 id="thingsTitle">Things to do</h2>
+<div class="tourLinks"><button id="openFriends">Friends &amp; chat</button><button id="classList">Classrooms</button><button id="homesList">Campus housing</button></div>
 <div class="exploreTools">
 <button id="openAlbum"><svg><use href="#cameraIcon"/></svg>Postcards <span id="stampCount"></span></button>
 <div role="group" aria-label="Outdoor light and weather"><button data-sky="day" aria-pressed="true">Daylight</button><button data-sky="gold" aria-pressed="false">Golden hour</button><button data-sky="rain" aria-pressed="false">Monsoon</button></div>
 </div>
-<div class="moreAtInsti"><button id="dayList"><svg><use href="#mapicon"/></svg> My campus path <svg><use href="#arrow"/></svg></button><a class="creatorLink" href="https://cherubkapoor.com" target="_blank" rel="noopener noreferrer" title="Cherub Kapoor · Opens in a new tab">See other things by the creator<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg></a></div>
+<button id="dayList"><svg><use href="#mapicon"/></svg> My campus path <svg><use href="#arrow"/></svg></button>
 <div class="tourLinks"><button id="visitHomes" aria-haspopup="dialog">Hostel walks</button><button id="visitSports" aria-haspopup="dialog">Sports facilities</button></div>
 <button id="openLeagues" aria-haspopup="dialog"><svg><use href="#leagueCup"/></svg><span>Inter-hostel leagues<small>Basketball · Swimming</small></span><svg><use href="#arrow"/></svg></button>
 <div id="tabRow"><button id="picks" aria-pressed="true">Experiences</button><button id="kitchens" aria-pressed="false">Food &amp; chai</button><button id="showCredits" aria-label="Music and credits">Credits</button></div>
@@ -271,6 +307,6 @@
 </div>
 </dialog>
 <script type="module">
-import('./app.js?v=insti14').catch(e=>{document.querySelector('#loading').textContent='Could not start the 3D view. Use a WebGL 2 browser. '+e.message;console.error(e)})
+import('./app.js?v=insti15').catch(e=>{document.querySelector('#loading').textContent='Could not start the 3D view. Use a WebGL 2 browser. '+e.message;console.error(e)})
 </script>
 </body></html>
