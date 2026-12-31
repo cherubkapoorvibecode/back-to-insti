@@ -1,3 +1,4 @@
+import {byHall,hallsAt} from './facilities.js'
 import {reflect} from './reflection.js'
 import {sportsHeight,theatre} from './sports-layout.js'
 import {walkHeight} from './pavements.js'
@@ -137,6 +138,10 @@ function launch(q,id,fixture){
  outingsUI.start(id,q,fixture);dirty=true
 }
 function enter(q,action,filter){
+ if(action?.startsWith('hall:')){launch(q,action);return}
+ if(action==='view'){
+  visit.leave();clearRoute();setMode(0);first=true;resize();reset(q,false);return
+ }
  if(action==='hostel'||action==='crocodile'||action==='bridge'){launch(q,action);return}
  if(action==='room'||['civil-eng','idc','courts','pool','hill','classroom'].includes(q.id)){
   launch(q,action==='room'?'room':q.id);return
@@ -226,7 +231,7 @@ function reset(q,note=true){
  if((q.food||q.id==='oat')&&!first){first=true;resize()}
  clearTimeout(toastTimer);$('#notice').style.opacity=0
  if(ride)setMode(0)
- gateView=q===places[3]&&first?1:0;opening=q===places[0]&&first;framing=opening?1:0;hallLens=q.id==='hall'&&first?1:0;porchLens=q.id==='hostel2'&&first?1:0;projectCamera();stop();clearRoute();[x,z]=q.p;yaw=q.yaw;tilt=q.id==='oat'?-.169:q.id==='badminton'?.117:q.id==='indoor'?.121:q.id==='new-sac'?.086:q===places[0]?(first?.0129:.048):q===places[6]?.162:q.id==='hostel13'?.165:q.id==='hostel6'?.046:q.id==='hostel2'?.0169:q.id==='hostel18'?.355:q.id==='civil-eng'?.118:q.name==='SJMSOM'?.194:q.name==='Central Library'?.36:q===places[3]&&first?.011:q.id==='padma'?.37:q.id==='hostel14'?.217:['hostel7','hostel8','hostel21'].includes(q.id)?.29:q.id==='pool'?-.148:q.id==='van'?.115:q.id==='jal'?.038:['atm','sbi'].includes(q.id)?.077:q.id==='hill'?.062:q.id==='lookout'?-.177:q.id==='restaurant'?.112:q.id==='chai'?.011:q.id==='avenue'?.037:q.id==='92'?.144:q.id==='himadri'?.055:-.07;viewY=walkHeight(x,z);jump=vertical=0;dirty=true;closest=null
+ gateView=q===places[3]&&first?1:0;opening=q===places[0]&&first;framing=opening?1:0;hallLens=q.id==='hall'&&first?1:0;porchLens=q.id==='hostel2'&&first?1:0;projectCamera();stop();clearRoute();[x,z]=q.p;yaw=q.yaw;tilt=q.id==='oat'?-.169:q.id==='sac'?.076:q.id==='badminton'?.117:q.id==='indoor'?.121:q.id==='new-sac'?.086:q===places[0]?(first?.0129:.048):q===places[6]?.162:q.id==='hostel13'?.165:q.id==='hostel6'?.046:q.id==='hostel2'?.0169:q.id==='hostel18'?.355:q.id==='civil-eng'?.118:q.name==='SJMSOM'?.194:q.name==='Central Library'?.36:q===places[3]&&first?.011:q.id==='padma'?.37:q.id==='hostel14'?.217:['hostel7','hostel8','hostel21'].includes(q.id)?.29:q.id==='pool'?-.148:q.id==='van'?.115:q.id==='jal'?.038:['atm','sbi'].includes(q.id)?.077:q.id==='hill'?.062:q.id==='lookout'?-.177:q.id==='restaurant'?.112:q.id==='chai'?.011:q.id==='avenue'?.037:q.id==='92'?.144:q.id==='himadri'?.055:-.07;viewY=walkHeight(x,z);jump=vertical=0;dirty=true;closest=null
  updateHUD()
  if(q.id==='boat'){yaw=-1.99;tilt=.003;first=true;resize()}
  if(note)showFact(6)
@@ -322,7 +327,7 @@ function render(t,dt){
  if(game){
   if(outingsUI.type!=='crocodile')lakeLife.hide()
   pose(0,0,0,0,true)
-  cam.fov=outingsUI.type==='hostel'?(cam.aspect<.94?88:70):cam.aspect<.94?(outingsUI.type==='room'?84:73):outingsUI.type==='room'?63:56
+  cam.fov=(outingsUI.type==='hostel'||outingsUI.type==='hall')?(cam.aspect<.94?88:70):cam.aspect<.94?(outingsUI.type==='room'?84:73):outingsUI.type==='room'?63:56
   cam.updateProjectionMatrix()
   game.tick(cam,dt)
   const kind=outingsUI.type
@@ -466,8 +471,17 @@ function updateHUD(){
  day.update(visit.lake?'boat':visit.table?'gulmohar':'',trip,dist(pos(),places[3].p)<65||closest?.id==='avenue',target,pos())
  visit.update(x,z,trip?3:mode)
  outingsUI.suggest(x,z,!!ride||mode>0&&Math.abs(speed)>.55||visit.table||!!trip||!!target,launch,visit.lake)
- let choices=places.map(q=>[q,dist(pos(),q.p)]).sort((a,b)=>a[1]-b[1])
- let [q,D]=choices[0]
+ // Find the nearest label and fallback suggestion in one pass.
+ const herePoint=pos()
+ let q,D=Infinity,other,gap=Infinity,secondPlace,secondGap=Infinity
+ for(let i=0;i<places.length;i++){
+  const place=places[i],d=dist(herePoint,place.p)
+  if(d<D){q=place;D=d}
+  if(i<20&&d>55){
+   if(d<gap){secondPlace=other;secondGap=gap;other=place;gap=d}
+   else if(d<secondGap){secondPlace=place;secondGap=d}
+  }
+ }
  if(q!==closest||(!ride&&q.note!==$('#fact').textContent)){closest=q;$('#fact').hidden=true;$('#fact').textContent=q.note}
  $('#here span').textContent=(D>85?'Near ':'')+q.name
  if(target&&dist(pos(),target.p)<(target.food?4.1:9.5)){
@@ -483,7 +497,7 @@ function updateHUD(){
  trailAt=k
  if(best>17&&performance.now()-lastRepath>1300)findRoute(target,false)
  }
- suggested=target||day.destination||(q.id==='hill'?places.find(p=>p.id==='lookout'):q===places[0]?places[6]:(q===places[3]||q.id==='avenue')?places[10]:choices.find(([p,d])=>p!==q&&places.indexOf(p)<20&&d>55)?.[0])||places[0]
+ suggested=target||day.destination||(q.id==='hill'?places.find(p=>p.id==='lookout'):q===places[0]?places[6]:(q===places[3]||q.id==='avenue')?places[10]:other===q?secondPlace:other)||places[0]
  let a=target?trail[Math.min(trailAt+5,trail.length-1)]:suggested.p
  let angle=Math.atan2(a[0]-x,z-a[1])-yaw-PI/2
  $('#next svg').style.transform='rotate('+angle+'rad)'
@@ -587,7 +601,24 @@ function drawMap(){
  bigLabels=labels
 }
 let bigLabels=[]
+// A shared pin may lead to several rooms. Resolve a specific search
+// before falling back to its first tour or the pool's original swim action.
+function mapVisit(q){
+ if(q.hostel)return ['hostel','Enter',q.name]
+ if(q.id==='courts')return ['courts','Play',q.name]
+ if(!q.tour)return []
+ const term=search.value.trim().toLowerCase()
+ const halls=hallsAt(q.id)
+ const match=term.length>1&&halls.find(f=>(f.name+' '+f.caption+' '+f.sources).toLowerCase().includes(term))
+ if(q.id==='pool'&&!/gym|weight|station/.test(term))return ['pool','Swim',q.name]
+ const f=match||halls[0]
+ return ['hall:'+f.id,'Tour',f.name]
+}
 function choose(q){
+ const [mode,verb,title]=mapVisit(q)
+ $('#inside').hidden=!mode
+ $('#inside').textContent=verb||''
+ $('#inside').setAttribute('aria-label',mode?verb+' · '+title:'')
  selected=q;if(mapZoom>1)centre=(q.pin||q.p).slice();$('#selected').textContent=q.name;$('#explain').textContent=q.note+(q.shape?' Gold marks the building. Directions lead to the approach.':'')+(q.pinType==='area'?' The pin marks the area.':'')
  $$('#results button').forEach(b=>b.classList.toggle('on',b.place===q))
  drawMap()
@@ -596,10 +627,10 @@ function list(){
  for(const b of $$('.filters button'))b.setAttribute('aria-pressed',b.dataset.query===search.value)
  let clean=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/['’]/g,'')
  let s=clean(search.value.trim()),rs=$('#results');rs.replaceChildren()
- const results=places.filter(q=>clean(q.name+' '+q.alias).includes(s))
+ const results=places.filter(q=>s==='hostel'&&q.hostel||clean(q.name+' '+q.alias).includes(s))
  filteredPins=['food','chai','sports','hostel'].includes(s)?results:null
  if(s){
-  const rank=q=>s==='oat'&&q.id===s?6:clean(q.name)===s?5:q.food&&/canteen/.test(s)?4:q.hostel&&['hostel '+q.hostel,'h'+q.hostel,'h '+q.hostel].includes(s)?2:clean(q.name).startsWith(s+' ')?1:0
+  const rank=q=>s==='hostel'&&q.hostel?10:s==='oat'&&q.id===s?6:clean(q.name)===s?5:q.food&&/canteen/.test(s)?4:q.hostel&&['hostel '+q.hostel,'h'+q.hostel,'h '+q.hostel].includes(s)?2:clean(q.name).startsWith(s+' ')?1:0
   results.sort((a,b)=>rank(b)-rank(a))
  }
  for(let q of results){
@@ -607,9 +638,9 @@ function list(){
  b.textContent=q.name;if(q.food)b.classList.add('food');small.textContent=meters(dist(pos(),q.p));b.append(small);b.place=q;b.onclick=()=>choose(q);rs.append(b)
  }
  $('#guideMe').disabled=$('#jump').disabled=!rs.children.length
- if(!rs.children.length)rs.textContent='No places found'
+ if(!rs.children.length){rs.textContent='No places found';$('#inside').hidden=true;$('#selected').textContent='';$('#explain').textContent=''}
  if(s&&rs.children.length)choose(rs.firstChild.place)
- else if(panel.open)drawMap()
+ else if(panel.open)choose(selected||closest)
  rs.scrollTop=0
 }
 for(const b of $$('.filters button'))b.onclick=()=>{search.value=b.dataset.query;list();if(!search.value)choose(closest)}
@@ -637,6 +668,11 @@ big.canvas.onclick=e=>{
  }
  if(!filteredPins){search.value='';list()}
  choose(q);$('#results .on')?.scrollIntoView({block:'nearest'})
+}
+$('#inside').onclick=()=>{
+ const mode=selected&&mapVisit(selected)[0]
+ if(!mode)return
+ panel.close();launch(selected,mode)
 }
 $('#jump').onclick=()=>{panel.close();reset(selected)}
 $('#guideMe').onclick=()=>{panel.close();findRoute(selected)}
@@ -666,7 +702,7 @@ window.onblur=()=>{stop();outingsUI.release()}
 window.onkeydown=e=>{
  if(e.altKey||e.metaKey||e.ctrlKey)return
  let k=e.code
- if(photos.open||league.open)return
+ if(photos.open||league.open||document.querySelector('.innerGuide[open],#visitList[open]'))return
  if(k==='KeyC'&&!document.querySelector('dialog[open]')){
   if(!e.repeat)photos.snap()
   return
@@ -680,7 +716,7 @@ window.onkeydown=e=>{
  if(k==='KeyR'){e.preventDefault();visit.order();return}
  if(visit.sitting&&['KeyV','Escape','Space'].includes(k)){visit.leave();return}
  if(k==='KeyM'){e.preventDefault();atlas()}
- if(k==='KeyE'&&!$('#localPlay').hidden&&$('#localPlay').dataset.hostel)$('#localPlay').click()
+ if(k==='KeyE'&&!$('#localPlay').hidden&&!visit.sitting)$('#localPlay').click()
  else if(k==='KeyE')toggleFact()
  if(k==='KeyH'||k==='Slash')how()
  if(k==='KeyV'){if(opening)tilt=.048;opening=false;first=!first;resize();if(!first&&zoom<2)zoom=6.1}
@@ -705,7 +741,7 @@ $('#loading').textContent='Opening the 3D view…'
 let last=performance.now(),frame=0
 function loop(t){
  let dt=clamp((t-last)/1000,0,.09);last=t
- if(!league.open&&!outingsUI.paused&&!photos.open&&!day.open&&!panel.open&&!guide.open&&!visit.dialog.open&&!activity.dialog.open&&!about.open&&!report.open){
+ if(!league.open&&!document.querySelector('.innerGuide[open],#visitList[open]')&&!outingsUI.paused&&!photos.open&&!day.open&&!panel.open&&!guide.open&&!visit.dialog.open&&!activity.dialog.open&&!about.open&&!report.open){
  render(t,dt);frame++
  photos.frame(t)
  if(frame===2){
@@ -719,7 +755,9 @@ function loop(t){
    field.value=initial.get('menu').slice(0,90)
    field.dispatchEvent(new Event('input'))
   }
- }else if(initial.has('play')&&['civil-eng','idc','courts','pool','hill','classroom'].includes(here.id))launch(here,here.id)
+ }else if(byHall(initial.get('hall'))?.parent===here.id&&here.tour)launch(here,'hall:'+initial.get('hall'))
+ else if(here.tour&&initial.get('play')==='explore')launch(here,'hall:'+here.tour)
+ else if(initial.has('play')&&['civil-eng','idc','courts','pool','hill','classroom'].includes(here.id))launch(here,here.id)
  else if(here.id==='hostel13'&&initial.get('play')==='bridge')launch(here,'bridge')
  else if(here.hostel&&initial.get('play')==='explore')launch(here,'hostel')
  else if(initial.has('play')&&here.hostel)launch(here,'room')

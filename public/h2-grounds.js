@@ -4,7 +4,8 @@ import {projectTrees} from './h2-layout.js'
 // Use the campus renderer's four-pixel ground check, before it blocks trunks.
 export const trees=projectTrees([...crowns,...woodland.groups.filter(([x,z])=>
  [0,-1].every(u=>[0,-1].every(v=>surface(x+u,z+v)===96)))])
-function canopy(k){
+export function canopy(k,samples=trees){
+ if(!samples.length)return
  const atlas=new T.TextureLoader().load('./materials/leaf-atlas.webp')
  atlas.colorSpace=T.SRGBColorSpace
  const mat=new T.MeshLambertMaterial({map:atlas,side:T.DoubleSide,alphaTest:.46})
@@ -14,7 +15,7 @@ function canopy(k){
   return g
  })
  const {post,rod,shade,put}=k
- for(const [i,{x,z,h,r}] of trees.entries()){
+ for(const [i,{x,z,h,r}] of samples.entries()){
   const radius=Math.min(r,h*.47),trunk=Math.min(.33,h*.016)
   post(x,-.079,z,trunk,h*.64,0x604834)
   shade(x,0,z,radius*1.65,radius*1.65)

@@ -68,6 +68,11 @@ export function h2(ui,place,resume,visit){
   }[id]
   const [u,v,floor,angle,tilt,description]=dest
   path=world.route(patch,x,z,u,v,floor);turn=angle;aim=tilt;goal=description
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches&&path.length){
+   for(const [a,b] of path)if(!move(a,b,false))break
+   patch=world.at(x,z,h)||patch
+   path=[];yaw=turn;pitch=aim
+  }
   update()
  }
  function move(u,v,slide){
@@ -134,7 +139,7 @@ export function h2(ui,place,resume,visit){
     if(f||s)move(x+(sin(yaw)*f+cos(yaw)*s)*step,z+(sin(yaw)*s-cos(yaw)*f)*step,true)
    }
    update()
-   if(k.animate(time,x,z))this.fresh=true
+   if(k.animate(time,x,z,h))this.fresh=true
    local.intensity=room()?4.6:patch.name==='Mess'?2.74:.41
    local.position.set(room()?room().x:x,h+2.65,room()?patch.row.front-2.1:z)
    crowd.begin()

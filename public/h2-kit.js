@@ -37,6 +37,7 @@ function finish(kind){
 export function kit(night=false){
  const scene=new T.Scene(),parts=new T.Group(),actors=new T.Group(),crowd=troupe(actors)
  const pose=new T.Object3D(),cube=new T.BoxGeometry(),cyl=new T.CylinderGeometry(.5,.5,1,12)
+ const fanMaterial=new T.MeshLambertMaterial({color:0x524434})
  const fans=[],batches=[],blocks=new Map(),materials=new Map()
  let batch=0
  const section=()=>batch++
@@ -114,7 +115,7 @@ export function kit(night=false){
  function fan(x,y,z){
   post(x,y-.59,z,.017,.59,0x564936);post(x,y-.66,z,.13,.126,0x453a2f)
   const f=new T.Group();parts.add(f);f.position.set(x,y-.6,z);fans.push(f)
-  const blade=new T.MeshLambertMaterial({color:0x524434})
+  const blade=fanMaterial
   for(let j=0;j<3;j++){
    const a=2*PI*j/3,m=new T.Mesh(cube,blade)
    m.scale.set(.127,.018,.6);m.position.set(.38*sin(a),0,.38*cos(a));m.rotation.y=a;f.add(m)
@@ -130,18 +131,18 @@ export function kit(night=false){
   }
   blocks.clear()
  }
- let lastX=Infinity,lastZ=Infinity
- function animate(t,x,z){
+ let lastX=Infinity,lastZ=Infinity,lastY=Infinity
+ function animate(t,x,z,y=0){
   for(const f of fans){
-   f.visible=Math.hypot(x-f.position.x,z-f.position.z)<26
+   f.visible=Math.hypot(x-f.position.x,z-f.position.z,y+2-f.position.y)<19&&Math.abs(y+2-f.position.y)<4
    f.rotation.y=t*3.96
   }
-  if(!night&&Math.hypot(x-lastX,z-lastZ)>10){
-   lastX=x;lastZ=z
+  if(!night&&(Math.hypot(x-lastX,z-lastZ)>10||Math.abs(y-lastY)>6)){
+   lastX=x;lastZ=z;lastY=y
    // Distant room fittings are occluded by the intervening wings.
-   const viewer=new T.Vector3(x,3,z)
-   for(const m of batches)m.visible=m.boundingBox.distanceToPoint(viewer)<76
-   sun.target.position.set(x,2,z);sun.position.set(x+27,54,z+32)
+   const viewer=new T.Vector3(x,y+3,z)
+   for(const m of batches)m.visible=m.boundingBox.distanceToPoint(viewer)<scene.fog.far+4
+   sun.target.position.set(x,y+2,z);sun.position.set(x+27,y+54,z+32)
    return true
   }
   return false

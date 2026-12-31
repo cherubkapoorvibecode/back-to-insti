@@ -13,7 +13,7 @@ const {chromium}=require('playwright')
   const {foliageAudit}=await import('./woodland.js')
   const {woodland,allowed,surface,route}=await import('./geo.js')
   const {scene,canopyAudit,standAudit}=await import('./scene.js')
-  const {places}=await import('./places.js?v=3')
+  const {places}=await import('./places.js?v=4')
   const gate=places.find(p=>p.id==='gate').p
   const patches=scene.children.filter(q=>q.name==='Satellite canopy')
   const mem=patches.map(p=>p.geometry).reduce((n,g)=>n+Object.values(g.attributes).reduce((v,a)=>v+a.array.byteLength,0)+g.index.array.byteLength,0)

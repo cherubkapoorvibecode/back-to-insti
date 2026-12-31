@@ -10,7 +10,9 @@ Walk straight up the H2 driveway or select **Enter H2**. On the verandah, hold *
 
 H2 has four staggered pairs of wings on three levels. Choose **Courtyard** for the lawn, or **Mess → Find a seat → Sit down** to join friends at lunch. Steer to interrupt a guided walk. Only sharing chai in the room earns the H2 journey stop.
 
-The [other hostels](public/directory.html) use a shared interior. H2 follows the mapped footprint, with estimates for stair and doorway positions, furniture and mess seating. See the [reference notes](public/sources.html#residences). No room represents a real resident.
+Choose **Things to do → Hostel walks** for all 21 residences. Every walk has open rooms, stairs and shared spaces. In the 20 new sections, use **Floor guide** to walk to a destination or skip the camera movement. The diagram tracks playable corridors. The mapped footprint is shown separately. These are condensed models, with no representation of any real resident.
+
+Choose **Sports facilities** for 17 walkable tours and 17 campus views and game entries. Use **Hall guide** to change stations. Basketball and swimming include playable leagues. For exact coverage, evidence and limitations, read [Hostels and sports](HOSTELS-SPORT.md) or [open the field guide locally](http://127.0.0.1:4196/field-guide.html).
 
 Try these paths after starting the local server.
 

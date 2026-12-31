@@ -15,7 +15,7 @@ const run=async(b,phone)=>{
  assert.equal(await p.textContent('#gameTitle'),'Crocodile ride')
  const stats=await p.evaluate(async()=>{
   const {scene,canopyAudit,standAudit}=await import('./scene.js')
-  const {places}=await import('./places.js?v=3'),{allowed}=await import('./geo.js')
+  const {places}=await import('./places.js?v=4'),{allowed}=await import('./geo.js')
   const {inBuilding}=await import('./landmark-pins.js')
   window.pair=scene.getObjectByName('Boat House · crocodiles').children
   const sites=places.filter(q=>q.shape)

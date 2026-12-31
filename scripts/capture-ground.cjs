@@ -11,7 +11,7 @@ if(!dir||!process.env.BASE)throw Error('Set BASE to the local v7 site and supply
  await p.waitForSelector('#ui')
  const {bits,places}=await p.evaluate(async()=>{
   const {surface,span,left,top,db}=await import('./geo.js')
-  const {places}=await import('./places.js?v=3')
+  const {places}=await import('./places.js?v=4')
   let rows=[]
   for(let z=-1100;z<950;z++){
    let v=''

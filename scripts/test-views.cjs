@@ -17,7 +17,7 @@ const run=async(b,phone)=>{
  await snap('sky-approach')
  if(!phone){
   const stats=await p.evaluate(async()=>{
-   const {route,allowed,dist}=await import('./geo.js'),{places}=await import('./places.js?v=3')
+   const {route,allowed,dist}=await import('./geo.js'),{places}=await import('./places.js?v=4')
    const {inBuilding}=await import('./landmark-pins.js')
    const gate=places.find(p=>p.id==='gate'),sites=places.filter(q=>q.shape)
    const paths=sites.map(q=>{

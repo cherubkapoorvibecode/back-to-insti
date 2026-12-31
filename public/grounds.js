@@ -67,7 +67,7 @@ function basketball(id){
 }
 function lawnTennis(id){
  const {at:P,W,L,lineBox,stripe}=court(id)
- const n=Math.floor(L/16.4)
+ const n=3 // Three per bank per IIT Bombay Lawn Tennis.
  // Across the long dimension, using the mapped court bank as the limit.
  for(let k=0;k<n;k++){
   const v=(k-(n-1)/2)*L/n
@@ -230,7 +230,40 @@ function cricket(){
   stick(point(-.108,s*10.06,.756),point(.108,s*10.06,.756),.014,.014,0xe8d5a2,6)
  }
 }
+// Small hostel pitches are not regulation grounds. Preserve the outline
+// and fit one practice basket and two short cricket strips inside the yards.
+function hostelGames(){
+ const pos=(x,z,t)=>(u,v,y=.063)=>{
+  const a=x+u*cos(t)-v*sin(t),b=z+u*sin(t)+v*cos(t)
+  return [a,alt(a,b)+y,b]
+ }
+ for(const [x,z] of [[-279,-520],[-338,-552]]){
+  const P=pos(x,z,.109)
+  for(let i=-11;i<11;i++)quad(P(i,-1.42),P(i,1.42),P(i+1,1.42),P(i+1,-1.42),0xb3956b)
+  for(const s of [-1,1]){
+   for(const v of [-.1,0,.1])stick(P(s*10,v),P(s*10,v,.79),.021,.021,chalk)
+   stick(P(s*10,-.11,.793),P(s*10,.11,.793),.016,.016,chalk)
+   for(const j of [8.81,10])stick(P(s*j,-1.39,.084),P(s*j,1.39,.084),.039,.039,chalk)
+  }
+ }
+ const P=pos(-376.8,-552.35,.109)
+ for(const u of [-7,7])stick(P(u,-8),P(u,8),.044,.044,chalk)
+ for(const v of [-8,8])stick(P(-7,v),P(7,v),.044,.044,chalk)
+ for(const u of [-2.42,2.42])stick(P(u,-8),P(u,-2.2),.055,.055,chalk)
+ stick(P(-2.42,-2.2),P(2.42,-2.2),.05,.05,chalk)
+ stick(P(0,-8.41),P(0,-8.41,3.46),.104,.086,0x354343)
+ stick(P(0,-8.41,3.34),P(0,-6.86,3.32),.067,.057,0x354343)
+ box(...P(0,-6.86,2.89),1.82,1.05,.093,chalk,.109)
+ box(...P(0,-6.8,3.05),.67,.51,.052,0xb44827,.109)
+ box(...P(0,-6.75,3.09),.57,.43,.051,chalk,.109)
+ for(let j=0;j<20;j++){
+  const hoop=(a,r=.23,y=3.05)=>P(r*cos(a*PI/10),-6.48+r*sin(a*PI/10),y)
+  stick(hoop(j),hoop(j+1),.016,.016,0xc04421)
+  stick(hoop(j),hoop(j+3,.13,2.71),.007,.007,chalk)
+ }
+}
 export function grounds(){
+ hostelGames()
  cricket()
  for(let id of [723515096,723515095,1047600392])courtNet(id)
  courtNet(1047600394,true)

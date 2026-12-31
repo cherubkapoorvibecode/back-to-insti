@@ -3,12 +3,13 @@ import {rows,core,rise,steps,run,stairZ} from './h2-layout.js'
 import {furnish} from './h2-room.js'
 
 const lime=0xf1e2c7,stone=0xb2a189,pipe=0x594d42,metal=0x463f39,top=0xe8d9c2
-function wing(k,row){
+export function wing(k,row){
  const {section,b,tile,tube,post,shade,label}=k
  const {index,end,side,bays,width,wall,edge,front,aisle}=row
  const span=Math.abs(end)-core,mid=side*(core+span/2),depth=front-edge
- const ochre=index%2?0xddb9a2:0xecd0b5
- for(let f=0;f<3;f++){
+ const h=row.profile,levels=row.levels||3,modern=h?.floors>4
+ const ochre=modern?0xeee5cc:h?.id===5?0xe8b498:index%2?0xddb9a2:0xecd0b5
+ for(let f=0;f<levels;f++){
   section()
   const y=f*rise
   tile(mid,y-.18,edge+depth/2,span,.18,depth,0xb2a592)
@@ -26,7 +27,7 @@ function wing(k,row){
    b(endX,y,(wall+front)/2,.148,3.25,front-wall,top)
   for(const [j,bay] of bays.entries()){
    const {x,open,friends}=bay
-   const colour=[0x725846,0x8c7360,0x605648,0x746251][(j+f+index)%4]
+   const colour=modern?(j%4===0?h.trim:0x585d58):[0x725846,0x8c7360,0x605648,0x746251][(j+f+index)%4]
    const cx=x-side*(width/2-.12)
    b(cx,y,edge+.157,.235,3.26,.32,top)
    if(j%4===0){
@@ -53,6 +54,7 @@ function wing(k,row){
    for(let t=1;t<6;t++)b(x,y+.883+t*.202,front-.018,1.24,.021,.034,metal)
    if(open){
     furnish(k,row,x,y,false,index===0&&j===1)
+    if(h)label(x,y+2.506,wall-.14,.85,.192,PI,'Open','#245345','#fff5d8')
     b(x+.537,y,wall+.602,.055,2.28,.984,colour)
     b(x+.481,y+.964,wall+1,.071,.084,.067,metal)
    }else{
@@ -60,6 +62,13 @@ function wing(k,row){
     b(x,y+.051,wall-.079,.847,2.13,.045,friends?0xb96031:colour)
     b(x-.364,y+.95,wall-.123,.157,.048,.079,0xc4b69b)
     if(friends)label(x,y+1.62,wall-.114,.62,.186,PI,'Chai?','#382f2c','#ffd462')
+   }
+   if(h){
+    const tint=h.id===18?[0xdd6728,0xf0b229,0x617375][(f+j)%3]:h.trim
+    b(x,y+2.199,front+.07,width,.124,.32,tint)
+    if(modern&&j%2===0)b(cx,y,front,.32,3.42,.39,tint)
+    if(!j||h.forest||h.id===18)b(cx,y,edge+.333,.24,3.18,.09,tint)
+    b(x,y+.94,edge,width,.074,.28,h.trim)
    }
    if((j+f)%3===0){
     tube(x,y+2.53,wall-.161)
@@ -82,16 +91,16 @@ function wing(k,row){
   }
   b(end-side*.111,y,aisle,.196,1.07,2,stone)
  }
- b(mid,3*rise-.18,(front+edge)/2,span+.26,.2,depth+.22,top)
- b(mid,3*rise,front-.116,span,.39,.2,ochre)
+ b(mid,levels*rise-.18,(front+edge)/2,span+.26,.2,depth+.22,top)
+ b(mid,levels*rise,front-.116,span,.39,.2,ochre)
 }
 
-function stairs(k,i){
- const {b,tile,rod,label,tube}=k,z=stairZ(i)
- for(let f=0;f<=3;f++){
+export function stairs(k,i,offset=stairZ(i),levels=3,baseFloor=0){
+ const {b,tile,rod,label,tube}=k,z=offset
+ for(let f=baseFloor;f<=levels;f++){
   const y=f*rise
   tile(-1.3,y-.18,z+1.092,4.36,.18,2.184,0xaf9f89)
-  if(f===3)break
+  if(f===levels)break
   b(-3.368,y,z-2.362,.244,3.25,4.735,lime)
   b(-1.33,y,z-4.628,4.4,1.056,.181,stone)
   b(-1.33,y+2.73,z-4.628,4.4,.52,.181,lime)
@@ -100,11 +109,11 @@ function stairs(k,i){
    b(x,y,z-4.441,.206,3.292,.226,top)
    b(x,y,z-.135,.206,3.25,.23,top)
   }
-  if(f>0){
+  if(f>baseFloor){
    b(-1.31,y,z+2.124,4.38,1.032,.15,stone)
    b(-1.31,y+1.032,z+2.124,4.42,.069,.206,top)
   }
-  if(f<2){
+  if(f<levels-1){
    tile(-1.05,y+rise/2-.159,z-run-.817,3.853,.159,1.634,0xab9b89)
    for(const reversed of [false,true]){
     const x=reversed?-1.97:0,sign=reversed?-1:1,base=y+Number(reversed)*rise
@@ -122,7 +131,7 @@ function stairs(k,i){
   }
   tube(-1.04,y+2.9,z-4.507)
   b(.866,y+1.47,z-.011,.55,.59,.065,pipe)
-  label(.866,y+1.782,z+.032,.501,.563,0,['G','1','2'][f])
+  label(.866,y+1.782,z+.032,.501,.563,0,f<0?'B':f?String(f):'G')
  }
 }
 export function dorms(k){

@@ -1,3 +1,5 @@
+import {sportChoices} from './facilities.js'
+import {visitList} from './visit-list.js'
 // All cards use captures of this local scene. Menu facts stay with the place
 // records so the map, counter and directory share one source of truth.
 import {journey} from './day.js?v=10'
@@ -5,6 +7,7 @@ import {T,alt} from './geo.js'
 const $=s=>document.querySelector(s)
 const clean=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f’']/g,'')
 export function activities(places,stop,go,startRide,directions){
+ visitList(places,go,sportChoices)
  const dialog=$('#things'),all=$('#cafes'),picks=$('#activities'),spots=$('#spots'),query=$('#foodSearch')
  const foods=places.filter(q=>q.items?.length),get=id=>places.find(p=>p.id===id)
  const close=fn=>()=>{dialog.close();fn()}

@@ -1,4 +1,5 @@
-import {oat,angle} from './sports-layout.js'
+import {hallsAt} from './facilities.js'
+import {oat,angle,sprint} from './sports-layout.js'
 // The point on the map and the place to stand are distinct. The former
 // follows the reference pin, the latter has to lie on accessible ground.
 import {db,allowed,near,dist,cos,sin,TAU,surface} from './geo.js'
@@ -42,6 +43,7 @@ export function directory(add,places){
   const q=named('Hostel '+i)
   q.hostel=i;q.id='hostel'+i
   q.alias+=' hostel '+i+' h '+i+' hostel '+i+' canteen hostel '+i+' mess'+(i===17?' kings landing':'')
+  if(i===4)q.alias+=' hostel 20 h20 h 20 chellaram residences'
   if(i===9)q.alias+=' nawaabon ki basti nawabon ki basti'
   if(i===8)q.alias+=' woodland woodlanders'
   if(title)q.name+=' · '+title
@@ -56,8 +58,8 @@ export function directory(add,places){
  position(j,[-93,304],[-22,318])
  spot('padma','Padmavihar Guest House',[-73,245],[-69,306],'The tall block beyond the garden. The recessed window rows and blue vertical glazing follow a 2024 photograph.','padma vihar guest house guests')
  spot('van','Vanvihar Guest House',[-27,254],[-9,285],'Next to Padmavihar. The red porch roof and pale entrance follow the alumni photo. The approach angle is estimated.','van vihar guest house guests')
- const sac=named('SAC');sac.name='Old SAC';sac.id='sac';sac.alias+=' sports sac gymnasium';position(sac,[-138,-350],[-87,-340])
- sac.note='Old Students’ Activity Centre, by the SBI branch. The gym and internal courts are represented by their building.'
+ const sac=named('SAC');sac.name='Old SAC';sac.id='sac';sac.alias+=' sports sac gymnasium';position(sac,[-138,-350],[-156,-284])
+ sac.note='Old Students’ Activity Centre, by the SBI branch. Try the gym and bouldering tours from this approach.'
  const venue=spot('oat','Open Air Theatre',[-162.46,-336.0],oat(0,1.9),'Inside Old SAC, above the sports grounds. Come down the steps for a PAF rehearsal. The stage, rows and performers are a reconstruction.','oat open air theater old sac sports performing arts festival paf amphitheatre theatre')
  venue.yaw=angle
  spot('new-sac','New SAC',[-321,-209],[-302,-246],'South of Gymkhana near the Evergreen residences. The auditorium and table tennis hall are inside.','sports student activity centre new sac table tennis')
@@ -65,19 +67,21 @@ export function directory(add,places){
  spot('atm','SBI ATM · SAC',[-92,-367],[-70,-364],'Near the bank at Old SAC. The ATM pin comes from Campus Daily.','sbi cash machine state bank atm')
  position(get('gymkhana'),[-269,-289],[-298,-234])
  get('gymkhana').note='The mapped cricket oval sits between football and hockey, below the arched roof on the Hostel Road side. Follow a lap of the grass track. The sprint straight is by the football pitch.'
- let tq=named('Tennis Courts');tq.id='tennis';position(tq,[-130,-44],[-126,-73])
+ let tq=named('Tennis Courts');tq.id='tennis';position(tq,[-130,-44],[-116,-44])
  for(const [id,name,pin,stand,note] of [
   ['volleyball','Volleyball Courts · Old SAC',[-118,-328],[-92,-323],'Two outdoor courts at Old SAC. The east approach and the layout inside the mapped pitches are estimates.'],
   ['h3-field','H3 Football Ground',[-343,-522],[-324,-516],'The small football ground inside the H3 wings. Markings and goals are schematic.'],
   ['pool','New Swimming Pool',[-237,-420],[-232,-422],'Look southeast at the pool pair. The map pin is near the access side. Lane positions are illustrative.'],
-  ['badminton','Badminton Hall',[-262.1,-396.1],[-266,-340],'Between the pool and the indoor sports complex, opposite H2. The curved roof follows the Gymkhana project illustration. Exterior only.'],
+  ['badminton','Badminton Hall',[-262.1,-396.1],[-266,-340],'Between the pool and the indoor sports complex, opposite H2. The curved roof follows the Gymkhana project illustration. Go inside to explore the seven courts.'],
   ['indoor','Indoor Sports Complex',[-345,-397],[-323,-347],'Look north across the steps at the arched spans. The courts are inside.'],
-  ['football','Football Field',[-414,-301],[-374,-259],'West of the cricket oval, towards Hostel 5. The goals and markings are fitted to the pitch.'],
-  ['hockey','Hockey Ground',[-185,-208],[-159,-166],'The long axis follows the mapped ground east of cricket. Markings are schematic.'],
-  ['cricket','Cricket Ground',[-286,-284],[-267,-244],'The central oval follows the mapped ground. The pitch position is approximate.'],
+  ['football','Football Field',[-414,-301],[-406,-247],'West of the cricket oval, towards Hostel 5. The goals and markings are fitted to the pitch.'],
+  ['hockey','Hockey Ground',[-185,-208],[-198,-164],'The long axis follows the mapped ground east of cricket. Markings are schematic.'],
+  ['cricket','Cricket Ground',[-286,-284],[-279,-264],'The central oval follows the mapped ground. The pitch position is approximate.'],
   ['courts','Basketball Courts',[-252,-195],[-259,-171],'Two mapped courts east of New SAC. The hoops and markings are schematic.'],
-  ['squash','Squash Court',[-214,-94],[-207,-74],'The court is marked west of Convocation Hall. Its entrance is unverified.'],
-  ['west-tennis','Western Tennis Courts',[-232,-72],[-254,-51],'The western bank of courts is next to squash. Net and line spacing are estimates.']
+  ['squash','Squash · New SAC',[-315,-211],[-311,-238],'IIT Bombay Sports lists three courts at New SAC. This is a shared approach, the door is approximate.'],
+  ['sprint','100 m sprint straight',sprint(50),sprint(0),'Look along the synthetic straight beside the football ground. The alignment is estimated.'],
+  ['h2-yard','H2 cricket yard',[-278,-520],[-268,-510],'Practice wicket in the mapped H2 yard. The exact crease location is estimated.'],
+  ['west-tennis','Western Tennis Courts',[-232,-72],[-241,-61],'Three courts towards the Staff Hostel. Net and line spacing are estimates.']
  ])spot(id,name,pin,stand,note,'sports '+(id==='pool'?'swim pool aquatics':id==='indoor'?'indoor stadium':''))
  for(const [id,name,pin,stand] of [['h16','H16 Canteen',[-199,-636],[-183,-615]],['tansa-food','Tansa Canteen',[-507,-421],[-503,-418]]]){
   let q=spot(id,name,pin,stand,id==='h16'?'H16 has a documented night canteen. The stop uses the C Wing approach because the exact door is unknown.':'The map marks Shree Ganesh Snack Center near Tansa. The night menu is a tender sample.','food hostel '+(id==='h16'?'16':'tansa shree ganesh')+' canteen')
@@ -87,7 +91,18 @@ export function directory(add,places){
   const q=get(id);q.items=tender;q.credit=contract
   q.note=id==='h15'?'Open area near H15 A Wing. The serving point and current dishes are unverified.':'The mapped counter is near the H9 mess. The current dishes are unverified.'
  }
- get('h3-field').alias+=' hostel 3 football ground'
+ get('h3-field').alias+=' hostel 3 football ground badminton basketball volleyball cricket'
+ get('tennis').alias+=' upper courts'
+ get('west-tennis').alias+=' lower courts'
+ get('sprint').alias+=' athletics 100m'
+ for(const q of places){
+  const halls=hallsAt(q.id)
+  if(!halls.length)continue
+  q.tour=halls[0].id
+  q.alias+=' '+halls.map(f=>f.name+' '+f.caption+' '+f.sources).join(' ')
+  if(halls.length>1)q.note+=' Hall guide · '+halls.map(f=>f.name).join(', ')+'.'
+ }
+ get('sprint').yaw=Math.atan2(-.325,-.946)
  get('pool').yaw=Math.atan2(18,-25)
  get('courts').yaw=Math.atan2(-4,23)
  const pins={

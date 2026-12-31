@@ -18,7 +18,7 @@ async function run(browser,phone){
   await p.waitForFunction(()=>document.querySelector('#here span').textContent==='Open Air Theatre')
   await snap('oat')
   const data=await p.evaluate(async phone=>{
-   const {places}=await import('./places.js?v=3'),{route,dist,allowed,alt}=await import('./geo.js')
+   const {places}=await import('./places.js?v=4'),{route,dist,allowed,alt}=await import('./geo.js')
    const {lap,sprint,oat,oatHeight,local}=await import('./sports-layout.js')
    const {practiceAudit}=await import('./practice.js?v=3')
    const gate=places.find(q=>q.id==='gate')

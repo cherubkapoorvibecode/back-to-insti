@@ -3,7 +3,7 @@ const assert=require('node:assert/strict'),{chromium}=require('playwright')
 const base=process.env.BASE||'http://127.0.0.1:4196/'
 async function run(b,phone){
  const viewport=phone?{width:375,height:748}:{width:1040,height:650}
- const p=await b.newPage({viewport,hasTouch:phone,isMobile:phone,reducedMotion:'reduce'})
+ const p=await b.newPage({viewport,hasTouch:phone,isMobile:phone,reducedMotion:'no-preference'})
  const which=phone?'phone':'desktop',errors=[]
  const click=s=>phone?p.tap(s):p.click(s)
  const label=id=>p.textContent('#'+id)
@@ -39,6 +39,9 @@ async function run(b,phone){
   assert.notEqual(await label('gameExtra'),'Stop walk')
   await walk('h2Courtyard',/Courtyard/)
   await snap('court');await fit()
+  // Interrupt and finish a normal walk first. Then test the accessible
+  // mode independently, including stairs and room returns.
+  await p.emulateMedia({reducedMotion:'reduce'})
   await walk('h2Mess',/Mess/)
   await snap('mess');await fit()
   await walk('gameExtra',/Mess/)

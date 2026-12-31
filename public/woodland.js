@@ -51,6 +51,8 @@ leaves.onBeforeCompile=s=>{
   }
  `)
 }
+// Accepted once against the outdoor travel mask, before blocking trunks.
+export const supportedGroves=[]
 export const foliageAudit={groups:0,edges:0,extended:0,skipped:0,photo:0,beds:0,hill:0,road:0,vertices:0,excess:0,above:0}
 const tile=184
 function batch(scene,list){
@@ -254,6 +256,7 @@ export function addWoodland(scene){
   if(![0,-1].every(u=>[0,-1].every(v=>surface(x+u,z+v)===96))){
    foliageAudit.skipped++;continue
   }
+  supportedGroves.push([x,z,h,r])
   push([x,z,h,r,tint,0,id,index])
   // At an integer-metre crossing all four pixel centres are sqrt(.5)
   // metres away. Include their shared corner, never block paving.

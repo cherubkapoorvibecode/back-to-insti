@@ -34,7 +34,13 @@ export function furnish(k,row,x,y,social=false,detail=true){
  for(const s of [-1,1]){
   b(x+s*(u+.025),y,(front+wall)/2,.106,3.23,front-wall,cream)
   b(x+s*(u-.031),y,(front+wall)/2,.055,.135,front-wall,0x69594a)
-  const a=x+s*(u-.49),warm=(y>0)===(s>0),pink=warm?0xd46582:0x65b7d2
+  if(row.single&&s===1){
+   b(x+u-.28,y,bed,.43,1.93,.86,row.profile.trim)
+   for(let i=0;i<5;i++)b(x+u-.525,y+.405*i,bed,.09,.052,.85,wood)
+   for(let i=0;i<11;i++)b(x+u-.351,y+.064+Math.floor(i/6)*.405,bed-.31+i%6*.101,.354,.263+i%3*.051,.084,[iron,cream,wood][i%3])
+   continue
+  }
+  const a=x+s*(u-.49),warm=(row.profile?(row.profile.ways[0]+Math.round(y/rise))%2===0:y>0)===(s>0),pink=warm?0xd46582:0x65b7d2
   b(a,y+.33,bed,.906,.078,2.01,iron)
   b(a,y+.408,bed,.896,.14,1.98,pink)
   art('cot'+warm,a,y+.55,bed,.899,1.98,PI,g=>textile(g,false,warm),true,.5)
@@ -111,7 +117,17 @@ export function chaiRoom(ui,place){
  b(x,y+3.22,(front+wall)/2,width,.19,front-wall,cream)
  b(x,y,front,width,3.22,.2,cream);b(x,y,wall,width,3.22,.19,cream)
  b(x,y,wall+.13,1.04,2.31,.11,wood)
- furnish(k,row,x,y,true)
+ const home=place.id==='hostel2'?null:place.hostel
+ const seed=Number(home)||0
+ furnish(k,home?{...row,profile:{ways:[seed]}}:row,x,y,true)
+ if(home){
+  const ink=[0x35625b,0x6b4d38,0x345475,0x99614b][seed%4]
+  b(x,y+.22,front-.14,width-.14,.57,.04,ink)
+  for(const s of [-1,1]){
+   b(x+1.56*s,y+1.5,z+.25,.059,.62,.83,ink)
+   for(let i=0;i<4;i++)b(x+1.52*s,y+1.56+i*.103,z+.25,.032,.024,.473,cream)
+  }
+ }
  local.position.set(x,y+2.36,z-.71);local.intensity=6
  k.light(x,y+2.31,front-.61,0xffe7bc,3.93,5)
  const seats=[[.837,.245,-1.265],[-.837,.25,1.265],[0,1.037,0]]
@@ -121,7 +137,7 @@ export function chaiRoom(ui,place){
  shade(x,y,z,1.3,1.3);k.bake()
  const banter=['“One last chai before we sleep?”','“You said that two hours ago.”','“Sunrise on Civil terrace?”','“Only if you wake me up.”']
  let tea=false,chat=-1,time=0,yaw=PI,pitch=-.131
- ui.title('H2 · The Wild Ones');ui.stat('Gup with friends')
+ ui.title(place.id==='hostel2'?'H2 · The Wild Ones':place.name);ui.stat('Gup with friends')
  ui.primary('Share chai');ui.secondary('Talk');ui.hint('Drag to look around')
  return {scene,hostelId:place.id,carromBest:0,get visited(){return tea},
   down(){tea=!tea;ui.primary(tea?'Clear cups':'Share chai');ui.hint(tea?'“Who’s taking the last cup?”':'“Canteen again?”')},

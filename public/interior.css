@@ -1,0 +1,85 @@
+.innerGuide,.visitList{
+ color:#183b32;background:#fffcf3;border:0;border-radius:24px;width:min(31rem,94vw);
+ padding:clamp(17px,4vw,26px);max-height:90dvh;overscroll-behavior:contain;overflow:auto;text-align:left
+}
+:is(.innerGuide,.visitList)::backdrop{background:#0e2b26a8;backdrop-filter:blur(6px)}
+:is(.innerGuide,.visitList) h2{font-size:1.6rem;letter-spacing:-.04em;margin:4px 50px 16px 0}
+:is(.innerGuide,.visitList) p{margin:5px 0;font-size:.946rem;line-height:1.38}
+:is(.innerGuide,.visitList) .close{font-size:24px;line-height:1;position:absolute;right:15px;top:14px;width:42px;height:42px;padding:0}
+.innerGuide h3{font-size:1rem;margin:15px 0 7px}
+.innerGuide .siteShape{display:flex;align-items:center;gap:13px}
+.siteShape canvas{width:23%;border-radius:15px;background:#e8eedc}
+.innerGuide small{font-size:.82rem;color:#516459;display:block;margin:8px 0;line-height:1.42}
+.innerGrid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:15px}
+.floorList{display:flex;flex-wrap:wrap;gap:5px}
+.innerGuide button,.visitList button,.tourLinks button{min-width:42px;min-height:43px;border-radius:16px;background:#e9eddf;color:#15392d;padding:8px 10px;font-size:.93rem;line-height:1.2}
+.innerGuide [aria-current],.innerGrid button:first-child,.innerGuide button:hover,.visitList button:hover{color:#fff8e9;background:#1e554a}
+.innerGuide label{display:flex;gap:8px;align-items:center;font-size:.956rem;min-height:46px;cursor:pointer;margin-top:9px}
+.innerGuide input{accent-color:#265341;height:19px;width:19px}
+.innerGuide a,.visitList a{color:#1e5447;font-size:.89rem}
+.tourLinks{display:flex;gap:7px;margin:0 0 10px}
+.tourLinks button{flex:1;background:#214c40;color:#fffcea;font-weight:600}
+.tourLinks button:hover{background:#346055}
+.visitList section{margin:11px 0 18px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.visitList section button{text-align:left;min-height:65px;font-size:1rem;padding:11px 13px;font-weight:670;overflow-wrap:anywhere}
+.visitList section button small{display:block;margin-top:4px;font-size:.83rem;font-weight:480}
+.visitList h3{font-size:1.04rem;margin:12px 0}
+.visitList input{border:1px solid #809386;padding:10px;color:#153c32;background:white;border-radius:15px;font:inherit;width:100%;margin:0 0 12px}
+#session.indoors button{min-height:44px}
+#session.indoors #gameStat{letter-spacing:0}
+#session.indoors #gameHint{line-height:1.35}
+#session.indoors #sessionPath [data-direct]{font-size:14px;padding:10px 14px}
+#session.indoors #sessionPath{gap:6px}
+:focus-visible{outline:3px solid #2669ce;outline-offset:2px}
+#session button:focus-visible,.tourLinks button:focus-visible{outline:3px solid #ffca65;outline-offset:2px}
+@media(max-width:560px){
+ #session.indoors #sessionPath{top:86px;gap:4px}
+ #session.indoors #sessionPath :is(#wingAction,#sessionPlan,[data-direct]){padding:8px 10px;font-size:13px}
+ #session.indoors #gameStat{font-size:12px}
+ #session.indoors #gameTitle{font-size:14px}
+ #session.indoors #gamePlay{min-width:105px}
+ .siteShape canvas{width:24%}
+ .innerGuide .siteShape p{font-size:.861rem}
+}
+@media(max-height:515px) and (orientation:landscape){
+ #session.indoors #sessionPath{top:77px}
+ #session.indoors .game-bottom{flex-direction:row-reverse;justify-content:space-between;left:12px;right:12px;bottom:10px}
+ #session.indoors .game-buttons{flex-shrink:0}
+ #session.indoors #gameHint{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.001ms!important;transition-duration:.001ms!important}}
+#inside{background:#1c5a47;color:#fff9df}
+#panel .choices{flex-wrap:wrap}
+@media(max-width:560px){
+ #panel .choices{gap:5px}
+ #panel .choices button{flex:1;padding:12px 8px;min-height:43px;font-size:13px}
+}
+#look:focus{outline:0}
+.walkStatus{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#session button.insideMap{position:absolute;left:var(--pad);bottom:max(env(safe-area-inset-bottom),38px);padding:8px 8px 10px;background:#14382ff2;border:1px solid #b0c5b16b;color:#fff8db;border-radius:19px;display:grid;justify-items:center;gap:3px;font-size:12px}
+.insideMap canvas{width:114px;height:96px}
+@media(max-width:900px){
+ #session button.insideMap{bottom:144px;padding:5px;border-radius:14px}
+ .insideMap canvas{width:75px;height:64px}
+ .insideMap span{display:none}
+}
+@media(max-height:560px){#session button.insideMap{display:none}}
+/* The location line may wrap when the player reaches another room. */
+#session.indoors .game-top,#session.indoors #sessionPath{
+ position:relative;inset:auto;margin-inline:var(--pad)
+}
+#session.indoors .game-top{margin-top:max(18px,env(safe-area-inset-top))}
+#session.indoors #sessionPath{margin-top:9px}
+#session.indoors .game-top>div{min-width:0;overflow-wrap:anywhere}
+#session.indoors #activityReport{flex:none}
+@media(max-width:380px){
+ #session.indoors #sessionPath :is(#wingAction,#sessionPlan,[data-direct]){font-size:12px;padding:7px 8px}
+ #session.indoors .game-top{margin-inline:11px;margin-top:max(10px,env(safe-area-inset-top))}
+ #session.indoors #sessionPath{margin-inline:11px;max-width:calc(100% - 22px)}
+ #session.indoors #gameExit{padding:10px}
+ #session.indoors #gameStat{max-width:152px}
+}
+@media(max-height:515px) and (orientation:landscape){
+ #session.indoors .game-top{margin-top:10px}
+ #session.indoors .game-bottom{bottom:max(25px,env(safe-area-inset-bottom))}
+}

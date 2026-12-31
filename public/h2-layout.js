@@ -22,7 +22,7 @@ const inRect=(r,x,z)=>x>=r.l&&x<=r.r&&z>=r.n&&z<=r.s
 const flat=(x,z,r)=>r.floor*rise
 // The same connected convex patches serve free walking and assisted walks.
 // A connection requires matching heights, even where two floors overlap.
-export function plan(trees=[]){
+export function plan(trees=[],build){
  const surfaces=[]
  function add(l,n,r,s,floor,name,height=flat,row,bay){
   const patch={l,n,r,s,floor,name,height,row,bay,links:[]}
@@ -50,6 +50,8 @@ export function plan(trees=[]){
    if(s>z)add(a,z,b,s,f,name)
   }
  }
+ if(build)build(add,yard)
+ else{
  add(-1.04,-18,1.07,1,0,'Entrance')
  add(-.95,-5.62,11.6,-3.58,0,'Covered walk')
  add(-.8,-11.9,3.45,-10.4,0,'Garden gate')
@@ -83,6 +85,7 @@ export function plan(trees=[]){
     add(x-.39,wall+.8,x+.39,front-1.34,f,'Hostel room',flat,row,bay)
    }
   }
+ }
  }
  function at(x,z,h){
   return surfaces.find(r=>inRect(r,x,z)&&Math.abs(h-r.height(x,z,r))<.04)

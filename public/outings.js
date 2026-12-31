@@ -4,10 +4,11 @@ import {hoops,swim} from './sports.js?v=8'
 import {classroom} from './classroom.js?v=2'
 import {setWeather,weather} from './monsoon.js'
 import {carrom} from './carrom.js'
+import {hallVisit} from './hall-visit.js'
 import {h2} from './h2.js'
 import {chaiRoom} from './h2-room.js'
-import {hostel} from './hostel.js'
-import {hangout} from './hangout.js?v=5'
+import {residenceVisit} from './residence-visit.js'
+
 const $=s=>document.querySelector(s)
 const write=(id,s)=>{const el=$(id);if(el.textContent!==s)el.textContent=s}
 const ui={
@@ -79,6 +80,7 @@ export function outings(scene,places,leave,lakeLife){
  const play=$('#gamePlay'),extra=$('#gameExtra'),box=$('#session'),nearby=$('#localPlay')
  const start=(id,place,fixture,landing)=>{
   finish();kind=id;box.hidden=false;$('#ui').classList.add('playing')
+  $('#look').focus({preventScroll:true})
   duel=fixture
   box.classList.toggle('duel',!!duel)
   $('#matchBoard').hidden=!duel
@@ -92,14 +94,19 @@ export function outings(scene,places,leave,lakeLife){
    return
   }
   const wing=$('#wingAction')
+  if(id.startsWith('hall:')){
+   kind='hall'
+   game=hallVisit(ui,place,id.slice(5),next=>start('hall:'+next,place))
+   return
+  }
   if(id==='hostel'){
    wing.hidden=false
-   const walk=place.id==='hostel2'?h2:hostel
+   const walk=place.id==='hostel2'?h2:residenceVisit
    game=walk(ui,place,landing,point=>start('room',place,null,point))
    game.fresh=true
    return
   }
-  game=id==='classroom'?classroom(ui,place):id==='courts'?hoops(scene,ui,duel):id==='pool'?swim(scene,ui,duel):id==='room'?(place.id==='hostel2'?chaiRoom:hangout)(ui,place):id==='hill'?walkHill(places):terrace(id)
+  game=id==='classroom'?classroom(ui,place):id==='courts'?hoops(scene,ui,duel):id==='pool'?swim(scene,ui,duel):id==='room'?chaiRoom(ui,place):id==='hill'?walkHill(places):terrace(id)
   if(kind==='room'){
    match.offer(game)
    wing.hidden=false;wing.textContent=landing?'Back to corridor':'Explore hostel'
@@ -115,7 +122,7 @@ export function outings(scene,places,leave,lakeLife){
   if(kind==='room')match.offer(null)
   game?.destroy?.();$('#wingAction').hidden=true;$('#wingAction').onclick=null;game=null;pointer=null;kind='';box.hidden=true;$('#ui').classList.remove('playing')
  }
- const end=()=>{finish();leave()}
+ const end=()=>{finish();leave();(nearby.hidden?$('#explore'):nearby).focus({preventScroll:true})}
  const exit=()=>duel?duel.pause():end()
  $('#gameExit').onclick=exit
  play.onpointerdown=e=>{e.preventDefault();play.setPointerCapture(e.pointerId);game?.down()}
@@ -132,7 +139,7 @@ export function outings(scene,places,leave,lakeLife){
   if(!game)return false
   const down=e.type==='keydown',k=e.code
   if(game.key?.(k,down)){e.preventDefault();return true}
-  if((e.target===extra||e.target.matches('#sportLeague:focus-visible,#gameExit:focus-visible,[data-h2]:focus-visible'))&&(k==='Space'||k==='Enter'))return true
+  if((e.target.matches('#session button:focus-visible')&&e.target!==play||e.target===extra||e.target.matches('#sportLeague:focus-visible,#gameExit:focus-visible,[data-h2]:focus-visible'))&&(k==='Space'||k==='Enter'))return true
   if(e.repeat&&['Space','KeyW','KeyE'].includes(k))return true
   if(k==='Escape'&&down){e.preventDefault();exit()}
   else if(k==='Space'||k==='KeyW'){
@@ -152,15 +159,16 @@ export function outings(scene,places,leave,lakeLife){
   disabled=disabled||watching
   let best=Infinity,q=null
   for(const p of places){
-   if(!['courts','pool','hill','civil-eng','idc','classroom'].includes(p.id)&&!p.hostel)continue
+   if(!['courts','pool','hill','civil-eng','idc','classroom'].includes(p.id)&&!p.hostel&&!p.tour)continue
    const d=Math.min(dist([x,z],p.p),p.door?dist([x,z],p.door):Infinity,p.porch?dist([x,z],p.porch):Infinity)
    if(d<best&&d<(p.hostel?15:p.id==='courts'?44:26)){q=p;best=d}
   }
   local=q;nearby.hidden=disabled||!q
   if(q){
    nearby.dataset.hostel=q.hostel?q.id:''
-   nearby.textContent=q.hostel?'Enter '+(typeof q.hostel==='number'?'H'+q.hostel:q.name):({classroom:'Enter classroom',courts:'Shoot hoops',pool:'Enter pool',hill:'Walk to the lookout','civil-eng':'Civil terrace',idc:'IDC terrace'})[q.id]
-   nearby.onclick=()=>launch(local,local.hostel?'hostel':local.id)
+   const hall=q.tour&&q.id!=='pool'
+   nearby.textContent=hall?(q.id==='badminton'?'Enter hall':q.id==='squash'?'Enter squash':'Tour facilities'):q.hostel?'Enter '+(typeof q.hostel==='number'?'H'+q.hostel:q.name):({classroom:'Enter classroom',courts:'Shoot hoops',pool:'Enter pool',hill:'Walk to the lookout','civil-eng':'Civil terrace',idc:'IDC terrace'})[q.id]
+   nearby.onclick=()=>launch(local,hall?'hall:'+q.tour:local.hostel?'hostel':local.id)
   }
  }
  return {get paused(){return match.active},start,finish,end,keyboard,suggest,release:()=>game?.release?.(),get current(){return game},get type(){return kind}}
