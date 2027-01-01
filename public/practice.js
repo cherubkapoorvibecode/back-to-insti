@@ -30,7 +30,8 @@ export function training(){
   const {L}=court(id),n=Math.floor(L/16.4),v=n%2?0:-L/(2*n)
   group.push(pair(id,[[-10,v-1.36],[10,v+1.36]]))
  }
- const games=['football','hockey','basketball','basketball','volleyball','volleyball','volleyball','tennis','tennis']
+ group.push(pair(1047600392,[[-1,5],[1,-5]]))
+ const games=['football','hockey','basketball','basketball','volleyball','volleyball','badminton','tennis','tennis','volleyball']
  const passing=new Map()
  const lanes=[0,2.36,-1.18,1.18,0,-2.36,1.18,-1.18,2.36,0,-1.18,1.18,0,2.36,0,-2.36]
  const starts=[37,38,86,120,177,216,238,239,248,354,6,7,64,145,301,302]
@@ -77,7 +78,7 @@ export function training(){
   // A practice pass across each pitch. Players move with their passes.
   group.forEach((corners,g)=>{
    if(g===2&&player.shooting)return
-   const game=games[g],tennis=game==='tennis',basket=game==='basketball'
+   const game=games[g],tennis=game==='tennis',badminton=game==='badminton',basket=game==='basketball'
    if(basket){
     const {actors,ball,flight}=passingPlay(corners,clock+g*1.45)
     actors.forEach((pose,j)=>actor(310+10*g+j,corners[j],pose.heading,'sport',0,.07,1,pose))
@@ -89,22 +90,23 @@ export function training(){
     }
     return
    }
-   const q=clock/(g===0?2.82:tennis?1.36:2.12)+g*.423,u=q%1,i=Math.floor(q)%corners.length
+   const q=clock/(g===0?2.82:tennis?1.36:badminton?1.27:2.12)+g*.423,u=q%1,i=Math.floor(q)%corners.length
    const players=corners.map(([x,z],k)=>[x+.085*sin(clock*1.9+k),z+.081*cos(clock*1.85+k)])
    const end=(i+1)%players.length,a=players[i],b=players[end]
-   const contact=tennis?.87:g<=1?.43:.49,offset=contact/Math.hypot(a[0]-b[0],a[1]-b[1])
+   const contact=(tennis||badminton)?.87:g<=1?.43:.49,offset=contact/Math.hypot(a[0]-b[0],a[1]-b[1])
    const p=throwIn(offset+u*(1-2*offset),a,b)
    players.forEach((v,j)=>{
     const phase=j===i?u:j===end?1-u:1
     const reach=Math.max(0,1-4.5*phase)**2
-    actor(310+10*g+j,v,face(v,p),'sport',0,0,1,{game,reach})
+    actor(310+10*g+j,v,face(v,p),'sport',0,0,1,{game:badminton?'tennis':game,reach})
    })
    if(draw&&Number.isFinite(range(...p,136))){
-    const [x,z]=p,r=tennis?.044:g===1||g===6?.05:.115
+    const [x,z]=p,r=tennis?.044:g===1||badminton?.05:.115
     const h=tennis?(u<.76?.97*(1-u/.76)+1.43*sin(u*Math.PI/.76):.94*(u-.76)/.24)
-     :g>=4?1.68+1.86*sin(u*Math.PI):g===1?.018:.13*Math.abs(sin(u*Math.PI*2))
+     :badminton?1.18+2.48*sin(u*Math.PI):g>=4?1.68+1.86*sin(u*Math.PI):g===1?.018:.13*Math.abs(sin(u*Math.PI*2))
     pop.root(x,alt(x,z)+r+.055+h,z,q*9)
     pop.E(0,0,0,r,r,r,tennis?0xe8fc48:0xfff4d7)
+    if(badminton)pop.E(0,.066,0,.055,.071,.055,0xfffff4)
     if(g===0)for(let s of [-1,1])pop.E(s*.108,0,0,.018,.049,.049,0x313239)
    }
   })
@@ -154,7 +156,7 @@ export function training(){
   for(let k=0;k<3;k++)actor(86+k,[-317+k,-222.34+.36*k],.36,'sit',0,0)
   for(let k=0;k<3;k++)actor(90+k,[-378.07+k,-238.04+k*.34],.33,'sit',0,0)
   for(const s of [-1,1])for(let k=0;k<12;k++){
-   const row=(k*7)%9,u=s*(9+row*tread+.14),v=11.93+(k%4)*3.75+.14*k
+   const row=(k*5)%(rows-1),u=s*(9+row*tread+.14),v=11.93+(k%4)*3.75+.14*k
    actor(155+(s+1)*8+k,oat(u,v),angle-s*1.27,'sit',0,(1+row)*rise-.38)
   }
   // Rehearsal on the stage. Seats are placed on the leading lip of a riser.
@@ -167,7 +169,7 @@ export function training(){
    actor(201+k,[-383.2+d,-369.1+.0289*d+v],Math.PI+.32*sin(k*3.4+.19*clock),'sit',0,v>3.6?.18:.396)
   }
   let j=0
-  for(let [row,u,n] of [[1,-10,3],[2,4,2],[3,10,3],[5,-5,4],[6,6,2],[7,-9,3],[8,3,2]]){
+  for(let [row,u,n] of [[1,-10,3],[2,4,2],[3,10,3],[5,-5,4],[6,6,2],[4,-9,3],[4,3,2]]){
    for(let i=0;i<n;i++)actor(110+j++,oat(u+i*.78,.1+(row+1)*tread-.14),angle+.12*sin(i+t),'sit',0,(rows-row)*rise-.39)
   }
  }

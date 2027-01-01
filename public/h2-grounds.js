@@ -1,5 +1,6 @@
-import {T,PI,sin,cos,crowns,woodland,surface} from './geo.js'
+import {T,PI,sin,cos,visibleCrowns as crowns,woodland,surface} from './geo.js'
 import {projectTrees} from './h2-layout.js'
+import {porch,driveLength} from './h2-approach.js'
 
 // Use the campus renderer's four-pixel ground check, before it blocks trunks.
 export const trees=projectTrees([...crowns,...woodland.groups.filter(([x,z])=>
@@ -70,9 +71,17 @@ export function grounds(k){
  label(.004,2.516,-16.33,2.66,.481,0,'The Wild Ones','#383839','#fbd459')
  label(1.489,2.197,-3.117,.993,.313,0,'Mess  →')
  label(-1.52,1.996,-9.143,1.338,.333,0,'Courtyard  →')
- b(0,3.357,1.654,5.355,.201,3.26,0xd8c7aa)
- for(const s of [-1,1])b(2.245*s,0,1.36,.321,3.41,.328,0xdfccb0)
- b(0,.009,3,2.17,.936,.698,0x63483a)
- b(0,.943,3,2.31,.07,.816,0x493437)
+ porch(b)
+ // The distant drive is visible through the colonnade. At the entrance
+ // the camera switches to the campus itself, including the live street.
+ const length=driveLength-2.35
+ b(0,-.116,driveLength-length/2,6.2,.102,length,0xa39480)
+ b(0,-.109,driveLength-length/2,4.6,.102,length,0x656363)
+ b(0,-.109,driveLength,108,.108,8.2,0x77787a)
+ for(const side of [-1,1]){
+  b(3.78*side,-.08,18,.212,1.1,30,0xe6dac6)
+  b(3.78*side,1.02,18,.256,.071,30,0xb5a690)
+  b(3.68*side,-.065,driveLength-9,.48,1.785,.58,0xe6dac6)
+ }
  section();canopy(k)
 }

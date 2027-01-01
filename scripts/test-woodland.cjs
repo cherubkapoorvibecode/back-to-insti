@@ -30,7 +30,7 @@ const {chromium}=require('playwright')
  assert.equal(data.foliageAudit.skipped,0)
  assert.equal(data.foliageAudit.groups,data.nominalCount)
  assert.equal(data.footprintMismatch,0)
- assert.equal(data.doors,50)
+ assert.equal(data.doors,51)
  if(process.env.CAPTURE_DIR){
   fs.writeFileSync(process.env.CAPTURE_DIR+'/launch.json',JSON.stringify(data))
   await page.screenshot({path:process.env.CAPTURE_DIR+'/phone.jpg',quality:90})

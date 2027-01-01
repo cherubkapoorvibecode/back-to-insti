@@ -46,7 +46,7 @@ function lesson(){
 }
 
 export function classroom(ui,place){
- const room=place.room||classes[0]
+ const room=place.room||classes.find(r=>r.place===place.name)||classes[0]
  const {type,code,modelRows:rows,seats}=room,flatRoom=type==='LT'||type==='IC'
  const hall=type==='LA'||type==='LH',rise=flatRoom?0:hall?.197:.147
  const split=seats<=10?1:2,spacing=flatRoom?.75:.772

@@ -492,7 +492,6 @@ header .brand{letter-spacing:-.035em;white-space:nowrap}
 #dayStops .visited b:after{border-color:#398163}
 @media(max-width:730px){#dayStops li:not(:last-child) b:after{height:32px}}
 
-.creatorLink svg{width:17px;height:17px;stroke:#ffd57d;stroke-width:2;fill:none;flex-shrink:0}
 
 /* Keep the release point visible even when the bar crosses the target. */
 #gauge:has(#targetZone:not([hidden]))::after{content:"";position:absolute;top:0;bottom:0;left:clamp(0px,calc(var(--release,0%) - 2px),calc(100% - 4px));width:4px;background:white;box-shadow:0 0 0 1px #132c29,0 0 4px #112}

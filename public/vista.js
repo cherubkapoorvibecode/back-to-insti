@@ -1,6 +1,6 @@
 // Lightweight versions of the same mapped surroundings for the separate
 // interiors. local() is a rigid transform, never a random tree distributor.
-import {T,db,crowns,cos,sin,PI} from './geo.js'
+import {T,db,visibleCrowns as crowns,cos,sin,PI} from './geo.js'
 import {supportedGroves} from './woodland.js'
 import {lap,trackAngle,hallPoint} from './sports-layout.js'
 

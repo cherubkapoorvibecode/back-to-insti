@@ -1,3 +1,5 @@
+import {sacEntrance,stageDetails,sideAisle} from './sac-portal.js'
+import {approach} from './oat-entry.js'
 import {T,alt,db,block,barrier,canvas,texture,PI,cos,sin,TAU} from './geo.js'
 import {box,quad,stick} from './scene.js'
 import {hallAngle,hallPoint,angle,oat,lap,sprint,tread,rows,rise} from './sports-layout.js'
@@ -17,33 +19,27 @@ function stage(){
  }
  // Concrete tiers. Divide the long benches with intermediate stair treads.
  for(let k=0;k<rows;k++){
-  let h=(rows-k)*rise,v=.1+k*tread,U=9+(9-k)*tread
+  let h=(rows-k)*rise,v=.1+k*tread,U=9+(rows-1-k)*tread
   for(let s of [-1,1]){
    const col=k%3===0?0xc1ab98:k%3===1?0xb99f8a:0xb8a590
    for(let i=0;i<3;i++)B(s*(1.2+3.12+i*6.22),v+tread/2,-.16,6.208,tread,h+.16,col)
    B(s*10.52,v+tread-.012,h-.136,18.65,.042,.122,0x805547)
    B(s*10.52,v+tread-.01,h-.02,18.67,.05,.035,rim)
    // Short half-steps down the centre leave an unobstructed sightline.
-   B(s*.61,v+.258,-.05,1.22,.518,h+.05,stone)
-   B(s*.61,v+.773,-.05,1.22,.514,h-.125,0xb3a18c)
+   B(s*.61,v+tread*.25,-.05,1.22,tread/2,h+.05,stone)
+   B(s*.61,v+tread*.75,-.05,1.22,tread/2,h+.05-rise*.5,0xb3a18c)
    for(let i=0;i<5;i++)B(s*(U+tread/2),12.26+i*3.71,-.2,tread,3.695,h+.2,col)
    B(s*U,19.69,h-.17,.043,18.56,.136,0x915e49)
    B(s*U,19.69,h-.03,.052,18.56,.039,rim)
   }
  }
+ approach({P,B,rod,quad,barrier,oat})
+ sacEntrance({quad,barrier,box,stick,alt})
+ sideAisle({P,B,rod,quad,barrier,oat})
+ stageDetails({P,B,rod,quad})
  for(let s of [-1,1]){
-  // Access steps and narrow concrete ramps, inspired by the student
-  // accessibility survey. Run and landing dimensions are schematic.
-  for(let j=0;j<20;j++)B(2.59*s,-5.4+(j+.5)*.275,-.2,3.45,.275,.2+(j+1)*rise/2,stone)
-  for(let [u,w] of [[s*.454,.908],[4.655*s,.69]]){
-   quad(P(u-w/2,-5.4,.048),P(u+w/2,-5.4,.048),P(u+w/2,.1,3.53),P(u-w/2,.1,3.53),0xa09a8c)
-  }
-  B(s*12.4,-.055,-.14,14.8,.39,4.3,stone)
-  for(let k=0;k<10;k++)B(s*(5.72+1.48*k),-.27,1.77,1.461,.06,1.76,k%3?0x907868:0x7e685b)
-  B(s*12.4,-.055,4.16,14.8,.49,.11,rim)
-  barrier(oat(s*5,-.15),oat(s*19.93,-.15),.15)
-  for(let v=10.5;v<=29;v+=1.83)rod([s*19.16,v,3.4],[s*19.16,v,4.37])
-  for(let h of [3.89,4.39])rod([s*19.16,10.5,h],[s*19.16,29,h])
+  for(let v=10.5;v<=29;v+=1.83)rod([s*19.16,v,rows*rise-.08],[s*19.16,v,rows*rise+.9],.038,0x953c30)
+  for(let h of [rows*rise+.4,rows*rise+.9])rod([s*19.16,10.5,h],[s*19.16,29,h],.038,0x953c30)
  }
  // A fictional student PAF setup within the open court. Separate from
  // the permanent building. Hand-painted scenery, no concert recordings.

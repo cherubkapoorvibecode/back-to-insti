@@ -110,6 +110,9 @@ for X in range(-1,12):
  for Z in [-192,-193]:
   if 5<X<9:bed(X,Z,'library',2,.81)
 special=[[-29.5,-35.5,10.4,4.32,'hall'],[-255.8,-451.4,9.6,3.04,'hostel2'],[98,-.5,7.1,1.42,'92']]
+# Two visible arch-side trees and the left bank of the OAT flight.
+# Trunk positions are estimated. Every disc is independently checked.
+special.extend([(-183,-357,11.7,4.6,'sac-left'),(-190,-347,9.5,4.12,'sac-right'),(-175,-312,8.6,3.30,'oat')])
 extras=[]
 for A,T,display,R0,where in special:
  i,j=int(math.floor(T+.5))+1100,int(math.floor(A+.5))+1450

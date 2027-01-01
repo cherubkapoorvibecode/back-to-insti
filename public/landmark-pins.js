@@ -2,7 +2,7 @@
 // (including courtyards as exclusions) rather than at the roadside camera.
 const footprints={
  'Main Building':52511388,'Convocation Hall':52511756,'Central Library':723512524,
- 'V. M. Convention Centre':52663747,'Lecture Hall Complex':315477932,
+ 'V. M. Convention Centre':52663747,'Lecture Hall Complex':315477932,'Lecture Hall Complex 3':266456488,
  'IDC School of Design':52511405,'PC Saxena Auditorium':52640861,
  SJMSOM:52511383,KReSIT:52511386,'Computer Science':52511387,
  'Civil Engineering':315588849,'Electrical Engineering':315588033,

@@ -3,6 +3,7 @@
 import {alt,barrier,cos,sin,PI} from './geo.js'
 import {box,quad,stick} from './scene.js'
 import {board} from './walks.js'
+import {driveway as axis,driveYaw,driveLength,porch} from './h2-approach.js'
 
 function wall(x,z,a,y){
  const p=(u,v,h)=>[x+u*cos(a)-v*sin(a),y+h,z+u*sin(a)+v*cos(a)]
@@ -17,8 +18,7 @@ function wall(x,z,a,y){
 // Ashish Gupta, Hostel 2 gate and entrance (2005). The current porch is
 // aligned with the end of mapped drive 556314742, not the dormitory pin.
 export function wildOnes(){
- const a=Math.atan2(3.8,42.6)
- const axis=(v,u=0)=>[-261.1+v*sin(a)+u*cos(a),-439.6-v*cos(a)+u*sin(a)]
+ const a=driveYaw
  for(const [v,u,bearing,color] of [[17.3,2.75,-.27,0x662b24],[19.9,2.61,-.39,0x253e69],[22.5,2.55,-.41,0x232728]])
   twoWheeler(axis(v,u),a+bearing,color)
  const chalk=0xf7fcff,blue=0x1b5794,green=0x448576,stone=0xe6dac6
@@ -43,17 +43,18 @@ export function wildOnes(){
   }
   canopy.B(-.3,-.17,-.24,5.88,.26,3.96,0x365654)
   canopy.B(-.32,-.011,.06,1.88,.12,2.51,0x162827)
-  const pt=axis(45),{p,B,post,sign,stop}=wall(...pt,a,alt(...pt))
-  B(0,.2,-.34,5.7,5,.46,0xa29a90)
-  B(0,-1.9,-.34,5.75,.32,3.64,0x718374)
-  B(0,-1.69,0,5.68,.15,2.73,0x53614e)
-  // Noticeboard, counter, three fire extinguishers, ceiling fan and tubes.
-  B(-1.25,-1.54,.92,1.07,.08,.73,0x5a6055)
+  const pt=axis(driveLength),{p,B,post,sign,stop}=wall(...pt,a,alt(...pt))
+  porch((x,y,z,w,h,d,c)=>B(x,z,y,w,d,h,c))
+  // Sloping pavement underneath. Let the slab meet the driveway at grade.
+  B(0,.2,-.34,5.7,5,.31,0xa29a90)
+  // Keep the noticeboard and extinguishers on the side piers.
+  B(-2.04,-1.69,.92,1.07,.08,.73,0x5a6055)
   for(let j=0;j<3;j++){
-   B(-1.58+j*.305,-1.487,1.18-.05*j,.225,.024,.309,0xe9ddbd)
-   post(.63+j*.298,-1.4,1.01,1.54,.089,0xb23921)
-   post(.63+j*.298,-1.4,1.54,1.623,.047,0x252323)
-   B(.63+j*.298,-1.4,1.62,.167,.048,.033,0x232c32)
+   B(-2.37+j*.305,-1.639,1.18-.05*j,.225,.024,.309,0xe9ddbd)
+   const u=1.65+j*.278
+   post(u,-1.59,1.01,1.54,.089,0xb23921)
+   post(u,-1.59,1.54,1.623,.047,0x252323)
+   B(u,-1.59,1.62,.167,.048,.033,0x232c32)
   }
   post(0,.41,2.16,2.86,.019,0x342d28)
   post(0,.41,2.15,2.25,.096,0x453e34)
@@ -61,21 +62,16 @@ export function wildOnes(){
    const t=j*2*PI/3
    box(...p(.41*cos(t),.41+.41*sin(t),2.185),.75,.019,.11,0x393731,t+a)
   }
-  for(let side of [-1,1]){
-   B(1.31*side,-1.58,0,.137,.16,2.7,0x526258)
-   B(2.69*side,-.96,0,.23,1.85,2.95,0x627963)
-  }
-  B(0,.44,2.82,5.36,5.9,.39,0xd8d5c7)
-  // H2 council photos show a flat slab and a yellow-on-charcoal board.
-  for(const side of [-1,1])for(const v of [-1.34,3.05])B(side*2.38,v,-.24,.43,.432,3.64,stone)
-  B(0,3.05,2.83,5.42,.6,.468,stone)
-  B(0,3.05,3.31,5.55,.72,.101,0xa99576)
-  B(0,3.39,2.883,4.522,.063,.89,0xc79c47)
   sign(0,3.433,2.92,4.45,.822,'HOSTEL 2   ·   THE WILD ONES','#343237','#f9cb48')
-  for(let v of [-1,1,2.62])B(0,v,2.755,1.61,.16,.058,0xf8f6e6)
-  B(0,-.73,.1,1.92,.67,.88,0x504a42);B(0,-.73,.97,2.07,.78,.09,0x252526)
-  stop(-2.8,2.8,-1.9,.2);stop(-1,1,-.73,.32)
-  for(let s of [-1,1])stop(2.38*s,2.38*s,3.05,.21)
+  // A glimpse down the covered walk from campus. Limit the canopy to the
+  // porch approach, before the first tree in the exterior canopy layer.
+  B(0,-3.95,3.04,3.75,4.4,.13,0x4a667b)
+  for(const side of [-1,1]){
+   stop(2.38*side,2.38*side,3.05,.21)
+   stop(1.45*side,2.74*side,-1.84,.15)
+   stop(2.69*side,2.69*side,-.9,.16)
+   for(const v of [-3.23,-6.04])post(side*1.539,v,-.05,3.04,.072,stone)
+  }
  }
  for(const side of [-1,1]){
   const pt=axis(9,side*3.68),{p,B,post,stop}=wall(...pt,a,alt(...pt))

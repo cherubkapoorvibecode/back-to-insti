@@ -14,6 +14,7 @@
 <link rel="stylesheet" href="./league.css">
 <link rel="stylesheet" href="./interior.css">
 <link rel="stylesheet" href="./campus-life.css">
+<link rel="stylesheet" href="./stage-run.css">
 </head>
 <body>
 <svg style="display:none" xmlns="http://www.w3.org/2000/svg">
@@ -38,7 +39,19 @@
  <div class="dawnTitle"><span>IIT Bombay</span><h1>back to insti</h1></div>
  <div id="loading" role="status">Loading the campus map…</div>
 </div>
+<dialog id="backstage" class="campusDialog" aria-labelledby="stageTitle">
+<button id="closeStage" class="close" aria-label="Close">×</button>
+<small id="stageAt"></small><h2 id="stageTitle"></h2><p id="stageInfo"></p><div id="stageChoices"></div>
+</dialog>
 <div id="ui" hidden>
+<button hidden id="talkNearby" aria-haspopup="dialog"><svg><use href="#talk"/></svg><span></span> <kbd>Q</kbd></button>
+<section id="runBoard" aria-label="Steal the show" hidden>
+<div id="cueCard"><div><b id="stageCue"></b><small id="stageHelp"></small></div>
+<button id="stopRun" aria-label="Leave rehearsal"><svg><use href="#cross"/></svg></button></div>
+<div id="castClock"><b id="stageClock"></b><small id="stagePressure"></small><progress value="0" max="1" id="stageHeat" aria-label="Risk of a tag"></progress><button id="lookBack" aria-label="Hold to look back (B)">Look back</button></div>
+<div id="runButtons"><button id="stageTurn" aria-label="Face your next cue" title="Face your next cue (E)"><svg id="stageCompass" viewBox="0 0 24 24"><path d="M12 2 3 22l9-5 9 5Z" fill="currentColor"></path></svg></button><button id="runHold">Hold to run</button><button id="whistle">Whistle <span id="stageWhistles">1</span><kbd>Q</kbd></button></div>
+<span id="stageTarget" hidden></span>
+</section>
 <header>
 <div class="brand"><img src="./sun.svg?v=insti" width="40" alt=""><div>back to insti<small>IIT Bombay</small></div></div>
 <button class="pill" id="explore" aria-haspopup="dialog"><svg><use href="#cup"/></svg>Things to do</button>
@@ -168,12 +181,21 @@
 <button class="close" aria-label="Close directory">×</button>
 <h2 id="blockTitle"></h2><p id="blockIntro"></p><div id="blockChoices"></div>
 </dialog>
+<dialog id="walkList" class="campusDialog" aria-labelledby="walkTitle">
+<button class="close" id="closeWalks" aria-label="Close walks">×</button>
+<h2 id="walkTitle">Short walks</h2>
+<div id="walkChoices" role="group" aria-label="Choose a walk"></div>
+<ol id="walkPlaces"></ol>
+<p id="walkStatus" role="status"></p>
+<input id="walkLink" readonly hidden aria-label="Walk link">
+<footer><button id="walkBack">Full path</button><button id="copyWalk">Copy walk link</button></footer>
+</dialog>
 <dialog id="dayPlan"  aria-labelledby="dayTitle">
 <button class="close" aria-label="Close day plan"><svg><use href="#cross"/></svg></button>
 <small class="eyebrow" id="dayCount"></small><h2 id="dayTitle">Your campus path</h2>
 <div class="dayTrack"><div id="dayFill"></div></div>
 <div id="detours"><h3>While you’re here</h3><div id="nearIdeas"></div></div>
-<p>Pick any stop or follow the route.</p>
+<button id="openWalks" aria-haspopup="dialog">Short walks <span>First day · H2 · PAF</span><svg><use href="#arrow"/></svg></button>
 <div id="rideOption"><button id="gateRide"><svg><use href="#auto"/></svg>Ride from Main Gate to Gulmohar<svg><use href="#arrow"/></svg></button></div><ol id="dayStops"></ol><button id="resetDay">Start another day</button>
 </dialog>
 <dialog id="feedback" aria-label="Place feedback">
@@ -245,6 +267,7 @@
 </div>
 <button id="dayList"><svg><use href="#mapicon"/></svg> My campus path <svg><use href="#arrow"/></svg></button>
 <div class="tourLinks"><button id="visitHomes" aria-haspopup="dialog">Hostel walks</button><button id="visitSports" aria-haspopup="dialog">Sports facilities</button></div>
+<button id="tryScene" aria-haspopup="dialog"><strong>Steal the show</strong> <span>Chase at the OAT</span><svg><use href="#arrow"/></svg></button>
 <button id="openLeagues" aria-haspopup="dialog"><svg><use href="#leagueCup"/></svg><span>Inter-hostel leagues<small>Basketball · Swimming</small></span><svg><use href="#arrow"/></svg></button>
 <div id="tabRow"><button id="picks" aria-pressed="true">Experiences</button><button id="kitchens" aria-pressed="false">Food &amp; chai</button><button id="showCredits" aria-label="Music and credits">Credits</button></div>
 <section id="activities" aria-label="Experiences"></section>

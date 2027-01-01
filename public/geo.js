@@ -1,4 +1,4 @@
-import {hallFloor,courtCut,paintSport} from './sports-layout.js'
+import {hallFloor,courtCut,paintSport,sac} from './sports-layout.js'
 import {roadColour} from './road-materials.js'
 import * as T from './vendor/three.module.min.js'
 export {T}
@@ -46,11 +46,16 @@ for(let p of db.c){path(mc,p);fill(mc,'#e4e8d5');path(mk,p);fill(mk,'#600000');s
 for(let p of [...db.water,db.pond]){for(let c of [mk,lc,mc]){path(c,p);fill(c,c===mc?'#80b8c2':c===lc?'#5a8878':'#000')}}
 // Canopy height maxima are estimates of stands, not a tree inventory.
 export const [crowns,woodland,roadCanopy]=await Promise.all(['./canopy.json','./materials/woodland.json','./materials/road-canopy.json'].map(async url=>(await fetch(url)).json()))
+// The height raster records canopy, not surveyed trunk positions. These
+// two inferred stems land in Jalvihar pond and on the Café 92 footpath.
+// Keep raw indices stable for woodland.skirt and roadCanopy parent links.
+export const supportsStem=([x,z])=>!(x===-67&&z===342||x===90&&z===-2)
+export const visibleCrowns=crowns.filter(supportsStem)
 for(const [x,z,h,r] of woodland.groups){
  mc.beginPath();mc.arc(x,z,r*.94,0,TAU);fill(mc,'#357a443d')
  lc.beginPath();lc.arc(x,z,r*.92,0,TAU);fill(lc,'#26462036')
 }
-for(let [x,z,h,r] of crowns){
+for(let [x,z,h,r] of visibleCrowns){
  mc.beginPath();mc.arc(x,z,Math.min(r,h*.43),0,TAU);fill(mc,'#5c925039')
  lc.beginPath();lc.arc(x,z,Math.min(r,h*.51),0,TAU);fill(lc,'#33492947')
 }
@@ -111,6 +116,11 @@ for(let b of db.b)if(b[6]){path(mk,b[2]);for(let h of b[5]){mk.moveTo(...h[0]);f
 for(let p of [...db.water,db.pond]){path(mk,p);fill(mk,'#000')}
 // Water surfaces cannot be walked or driven across.
 for(const [kind,ring] of db.g)if(kind==='swimming_pool'){path(mk,ring);fill(mk,'#000');path(mc,ring);fill(mc,'#78bcc5')}
+// Do not paint ground foliage through the reconstructed cycle apron.
+const cycleStand=[sac(-1.6,-16.5),sac(6.55,-16.5),sac(6.55,-6.3),sac(-4.08,-6.3),sac(-4.08,-8.7),sac(-1.6,-10)]
+path(paving,cycleStand);fill(paving,'#635e58')
+area(cycleStand,'#635e58',null,'#712000')
+area([sac(-4.1,-6.52),sac(6.56,-6.52),sac(6.56,.95),sac(-4.1,.95)],null,null,'#712000')
 area(hallFloor,'#45453a','#978f84','#000')
 stroke(mc,hallFloor,'#827a6d',.75)
 const mask=mk.getImageData(0,0,span,span).data

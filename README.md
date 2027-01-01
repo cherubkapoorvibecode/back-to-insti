@@ -4,6 +4,12 @@ Take an auto down Main Gate Road, order chai and dosa at Gulmohar, or head strai
 
 ![A ride along the tree-lined approach to campus](public/references/walk-avenue.jpg)
 
+## Spend an evening at Old SAC
+
+[Enter through the right arch](http://127.0.0.1:4196/?place=sac) and follow the turns to the stage. [Meet Asha](http://127.0.0.1:4196/?place=oat) for a rehearsal chase, or choose one of ten quick matches under **Things to do → Sports facilities**. The H2 porch now connects to the campus driveway in both directions.
+
+Open the path to choose a short walk. Try [First day](http://127.0.0.1:4196/?walk=first-day), [H2 reunion](http://127.0.0.1:4196/?walk=wild-ones) or [A night at the OAT](http://127.0.0.1:4196/?walk=paf). See [controls, reference photos and testing notes](OLD-SAC.md).
+
 ## Explore together
 
 Press **G** outdoors or open **Things to do → Friends & chat**. Pick **Meet students** to walk or cycle with one of three fictional companions. In **Group chat**, start a group in one window, then use its code in a separate browser session on this computer. Suggest a meeting spot and either follow the route or jump there. Each player controls their own view.

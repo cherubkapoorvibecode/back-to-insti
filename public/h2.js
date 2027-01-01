@@ -1,4 +1,6 @@
-import {clamp,sin,cos,PI} from './geo.js'
+import {clamp,sin,cos,PI,allowed} from './geo.js'
+import {walkHeight} from './pavements.js'
+import {driveYaw,threshold,roadEdge,fromPorch} from './h2-approach.js'
 import {plan,rise,rows} from './h2-layout.js'
 import {kit} from './h2-kit.js'
 import {grounds,trees} from './h2-grounds.js'
@@ -15,6 +17,7 @@ export function h2(ui,place,resume,visit){
  const pocket=matchMedia('(pointer:coarse)').matches
  let {x,z,h,yaw,descending}=resume||{x:0,z:.77,h:0,yaw:0,descending:false}
  let patch=world.at(x,z,h),pitch=-.072,time=0,walking=false,path=[],goal='',look=0
+ let leaving=false,outdoors=false
  let sitting=false,chat=-1,seat=0,turn=0,aim=0
  const stairs=()=>patch.name==='Stairs'
  const friendsDoor=()=>Math.abs(x-friends)<.82&&Math.abs(z-east.aisle)<.69
@@ -22,18 +25,18 @@ export function h2(ui,place,resume,visit){
  const room=()=>patch.bay
  const lunch=['“You got the last roti?”','“We’ve got ten minutes till class.”','“Enough time for chai at Gulloo.”']
  const buttons=[]
- for(const [id,text] of [['mess','Mess'],['court','Courtyard'],['friends','Friends']]){
+ for(const [id,text] of [['mess','Mess'],['court','Courtyard'],['friends','Friends'],['road','To road']]){
   const el=document.createElement('button')
-  el.id='h2'+text;el.dataset.h2=id;el.textContent=text
+  el.id=id==='road'?'h2Road':'h2'+text;el.dataset.h2=id;el.textContent=text
   el.onclick=()=>{el.blur();route(id)}
   document.querySelector('#sessionPath').append(el);buttons.push(el)
  }
  ui.title('H2 · The Wild Ones')
  function update(){
-  const going=!!path.length,f=patch.floor
+  const going=!!path.length||leaving,f=patch.floor
   if(!stairs()&&f!==1)descending=f===2
   const place=patch.name
-  ui.stat(stairs()?'Stairs · '+Math.round(h/rise*18)+' / 36':floors[f]+' · '+place)
+  ui.stat(place==='Driveway'?'Hostel Road · '+Math.ceil(roadEdge-z)+' m':stairs()?'Stairs · '+Math.round(h/rise*18)+' / 36':floors[f]+' · '+place)
   ui.primary(sitting?'Stand up':'Hold to walk')
   ui.secondary(going?'Stop walk':sitting?'Talk':room()?'Step outside':friendsDoor()?'Join friends':
    place==='Mess'?(atSeat()?'Sit down':'Find a seat'):descending?'Go downstairs':'Go upstairs')
@@ -49,7 +52,7 @@ export function h2(ui,place,resume,visit){
    friendsDoor()?'Chai and carrom through the orange door':stairs()?'Turn at the landing':atSeat()?'Stay for lunch':
    pocket?'Hold to walk · Drag to turn':'WASD to walk · Drag or use arrows to turn')
  }
- function stop(){path=[];look=0}
+ function stop(){path=[];look=0;leaving=false}
  function route(id){
   stop();keys.clear();walking=false;sitting=false
   const f=patch.floor
@@ -57,6 +60,8 @@ export function h2(ui,place,resume,visit){
   const row=patch.row||near
   const closest=row.bays.filter(b=>b.open).sort((a,b)=>Math.abs(a.x-x)-Math.abs(b.x-x))[0]
   const dest={
+   // At the T junction, turn down Hostel Road rather than facing the hall.
+   road:[0,roadEdge,0,4.45-driveYaw,-.06,'Walking to Hostel Road'],
    study:[closest.x,row.wall+.881,f,PI,-.248,'Walking to a room'],
    outside:[room()?.x,row.aisle,f,row.side*PI/2,-.11,'Back to the verandah'],
    up:[5.48,near.aisle,Math.min(2,f+1),PI/2,-.085,'Walking upstairs'],
@@ -68,6 +73,7 @@ export function h2(ui,place,resume,visit){
   }[id]
   const [u,v,floor,angle,tilt,description]=dest
   path=world.route(patch,x,z,u,v,floor);turn=angle;aim=tilt;goal=description
+  leaving=id==='road'&&path.length>0
   if(matchMedia('(prefers-reduced-motion: reduce)').matches&&path.length){
    for(const [a,b] of path)if(!move(a,b,false))break
    patch=world.at(x,z,h)||patch
@@ -79,7 +85,7 @@ export function h2(ui,place,resume,visit){
   const dx=u-x,dz=v-z,n=Math.max(1,Math.ceil(Math.hypot(dx,dz)/.034))
   function set(a,b){
    const p=world.step(patch,a,b)
-   if(!p)return false
+   if(!p||b>=threshold&&!allowed(...fromPorch(a,b),.34))return false
    x=a;z=b;h=p.height(a,b,p);patch=p
    return true
   }
@@ -98,7 +104,17 @@ export function h2(ui,place,resume,visit){
  }
  short.onclick=()=>{short.blur();route(room()?'friends':'study')}
  update()
- return {scene,place,visited:false,
+ return {place,visited:false,
+  get scene(){return outdoors?null:scene},
+  get position(){return fromPorch(x,z)},
+  get heading(){return yaw+driveYaw},
+  get departed(){return z>=threshold&&(!leaving||(!path.length&&look<=0))},
+  get exitLanding(){
+   // Leave/Esc from the rooms takes the user just outside the same gate.
+   // Walking across the threshold preserves the exact position and view.
+   return {id:'hostel2',p:this.departed?this.position:fromPorch(0,threshold),
+    yaw:this.departed?this.heading:PI+driveYaw,tilt:this.departed?pitch:-.06}
+  },
   down(){stop();if(sitting){sitting=false;update();return}walking=true},
   up(){walking=false},
   release(){walking=false;keys.clear();stop();update()},
@@ -108,7 +124,7 @@ export function h2(ui,place,resume,visit){
    return true
   },
   extra(){
-   if(path.length)stop()
+   if(path.length||leaving)stop()
    else if(sitting)chat=(chat+1)%lunch.length
    else if(room())route('outside')
    else if(friendsDoor())return visit({x,z,h,yaw:PI/2,descending})
@@ -131,7 +147,15 @@ export function h2(ui,place,resume,visit){
      const done=delta>=d
      if(!move(done?u:x+(u-x)*delta/d,done?v:z+(v-z)*delta/d,false))stop()
     }
-   }else if(look>0){look-=dt;steer(turn,aim,dt)}
+   }else if(look>0){
+    // Keep the guided turn interruptible. Free walking retains the player's heading.
+    if(leaving){
+     const t=clamp(1-(look-dt)/.85,0,1)
+     yaw=PI+(turn-PI)*t*t*(3-2*t)
+     pitch+= (aim-pitch)*(1-Math.exp(-dt*6))
+    }else steer(turn,aim,dt)
+    look-=dt
+   }
    else if(!sitting){
     yaw+=(held('ArrowRight')-held('ArrowLeft'))*dt*2.26
     const f=+(walking||held('KeyW','ArrowUp'))-held('KeyS','ArrowDown'),s=held('KeyD')-held('KeyA')
@@ -139,6 +163,16 @@ export function h2(ui,place,resume,visit){
     if(f||s)move(x+(sin(yaw)*f+cos(yaw)*s)*step,z+(sin(yaw)*s-cos(yaw)*f)*step,true)
    }
    update()
+   // Facing out through the entrance uses the actual campus scene. The
+   // drive, gates, trees, moving traffic and grade are the same as outside.
+   const street=z>=2.55||z> -1.7&&Math.abs(x)<1.5&&cos(yaw)<-.05
+   if(street!==outdoors){outdoors=street;this.fresh=true}
+   if(outdoors){
+    const [u,v]=this.position
+    cam.position.set(u,walkHeight(u,v)+1.578,v)
+    cam.rotation.set(pitch,-this.heading,0,'YXZ')
+    return
+   }
    if(k.animate(time,x,z,h))this.fresh=true
    local.intensity=room()?4.6:patch.name==='Mess'?2.74:.41
    local.position.set(room()?room().x:x,h+2.65,room()?patch.row.front-2.1:z)

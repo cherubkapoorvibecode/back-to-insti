@@ -22,7 +22,7 @@ export function stops(add,places){
  food('shack','Chaayos at Shack',13873411104,[55,6],'Chai','The map places this tea stop between SOM and Main Building. Only tea is confirmed for this counter.','shack chai tea','OpenStreetMap identifies this counter as a tea café.')
  food('gg','GG Canteen',[166,45],[160,27],'','The second-floor canteen at the Girish Gaitonde Building. This outdoor stop uses the north approach.','gg canteen girish gaitonde')
  food('lhc','LHC Food Court',[175,136],[124,138],'','The food court is in the lecture hall atrium. Approach it from the western footpath.','lhc canteen chai tea dosa')
- food('shiru','Shiru Café',5107315432,[230,132],'Coffee|Tea|Juice','A first-floor café between lecture halls. The stop is on the covered walk.','shiru cafe chai coffee',guide)
+ food('shiru','Shiru Café',5107315432,[230,132],'Coffee|Tea|Juice','Shiru Café is on the first floor between L1 and L2. This stop marks the outdoor approach.','shiru cafe chai coffee',guide)
  food('quantum','Café Quantum',[358,-90],[347,-117],'Coffee','The fourth-floor café at the Rahul Bajaj Technology and Innovation Centre. This stop uses the building approach.','cafe quantum coffee rbtic',guide)
  food('ccd','Café Coffee Day',[349,-42],[345,-25],'','By Environmental Science and Engineering toward Market Gate. The exact door is unverified.','cafe coffee day ccd chai')
  food('des','DesCafé',[245,-157],[218,-145],'Tea|Coffee|Samosa|Vada pav','Near the vehicle design lab at IDC. This stop uses the IDC approach.','descafe design chai tea coffee',guide)

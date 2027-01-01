@@ -21,7 +21,7 @@
 .tourLinks button{flex:1;background:#214c40;color:#fffcea;font-weight:600}
 .tourLinks button:hover{background:#346055}
 .visitList section{margin:11px 0 18px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
-.visitList section button{text-align:left;min-height:65px;font-size:1rem;padding:11px 13px;font-weight:670;overflow-wrap:anywhere}
+.visitList section button{display:block;text-align:left;min-height:65px;font-size:1rem;padding:11px 13px;font-weight:670;overflow-wrap:anywhere}
 .visitList section button small{display:block;margin-top:4px;font-size:.83rem;font-weight:480}
 .visitList h3{font-size:1.04rem;margin:12px 0}
 .visitList input{border:1px solid #809386;padding:10px;color:#153c32;background:white;border-radius:15px;font:inherit;width:100%;margin:0 0 12px}

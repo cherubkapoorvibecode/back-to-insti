@@ -73,7 +73,9 @@ function paint(c,g,a,plate){
   if(p===cue)circle(c,x,y,4,'#fff8d9')
  }
 }
+let shared
 export function carrom(){
+ if(shared)return shared
  const box=$('#carrom'),board=$('#board'),ctx=board.getContext('2d'),power=$('#power')
  const message=$('#boardTurn'),shoot=$('#strike'),move=$('#slide')
  const open=$('#roomGame')
@@ -109,7 +111,7 @@ export function carrom(){
  function start(room){
   if(host!==room){host=room;reset()}
   plate??=wood();dirty=true
-  $('#carromHome').textContent=room.hostelId==='hostel2'?'H2 · The Wild Ones':'Hostel room'
+  $('#carromHome').textContent=room.site||(room.hostelId==='hostel2'?'H2 · The Wild Ones':'Hostel room')
   last=performance.now();box.showModal();box.scrollTop=0;runner=requestAnimationFrame(tick)
  }
  box.querySelector('.close').onclick=()=>box.close()
@@ -134,7 +136,7 @@ export function carrom(){
    a=Math.min(1.45,Math.max(-1.45,a+(e.key==='ArrowLeft'?-.014:.014)));dirty=true
   }
  }
- return {offer(room){
+ return shared={start,offer(room){
   if(!room)host=game=null
   open.hidden=!room;open.onclick=room?()=>start(room):null
  },get active(){return box.open}}

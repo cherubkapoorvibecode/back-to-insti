@@ -3,7 +3,7 @@
 import {crownLight} from './crown-light.js'
 import {surfaces} from './materials.js'
 import {branchShape,branchAudit,rootAt,connectFork} from './road-crowns.js'
-import {T,alt,surface,crowns,block,shade,woodland,roadCanopy,PI,TAU,cos,sin} from './geo.js'
+import {T,alt,surface,crowns,supportsStem,block,shade,woodland,roadCanopy,PI,TAU,cos,sin} from './geo.js'
 
 const atlas=await new T.TextureLoader().loadAsync('./materials/leaf-atlas.webp')
 atlas.colorSpace=T.SRGBColorSpace
@@ -252,6 +252,10 @@ function batch(scene,list){
 }
 export function addWoodland(scene){
  const tiles=new Map()
+ // A 1 m raster can differ at antialiased edges across browsers. A tree
+ // culled by the actual walk mask must take all of its branches with it.
+ const culled=new Set()
+ branchAudit.culledBoughs=0
  const push=(row,x=row[0],z=row[1])=>{
   const k=Math.floor(x/tile)*100+Math.floor(z/tile)
   if(!tiles.has(k))tiles.set(k,[])
@@ -259,6 +263,7 @@ export function addWoodland(scene){
  }
  for(const [index,[x,z,h,r,tint,id]] of woodland.groups.entries()){
   if(![0,-1].every(u=>[0,-1].every(v=>surface(x+u,z+v)===96))){
+   if(rootAt(crowns.length+index))culled.add(crowns.length+index)
    foliageAudit.skipped++;continue
   }
   supportedGroves.push([x,z,h,r])
@@ -271,7 +276,7 @@ export function addWoodland(scene){
   foliageAudit.groups++
  }
  for(const [i,r] of woodland.skirt.entries()){
-  if(!r)continue
+  if(!r||!supportsStem(crowns[i]))continue
   const [x,z,h,m,kind]=crowns[i]
   if(kind!=='cover'||r>m)throw Error('Canopy extent mismatch')
   push([x,z,h,r,11,1,i]);foliageAudit.extended++
@@ -304,11 +309,12 @@ export function addWoodland(scene){
   else foliageAudit.road++
  }
  for(const row of roadCanopy){
+  if(culled.has(row[0])){branchAudit.culledBoughs++;continue}
   const {X,Z}=rootAt(row[0])
   push([row[1],row[2],1,row[3],0,7,row],X,Z)
  }
  for(let list of tiles.values())batch(scene,list)
- if(branchAudit.attached!==branchAudit.parents||branchAudit.boughs!==roadCanopy.length||
+ if(branchAudit.attached+culled.size!==branchAudit.parents||branchAudit.boughs+branchAudit.culledBoughs!==roadCanopy.length||
     branchAudit.outside||branchAudit.low||branchAudit.high)throw Error('Road crown audit failed')
  if(foliageAudit.excess||foliageAudit.above)throw Error('Canopy outside supported bounds')
 }

@@ -12,7 +12,7 @@ export const classes=families.flatMap(([type,description,floors,count,rows,seats
   code:type+(type==='IC'?String(index+1):floor+'0'+(i+1)),
   type,description,floor,rows,seats,capacity:type==='IC'&&index===3?140:rows*seats,
   modelRows:type==='IC'&&index===3?14:rows,
-  place:type==='IC'?'SJMSOM':'Lecture Hall Complex'
+  place:type==='IC'?'SJMSOM':type==='LA'?'Lecture Hall Complex 3':'Lecture Hall Complex'
  }))))
 export function roomOf(code){
  const id=String(code).toUpperCase().replace(/[ -]/g,'')

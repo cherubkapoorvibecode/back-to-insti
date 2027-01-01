@@ -1,6 +1,7 @@
 // H2 in metres, looking north down the covered walk. Rounded limits from
 // way 52656554 in campus.json. The galleries, stair runs, rooms and paths
 // within the envelope are estimates. Local z decreases towards the rear.
+import {threshold,roadEdge} from './h2-approach.js'
 export const wings=[
  [[-43.3,17,23],[41.7,22,29.5]],
  [[-48.3,45.4,53.3],[45.1,49.5,57.4]],
@@ -53,6 +54,10 @@ export function plan(trees=[],build){
  if(build)build(add,yard)
  else{
  add(-1.04,-18,1.07,1,0,'Entrance')
+ add(-1.43,.81,1.43,threshold,0,'Porch')
+ // Only the assisted walk continues here. The live campus provides its
+ // elevation. Free walking switches to campus controls at the threshold.
+ add(-1.43,threshold,1.43,roadEdge,0,'Driveway')
  add(-.95,-5.62,11.6,-3.58,0,'Covered walk')
  add(-.8,-11.9,3.45,-10.4,0,'Garden gate')
  yard(2.21,-21.51,41,-8.23,0,'Courtyard')

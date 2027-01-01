@@ -1,7 +1,7 @@
 import {sportsHeight} from './sports-layout.js'
 // Left and right follow the OSM way direction (+z south). Surface estimates
 // only. Never change the route graph, barriers or carriageway width here.
-import {db,alt,dist,clamp,mix,surface,crowns,woodland} from './geo.js'
+import {db,alt,dist,clamp,mix,surface,visibleCrowns as crowns,woodland} from './geo.js'
 import {quad} from './scene.js'
 export const walkAudit={length:0,trimmed:0,tiles:0,sections:0,ways:[],openings:0}
 const grid=new Map(),bin=(x,z)=>Math.floor(x/4)*2048+Math.floor(z/4)

@@ -13,8 +13,6 @@ export function discover(places,stop,pos,enter,route,session,social){
   const room=roomOf(code)
   if(!room)return
   const door={...byName(room.place),room}
-  // The L3 footprint is east of the shared approach. Face it on exit.
-  if(room.type==='LA')door.yaw=Math.atan2(262-door.p[0],door.p[1]-132)
   enter(door,'lesson')
  }
  for(const r of classes)byName(r.place).alias+=' '+r.code+' '+r.code.replace(r.type,r.type+' ')

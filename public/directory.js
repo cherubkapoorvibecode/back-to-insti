@@ -1,5 +1,5 @@
 import {hallsAt} from './facilities.js'
-import {oat,angle,sprint} from './sports-layout.js'
+import {oat,angle,sprint,sac as portal,sacYaw} from './sports-layout.js'
 // The point on the map and the place to stand are distinct. The former
 // follows the reference pin, the latter has to lie on accessible ground.
 import {db,allowed,near,dist,cos,sin,TAU,surface} from './geo.js'
@@ -54,13 +54,16 @@ export function directory(add,places){
  }
  get('hostel14').note='Paired circular windows and stair bays follow a photo of H14. The wing and bay positions are estimates. H12–14 share a canteen.'
  const t=named('Tansa House');t.id='tansa';t.hostel='Tansa';t.alias+=' hostel tansa';position(t,[-551,-430],[-537,-423])
- const j=named('Jal Vihar');j.id='jal';j.name='Jalvihar Guest House';j.alias+=' jal vihar';j.note='Look across the pond towards the long white frontage. The portico follows historical photos. The April 2026 refurbishment is only partly documented.'
- position(j,[-93,304],[-22,318])
+ const j=named('Jal Vihar');j.id='jal';j.name='Jalvihar Guest House';j.alias+=' jal vihar';j.note='Follow the drive past the white guest house. The pond is on the lawn side, opposite Powai Lake. The April 2026 refurbishment is only partly documented.'
+ // The bend in guest-house lane 699526248 offers a dry approach. Keep
+ // the pin inside Jalvihar, and look along the frontage toward the lawn.
+ position(j,[-93,304],[-66.1,280.9])
+ j.yaw=Math.atan2(-83-j.p[0],j.p[1]-312)
  spot('padma','Padmavihar Guest House',[-73,245],[-69,306],'The tall block beyond the garden. The recessed window rows and blue vertical glazing follow a 2024 photograph.','padma vihar guest house guests')
  spot('van','Vanvihar Guest House',[-27,254],[-9,285],'Next to Padmavihar. The red porch roof and pale entrance follow the alumni photo. The approach angle is estimated.','van vihar guest house guests')
- const sac=named('SAC');sac.name='Old SAC';sac.id='sac';sac.alias+=' sports sac gymnasium';position(sac,[-138,-350],[-156,-284])
- sac.note='Old Students’ Activity Centre, by the SBI branch. Try the gym and bouldering tours from this approach.'
- const venue=spot('oat','Open Air Theatre',[-162.46,-336.0],oat(0,1.9),'Inside Old SAC, above the sports grounds. Come down the steps for a PAF rehearsal. The stage, rows and performers are a reconstruction.','oat open air theater old sac sports performing arts festival paf amphitheatre theatre')
+ const sac=named('SAC');sac.name='Old SAC';sac.id='sac';sac.alias+=' sports sac gymnasium';position(sac,[-138,-350],portal(2.92,-18.6));sac.yaw=sacYaw
+ sac.note='Old SAC · Walk through the right arch and turn right for the OAT stands. Gate position and connecting aisle are estimates.'
+ const venue=spot('oat','Open Air Theatre',[-162.46,-336.0],oat(0,-15.85),'OAT · Climb past the cycles to the centre aisle. Talk to Asha to join a PAF rehearsal. The stairs follow a campus photo. The approach is estimated.','oat open air theater old sac sports performing arts festival paf amphitheatre theatre')
  venue.yaw=angle
  spot('new-sac','New SAC',[-321,-209],[-302,-246],'South of Gymkhana near the Evergreen residences. The auditorium and table tennis hall are inside.','sports student activity centre new sac table tennis')
  spot('sbi','State Bank of India · SAC',[-103,-363],[-69,-353],'The branch is at Old SAC. The bank and its ATM have separate pins. The blue signs are game markers. The frontage is unverified.','sbi bank sac')

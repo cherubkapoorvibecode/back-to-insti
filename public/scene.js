@@ -2,7 +2,7 @@ import {homeIDs} from './neighbourhoods.js'
 import {reflectionInputs,registerWater} from './reflection.js'
 import {crownLight} from './crown-light.js'
 import {connectTrunk} from './road-crowns.js'
-import {T,db,alt,rand,rng,clamp,mix,pick,PI,TAU,sin,cos,canvas,texture,lc,shade,span,left,top,box2,corners,surface,crowns,woodland,roadCanopy,block,paving,trailDistance} from './geo.js'
+import {T,db,alt,rand,rng,clamp,mix,pick,PI,TAU,sin,cos,canvas,texture,lc,shade,span,left,top,box2,corners,surface,crowns,visibleCrowns,supportsStem,woodland,roadCanopy,block,paving,trailDistance} from './geo.js'
 import {reveal,installReveals} from './reveals.js'
 import {surfaces} from './materials.js'
 import {weather,shower} from './monsoon.js'
@@ -116,8 +116,12 @@ export function buildings(){
  let fl=(host||k===0)?3.06:k===2?3.15:3.8
  if(hall||[52511381,52511755,52511382,622519503].includes(id))continue
  if(isMB)fl=3.82
- // Heights checked against matched footprints in the ODbL comparison
- // layer. Use photo estimates for these wings only. Retain all floor counts.
+ // DSSE opening announcement (9 March 2026) gives six storeys. IITB's
+ // classroom list places LC001 through LC301 in the western LHC (G+3).
+ // Keep the source data intact. Heights are still estimates.
+ const sourceLevels=originalLevels
+ if(id===1522807789)l=6
+ if(id===315477932)l=4
  const observed=heightByFootprint[id]
  if(observed)fl=observed/l
  let vals=p.map(q=>alt(...q)),floor=isMB?alt(45,-90)+.06:Math.max(...vals)-.34,mn=Math.min(...vals)-.56,roof=floor+l*fl,base=pick([0xf5ecdb,0xfff3d9,0xdaddd5,0xdbd4c8,0xf6e5d2])
@@ -127,6 +131,15 @@ export function buildings(){
  if(k===4)base=0xfff9ea
  let tone=host?pick([0xb78766,0x838483,0xafa18d,0xb76443]):VM?0xab6948:pick([0xc9b599,0xbcb3a1,0xad795e,0xd2c6a9])
  let panels=host?(l>6?0:1):lib?7:VM?3:k===3?pick([1,2,7]):k===4?2:0
+ // A second, unnamed ring repeats the named ENELEK lab 315435070,
+ // vertex for vertex. Only the named shell should cast shadows and render.
+ // Consume the same atlas draws to preserve all downstream variation.
+ if(id===52656836){
+  corners(p,(a,b,A,B,L)=>{
+   if(L>=2.4)for(let i=0;i<Math.max(1,Math.round(L/3.6))*sourceLevels;i++)rand()
+  })
+  continue
+ }
  // White western hostel wings with blue reveals in the drone view.
  if([52511749,546401985,546401986,546415113,546415115,546415118].includes(id)){base=0xfafcff;tone=0xb5c3ce;panels=0}
  // Project Evergreen exterior in the construction reports. Estimated
@@ -202,7 +215,9 @@ export function buildings(){
  const tint=tower?(j<3?0xb0a48f:highBay?0xdcb389:base):home&&j===0?0xe1d8c7:base
  unit(q,s,floor+j*fl,fl,row,j===0&&host?0xd2cabe:tint,variant)
  if(!far&&!isMB)reveal(q,s,floor+j*fl,fl,row,outward,id,j)
- }}
+ }
+ if(!short)for(let skipped=l;skipped<sourceLevels;skipped++)rand()
+ }
  })
  }
  }
@@ -305,7 +320,7 @@ function headroom(){
   draw(red,x-h*.7*(80-63*k)/(93-36*k),z-h*.7*(29-112*k)/(93-36*k),r*1.34)
   draw(bark,x,z,Math.min(.42+h*.126,r))
  }
- for(const [x,z,h,r] of crowns)cover(x,z,h,Math.min(h*.59,r))
+ for(const [x,z,h,r] of visibleCrowns)cover(x,z,h,Math.min(h*.59,r))
  for(const [x,z,h,r] of woodland.groups)cover(x,z,h,r)
  for(const [x,z,h,r] of woodland.photos)cover(x,z,h,r)
  for(const [,x,z,r] of roadCanopy){
@@ -661,7 +676,13 @@ const scrub=(()=>{
 })()
 // Each rendered object must have a raw-height record.
 export function landscape(){
- for(const [x,z,h,r,kind,source] of crowns){
+ for(const [index,[x,z,h,r,kind,source]] of crowns.entries()){
+  if(!supportsStem(crowns[index])){
+   // The omitted cover tree consumed six shape choices and four limb
+   // elevations. The spreading crown used no random numbers.
+   if(kind==='cover')for(let j=0;j<10;j++)rand()
+   continue
+  }
   if(!(source>=5 && r>=1.1 && h>0))throw Error('Unsupported canopy point')
   planting=new Map()
   if(kind==='gate-crown')gateCrown(x,z,h)
@@ -687,7 +708,7 @@ export function landscape(){
     canopyAudit.maxExcess=Math.max(canopyAudit.maxExcess,Math.hypot(Math.fround(g.p[i])-x,Math.fround(g.p[i+2])-z)-r)
    }
   }
-  if(trunkAxis)connectTrunk(canopyAudit.count,trunkAxis,scale)
+  if(trunkAxis)connectTrunk(index,trunkAxis,scale)
   trunkAxis=null;planting=null
   ++canopyAudit.count
   shade(x,z,Math.min(r,h*.49),.42)

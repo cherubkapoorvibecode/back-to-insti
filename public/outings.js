@@ -6,6 +6,7 @@ import {setWeather,weather} from './monsoon.js'
 import {carrom} from './carrom.js'
 import {hallVisit} from './hall-visit.js'
 import {h2} from './h2.js'
+import {roomOf} from './teaching.js'
 import {chaiRoom} from './h2-room.js'
 import {residenceVisit} from './residence-visit.js'
 
@@ -125,7 +126,7 @@ export function outings(scene,places,leave,lakeLife){
   if(kind==='room')match.offer(null)
   game?.destroy?.();$('#wingAction').hidden=true;$('#wingAction').onclick=null;game=null;pointer=null;kind='';box.hidden=true;$('#ui').classList.remove('playing')
  }
- const end=()=>{finish();leave();(nearby.hidden?$('#explore'):nearby).focus({preventScroll:true})}
+ const end=()=>{const landing=game?.exitLanding;finish();leave(landing);(nearby.hidden?$('#explore'):nearby).focus({preventScroll:true})}
  const exit=()=>duel?duel.pause():end()
  $('#gameExit').onclick=exit
  play.onpointerdown=e=>{e.preventDefault();play.setPointerCapture(e.pointerId);game?.down()}
@@ -162,7 +163,7 @@ export function outings(scene,places,leave,lakeLife){
   disabled=disabled||watching
   let best=Infinity,q=null
   for(const p of places){
-   if(!['courts','pool','hill','civil-eng','idc','classroom'].includes(p.id)&&!p.hostel&&!p.tour)continue
+   if(!['courts','pool','hill','civil-eng','idc','classroom','lhc3'].includes(p.id)&&!p.hostel&&!p.tour)continue
    const d=Math.min(dist([x,z],p.p),p.door?dist([x,z],p.door):Infinity,p.porch?dist([x,z],p.porch):Infinity)
    if(d<best&&d<(p.hostel?15:p.id==='courts'?44:26)){q=p;best=d}
   }
@@ -170,8 +171,8 @@ export function outings(scene,places,leave,lakeLife){
   if(q){
    nearby.dataset.hostel=q.hostel?q.id:''
    const hall=q.tour&&q.id!=='pool'
-   nearby.textContent=hall?(q.id==='badminton'?'Enter hall':q.id==='squash'?'Enter squash':'Tour facilities'):q.hostel?'Enter '+(typeof q.hostel==='number'?'H'+q.hostel:q.name):({classroom:'Enter classroom',courts:'Shoot hoops',pool:'Enter pool',hill:'Walk to the lookout','civil-eng':'Civil terrace',idc:'IDC terrace'})[q.id]
-   nearby.onclick=()=>launch(local,hall?'hall:'+q.tour:local.hostel?'hostel':local.id)
+   nearby.textContent=hall?(q.id==='badminton'?'Enter hall':q.id==='squash'?'Enter squash':'Tour facilities'):q.hostel?'Enter '+(typeof q.hostel==='number'?'H'+q.hostel:q.name):({lhc3:'Enter LA001',classroom:'Enter classroom',courts:'Shoot hoops',pool:'Enter pool',hill:'Walk to the lookout','civil-eng':'Civil terrace',idc:'IDC terrace'})[q.id]
+   nearby.onclick=()=>q.id==='lhc3'?launch({...q,room:roomOf('LA001')},'classroom'):launch(local,hall?'hall:'+q.tour:local.hostel?'hostel':local.id)
   }
  }
  return {get paused(){return match.active},start,finish,end,keyboard,suggest,release:()=>game?.release?.(),get current(){return game},get type(){return kind}}

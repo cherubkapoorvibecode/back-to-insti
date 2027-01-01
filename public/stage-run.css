@@ -1,0 +1,53 @@
+#talkNearby,#stageTarget{position:absolute;transform:translate(-50%,-100%);background:#fffbee;color:#143b32;padding:9px 15px;border-radius:18px;box-shadow:0 3px 20px #16180f42;font-weight:650;white-space:nowrap;z-index:2}
+#talkNearby:after,#stageTarget:after{content:'';position:absolute;bottom:-5px;left:calc(50% - 6px);width:12px;height:12px;background:inherit;transform:rotate(45deg)}
+#talkNearby:hover{background:#ffcb69}
+#stageTarget{background:#ffce68;font-size:13px}
+#backstage{width:min(415px,93vw);max-height:91dvh;margin:auto;border:0;border-radius:24px;background:#fffcf3;color:#13372b;padding:27px;overflow:auto;overscroll-behavior:contain}
+#backstage::backdrop{background:#08181073;backdrop-filter:blur(3px)}
+#backstage #closeStage{position:absolute;top:14px;right:14px;font-size:24px;width:35px;height:35px;background:#e9eadf;box-shadow:none}
+#backstage h2{font-size:30px;margin-top:13px}
+#backstage small{font-weight:600;color:#7d5223}
+#backstage p{font-size:16px;line-height:1.47;margin:10px 0 19px}
+#stageChoices{display:grid;gap:7px}
+#stageChoices button,#runButtons button{border-radius:28px;font-weight:650;padding:11px 15px;background:#e4e8dd;text-align:center;min-height:44px}
+#stageChoices button:first-child{background:#144837;color:white}
+#stageChoices button:last-child{background:none}
+#stageChoices button:hover{background:#f8cd72;color:#172f23}
+#tryScene{background:#1a3d34;color:white;border-radius:14px;width:100%;padding:14px 16px;margin:2px 0 10px;gap:9px;justify-content:flex-start;text-align:left}
+#tryScene span{flex:1;color:#ffdd98;font-size:14px}
+#tryScene:hover{background:#225745}
+#ui.rehearsing>:not(#runBoard,#stick){display:none!important}
+#runBoard{position:absolute;inset:0;color:#fffdf2;--edge:max(18px,env(safe-area-inset-top));pointer-events:none}
+#cueCard,#castClock{display:flex;align-items:center;position:absolute;top:var(--edge);border-radius:18px;padding:14px 16px;background:#132e27ef;border:1px solid #fff4;box-shadow:0 6px 20px #2020152b}
+#cueCard{left:var(--edge);max-width:min(318px,100vw - 160px);gap:12px}
+#cueCard b{display:block;font-size:19px;letter-spacing:-.03em}
+#cueCard small,#castClock small{display:block;color:#ffe2aa;line-height:1.35;margin-top:4px;font-size:13px}
+#runBoard #stopRun{background:#ffffff19;color:white;flex:0 0 34px;height:34px;border-radius:50%}
+#castClock{right:var(--edge);width:107px;flex-direction:column;align-items:start;font-variant-numeric:tabular-nums}
+#castClock b{font-size:22px;line-height:1}
+#castClock b:after{content:' s';font-size:13px}
+#stageHeat{appearance:none;width:100%;height:5px;border:none;margin-top:6px;background:#ffffff35}
+#stageHeat::-webkit-progress-bar{background:#ffffff35}
+#stageHeat::-webkit-progress-value{background:#ff8e45}
+#runButtons{display:flex;align-items:center;gap:8px;position:absolute;bottom:max(21px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:max-content}
+#runButtons button{color:#173027;background:#fffdf3;box-shadow:0 2px 12px #0003}
+#runButtons #runHold{background:#ffcb69;touch-action:none}
+#runButtons #runHold:active{background:#f09f34}
+#runButtons button:disabled{opacity:.65}
+#stageWhistles{background:#153d32;color:white;border-radius:12px;width:20px;line-height:20px;font-size:13px}
+#stageCompass{width:19px;height:19px}
+@media(max-width:580px),(max-height:520px){
+ #runBoard{--edge:10px}
+ #runButtons button{font-size:14px;padding:9px 12px}
+ #cueCard,#castClock{padding:11px}
+ #castClock{width:93px}
+ #cueCard{max-width:calc(100vw - 125px);gap:7px}
+ #cueCard b{font-size:16px}
+ #cueCard small{font-size:12px}
+ #talkNearby kbd,#runButtons kbd{display:none}
+ #tryScene{flex-wrap:wrap}
+}
+@media(max-height:475px){#cueCard small{display:none}#runButtons{bottom:10px}}
+
+#runBoard #lookBack{pointer-events:auto;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;color:white;background:#ffffff19;align-self:stretch;font:inherit;font-weight:600;border-radius:10px;margin:9px -5px -5px;padding:9px 3px;font-size:13px;white-space:nowrap}
+#lookBack:active,#runBoard #lookBack:hover{background:#fff3}

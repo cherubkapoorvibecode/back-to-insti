@@ -28,7 +28,7 @@ add('Hostels 12–14',-999,-340,-1040,-339,'The western hostels fan out above th
 add('Convocation Hall',1.34,-38.31,-43,-16.4,'Climb the short approach from Main Gate Road. The folded porch faces northeast, with the tennis courts beyond the west side.','convo convocation hill',0)
 add('Central Library',5,-180,6,-225,'Pause at the north arm of the corridor. The library is just across the path, on its north side.','lib')
 add('V. M. Convention Centre',221,-70,264,-60,'The Victor Menezes Convention Centre sits east of the covered corridor. Go south for the lecture halls.','vmcc victor')
-add('Lecture Hall Complex',233.5,138,175,145,'Look west toward the lecture halls. Continue south to the end of the covered walkway.','lhc lectures')
+add('Lecture Hall Complex',233.5,138,175,145,'L1 and L2 are west of Infinity Corridor. L3 is across the walkway to the east.','lhc lectures l1 l2 lecture hall complex 1 lecture hall complex 2')
 add('Gulmohar',42,239,17,242,'This is a useful halfway stop from Main Gate. Go north for the academic core or west toward the guest houses.','gulmohur cafe gulmohar')
 add('Hostel Road',-320,-440,-180,-448,'The sports grounds are on the south side of this road. Look north for the older hostel courtyards.','hostels 1 2 3')
 add('Lakeside Road',-300,65,-342,95,'The smaller branch leads to the boathouse. Stay on Lakeside Road for the guest house precinct.','lake road')
@@ -68,6 +68,10 @@ add('Tennis Courts',-138,-78,-135,-43,'The courts sit between the grounds and th
 stops(add,places)
 directory(add,places)
 addHomes(add,places)
+// Append the new stop so existing place indices and links remain stable.
+// Approach from OSM 1523365794. Pin inside the separate eastern footprint.
+add('Lecture Hall Complex 3',236.8,135.25,262,132,'L3 is east of Infinity Corridor near Chemical Engineering. Look for LA001 and LA002 on the ground floor, LA201 and LA202 on the second.','lhc 3 lhc3 l3 large lecture halls auditorium la-001 la-002 la-201 la-202',0)
+Object.assign(places.at(-1),{id:'lhc3',pin:[262,132],yaw:-.16})
 for(const [name,id,alias] of [['Lecture Hall Complex','classroom','classroom class lecture hall back bench'],['Civil Engineering','civil-eng','Civil terrace rooftop'],['IDC School of Design','idc','IDC terrace design building rooftop']]){
  const q=places.find(p=>p.name===name)
  q.id=id;q.alias+=' '+alias

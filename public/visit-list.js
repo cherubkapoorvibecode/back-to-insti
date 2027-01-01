@@ -1,11 +1,14 @@
+import {quickMatches} from './sports-play.js'
 import {residences} from './residences.js'
 export function visitList(places,go,sports=[]){
  const $=s=>document.querySelector(s),box=$('#visitList'),list=$('#visitChoices'),q=$('#visitFilter')
+ const games=quickMatches(box,list,places,go)
  let mode
  function paint(){
   const term=q.value.trim().toLowerCase()
+  const playable=games(term,mode==='sports')
   list.replaceChildren()
-  const options=mode==='home'?residences.map(h=>[h.slug,h.code,h.id==='Tansa'?'Tansa House':places.find(p=>p.id===h.slug).name.split(' · ')[1]||h.club,'hostel',[h.training,h.club,h.id===1?'badminton':''].join(' ')]):sports
+  const options=mode==='home'?residences.map(h=>[h.slug,h.code,h.id==='Tansa'?'Tansa House':places.find(p=>p.id===h.slug).name.split(' · ')[1]||h.club,'hostel',[h.training,h.club,h.id===1?'badminton':h.id===3?'badminton volleyball':h.id===16?'carrom table tennis':''].join(' ')]):sports
   // For a shared site, rank the requested activity above a building
   // whose description only mentions it. Never mutate the original order.
   const rank=([,name,small])=>{
@@ -25,7 +28,7 @@ export function visitList(places,go,sports=[]){
    btn.onclick=()=>{box.close();go(spot,action)}
    list.append(btn)
   }
-  if(!list.children.length)list.textContent='No matches. Try another name.'
+  if(!list.children.length&&!playable)list.textContent='No matches. Try another name.'
  }
  const open=id=>{
   mode=id;$('#things').close();q.value=''

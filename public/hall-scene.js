@@ -1,3 +1,4 @@
+import {carromBoard} from './carrom-prop.js'
 import {district} from './vista.js'
 // Sport-specific observations and confidence notes live in facilities.js.
 // All fittings here are original, in metres. The photos are references only.
@@ -313,11 +314,7 @@ function buildTraining(k,f,{stop,point,ball,box,line,arc,seats,actors}){
     b(i*.174,.845,2,.023,.023,1.32,ash)
     for(const z of [-.255,0,.255])b(i*.174,.77,z+2,.042,.177,.089,i%2?blue:red)
    }
-   if(x>0){
-    b(x,.768,2,.89,.018,.89,0xf6d293)
-    for(let i=0;i<12;i++)post(x+.097*cos(i*PI/6),.788,2+.097*sin(i*PI/6),.021,.015,i%2?steel:paper)
-    for(const s of [-1,1])for(const j of [-1,1])post(x+s*.389,.79,2+j*.389,.034,.01,steel)
-   }
+   if(x>0)carromBoard(k,x,.768,2)
    stop(x,2,a,1)
    point(x<0?'Chess':x?'Carrom':'Foosball',x,3.36,0,-.477)
   }

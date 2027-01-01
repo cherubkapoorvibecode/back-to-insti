@@ -1,7 +1,8 @@
+import {carromBoard} from './carrom-prop.js'
 import {training} from './hostel-sport.js'
 import {backdrop} from './vista.js'
 import {supportedGroves} from './woodland.js'
-import {PI,cos,sin,T,db,crowns} from './geo.js'
+import {PI,cos,sin,T,db,visibleCrowns as crowns} from './geo.js'
 import {canopy} from './h2-grounds.js'
 import {wing,stairs} from './h2-wings.js'
 import {rise} from './h2-layout.js'
@@ -156,7 +157,13 @@ function character(k,h,L){
    }
    b(u,.006,z,.08,.012,c*2,ivory)
   }else{
-   for(const d of [-1,1])post(u,0,z+d*3.24,.048,1.56,rail)
+   for(const s of [-1,1]){
+    b(u+1.98*s,.006,z,.041,.012,6.1,ivory)
+    b(u+5.94*s,.006,z,.041,.012,6.1,ivory)
+    b(u+4.34*s,.006,z,4.72,.012,.041,ivory)
+    b(u,.006,z+2.59*s,13.4,.012,.041,ivory)
+    post(u,0,z+s*3.24,.048,1.56,rail)
+   }
    for(let i=0;i<11;i++)b(u,.792+i*.07,z,.023,.026,6.48,i===10?ivory:rail)
   }
  }
@@ -279,8 +286,25 @@ function commons(k,h,L){
   for(let i=-3;i<4;i++)b(x+i*1.34,.25,z-6.19,.049,2.55,.1,ivory)
   b(x,.964,z-5.94,9.42,.048,.093,wood)
  }else if(name==='Games room'){
+  // Opposite the table tennis table, leave a clear path down the middle.
+  const cx=x-3.14,cz=z-1.62
+  b(cx,.71,cz,.91,.074,.91,wood)
+  carromBoard(k,cx,.786,cz)
+  shade(cx,0,cz,1.82,1.82)
+  for(const s of [-1,1])for(const v of [-1,1])b(cx+s*.33,.01,cz+v*.33,.065,.71,.065,rail)
+  const tx=x+3.14,tz=z-1.997
+  shade(tx,0,tz,3.68,2.56)
+  for(const s of [-1,1]){
+   b(tx+s*1.36,.776,tz,.022,.004,1.525,ivory)
+   b(tx,.776,tz+s*.752,2.74,.004,.021,ivory)
+   post(tx+s*1.02,.78,tz+s*.22,.081,.019,s>0?0xc44930:0x211e20)
+   b(tx+s*1.139,.781,tz+s*.22,.126,.023,.037,wood)
+  }
+  b(tx,.776,tz,2.74,.004,.012,ivory)
+  for(let i=0;i<7;i++)b(tx,.785+.022*i,tz,.011,.01,1.62,rail)
+  b(tx,.928,tz,.028,.017,1.62,ivory)
   b(x+3.14,.72,z-1.997,2.74,.055,1.525,0x366d8c)
-  b(x+3.14,.77,z-1.997,.028,.158,1.62,ivory)
+  for(const s of [-1,1])post(tx,.776,tz+s*.801,.016,.177,rail)
   for(const s of [-1,1])for(const v of [-1,1])b(x+3.14+s,.01,z-1.997+v*.61,.073,.73,.074,rail)
  }else if(name==='Night canteen'){
   b(x,0,z-5.48,9.23,1.06,1.14,wood)
